@@ -51,7 +51,7 @@ function viewParent() {
           <div class="field"><label class="label" for="g-${k.id}">Punten nodig</label><input id="g-${k.id}" type="number" min="10" step="10" inputmode="numeric" value="${k.goal}"></div>
         </div>
         <div class="field"><label class="label" for="pr-${k.id}">Prijs</label><input id="pr-${k.id}" value="${esc(k.prize)}" maxlength="80"></div>
-        <div class="field"><span class="label">Vakken</span><div class="langchecks">${Object.entries(LANGS).map(([c, L]) => `<label><input type="checkbox" id="lg-${k.id}-${c}" ${k.langs?.includes(c) ? "checked" : ""}> ${L.name}</label>`).join("")}</div></div>
+        <div class="field"><span class="label">Vakken</span><div class="langchecks">${Object.entries(LANGS).map(([c, L]) => `<label><input type="checkbox" id="lg-${k.id}-${c}" ${k.langs?.includes(c) ? "checked" : ""}> ${vakVlag(c)}${esc(L.name)}</label>`).join("")}</div></div>
         <details class="kid-extra" ${kidOpen(k.id, "kleur")}><summary>Kleur en plaatje</summary><div class="stack mt-2">
         <div class="field"><span class="label">Kleur</span><div class="swatches">${Array.from({ length: COLORS }, (_, i) => `<button type="button" data-act="color" data-id="${k.id}" data-v="${i}" aria-pressed="${(k.color || 0) === i}" style="background:var(--c${i})" aria-label="Kleur ${i + 1}"></button>`).join("")}</div></div>
         <div class="field"><span class="label">Plaatje ${k.photo ? "(nu een eigen foto)" : ""}</span><div class="avatars">${AVATARS.map(a => `<button type="button" data-act="avatar" data-id="${k.id}" data-v="${a}" aria-pressed="${!k.photo && k.avatar === a}" aria-label="Kies ${a}">${a}</button>`).join("")}</div>
@@ -74,7 +74,7 @@ function viewParent() {
     body = (used.length ? used : ["en"]).map(lang => {
       const L = LANGS[lang], ls = Object.values(S.lists).filter(l => l.lang === lang).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
       return `<div class="card stack">
-        <div class="row between"><h3>${esc(L.name)}</h3><button class="btn-primary btn-sm" data-act="new-list" data-lang="${lang}">+ Nieuwe lijst</button></div>
+        <div class="row between"><h3 class="vak-kop">${vakVlag(lang)}${esc(L.name)}</h3><button class="btn-primary btn-sm" data-act="new-list" data-lang="${lang}">+ Nieuwe lijst</button></div>
         <div>${ls.length ? ls.map(l => `<div class="lrow"><div class="t"><b>${esc(l.title)}</b><span class="small muted">${l.words?.length || 0} woorden · ${l.kid_id ? esc(kidById(l.kid_id)?.name || "?") : "alle kinderen"}${l.active === false ? " · verborgen" : ""}</span></div>
           <button class="btn-sm btn-ghost" data-act="toggle-active" data-id="${l.id}" ${dis}>${l.active === false ? "Tonen" : "Verbergen"}</button>
           <button class="btn-sm" data-act="edit-list" data-id="${l.id}">Bewerk</button></div>`).join("") : `<p class="small muted">Nog geen lijsten.</p>`}</div>
@@ -155,7 +155,7 @@ function viewEdit() {
     ${E.imported ? `<div class="card small"><b>${E.words.length} woordjes klaargezet vanuit de scanner.</b> Kijk ze even na en tik op Opslaan.${E.kidMiss ? ` Ik vond geen kind met de naam "${esc(E.kidMiss)}"; kies hieronder voor wie de lijst is.` : ""}</div>` : ""}
     <div class="field"><label class="label" for="ltitle">Naam van de lijst</label><input id="ltitle" value="${esc(E.title)}" placeholder="Bijv. ${esc(L.name)} H3 woordenlijst A" maxlength="80"></div>
     <div class="grid2">
-      <div class="field"><label class="label" for="llang">Vak</label><select id="llang">${Object.entries(LANGS).map(([c, x]) => `<option value="${c}" ${E.lang === c ? "selected" : ""}>${x.name}</option>`).join("")}</select></div>
+      <div class="field"><label class="label" for="llang">Vak ${vakVlag(E.lang)}</label><select id="llang">${Object.entries(LANGS).map(([c, x]) => `<option value="${c}" ${E.lang === c ? "selected" : ""}>${esc(x.flag || "")} ${esc(x.name)}</option>`).join("")}</select></div>
       <div class="field"><label class="label" for="lkid">Voor wie</label><select id="lkid">${S.kids.map(k => `<option value="${k.id}" ${E.kid === k.id ? "selected" : ""}>${esc(k.name)}</option>`).join("")}<option value="" ${!E.kid ? "selected" : ""}>Alle kinderen</option></select></div>
     </div>
     ${isNew && !E.imported ? `<div class="card stack">

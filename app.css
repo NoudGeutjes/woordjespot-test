@@ -709,3 +709,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .kid-playful section>.label,.kid-playful>.stack-lg>section>h3{color:#e4e7ed}
 .parent-screen>.stack-lg>p.muted,.practice-screen>.label{color:#c4cddd}
 .state-screen.welcome-hero .logo-lg img{max-width:245px}
+
+/* v42: vlaggen zijn decoratief; vaknamen en native bediening blijven staan. */
+.vak-vlag{display:inline-block;width:24px;height:16px;flex:none;vertical-align:-2px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #171c2d33}
+.vak-kop{display:flex;align-items:center;gap:8px}
+.seg [data-act="set-lang"]{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-width:0}
+.seg [data-act="set-lang"] span{overflow-wrap:anywhere}
+.seg [data-act="set-dir"]{min-width:0;white-space:normal}
+.seg [data-act="set-dir"] .vak-vlag{width:18px;height:12px}
+.langchecks .vak-vlag,.tag .vak-vlag{width:21px;height:14px}
+@media(max-width:350px){.seg [data-act="set-lang"]{padding-inline:6px}.seg [data-act="set-dir"]{padding-inline:4px}}
+
+.tour-demo .seg:has(.vak-vlag){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tour-demo .seg:has(.vak-vlag) button:last-child{grid-column:1/-1}.tour-demo .seg .vak-vlag{width:18px;height:12px}
