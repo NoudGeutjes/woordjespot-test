@@ -4,6 +4,10 @@
 "use strict";
 
 /* ---------- beheer (alleen ouders) ---------- */
+/* Inklapbare blokken bij Kinderen blijven open na opnieuw tekenen (kleur, plaatje, punten). */
+const KID_OPEN = {};
+function kidOpen(id, part) { return KID_OPEN[id + ":" + part] ? `data-id="${id}" data-part="${part}" open` : `data-id="${id}" data-part="${part}"`; }
+document.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.kid-extra[data-part]")) KID_OPEN[d.dataset.id + ":" + d.dataset.part] = d.open; }, true);
 function devicesHtml(dis) {
   const n = S.deviceCount, list = S.devices;
   let rows = "";
@@ -40,7 +44,7 @@ function viewParent() {
       const k = kidEdit(k0), p = prog(k.id);
       return `<div class="card stack" ${kidStyle(k)}>
         <div class="row between"><div class="row">${avatarHtml(k, 40)}<h3>${esc(k.name)}</h3></div><span class="num">${p.points} pt</span></div>
-        ${timeHtml(p)}
+        <details class="kid-extra" ${kidOpen(k.id, "tijd")}><summary>Oefentijd bekijken</summary>${timeHtml(p)}</details>
         <div class="sep"></div><h4 class="sect-title">Gegevens en prijs</h4>
         <div class="grid2">
           <div class="field"><label class="label" for="n-${k.id}">Naam</label><input id="n-${k.id}" value="${esc(k.name)}" maxlength="30"></div>
@@ -48,11 +52,11 @@ function viewParent() {
         </div>
         <div class="field"><label class="label" for="pr-${k.id}">Prijs</label><input id="pr-${k.id}" value="${esc(k.prize)}" maxlength="80"></div>
         <div class="field"><span class="label">Vakken</span><div class="langchecks">${Object.entries(LANGS).map(([c, L]) => `<label><input type="checkbox" id="lg-${k.id}-${c}" ${k.langs?.includes(c) ? "checked" : ""}> ${L.name}</label>`).join("")}</div></div>
-        <div class="sep"></div><h4 class="sect-title">Kleur en plaatje</h4>
+        <details class="kid-extra" ${kidOpen(k.id, "kleur")}><summary>Kleur en plaatje</summary><div class="stack mt-2">
         <div class="field"><span class="label">Kleur</span><div class="swatches">${Array.from({ length: COLORS }, (_, i) => `<button type="button" data-act="color" data-id="${k.id}" data-v="${i}" aria-pressed="${(k.color || 0) === i}" style="background:var(--c${i})" aria-label="Kleur ${i + 1}"></button>`).join("")}</div></div>
         <div class="field"><span class="label">Plaatje ${k.photo ? "(nu een eigen foto)" : ""}</span><div class="avatars">${AVATARS.map(a => `<button type="button" data-act="avatar" data-id="${k.id}" data-v="${a}" aria-pressed="${!k.photo && k.avatar === a}" aria-label="Kies ${a}">${a}</button>`).join("")}</div>
           <p class="small muted">${esc(k.name)} kan zelf een foto kiezen door in het eigen scherm op het plaatje te tikken.${k.photo ? " Een plaatje hier kiezen haalt de foto weg." : ""}</p></div>
-        <div class="sep"></div><h4 class="sect-title">Punten aanpassen</h4>
+        </div></details><details class="kid-extra" ${kidOpen(k.id, "punten")}><summary>Punten aanpassen en prijzen</summary><div class="stack mt-2"><p class="small muted">Deze puntenknoppen passen de punten direct aan.</p>
         <div class="row adj-row">
           <button class="btn-sm" data-act="adj" data-id="${k.id}" data-v="-10" ${dis}>−10</button>
           <button class="btn-sm" data-act="adj" data-id="${k.id}" data-v="10" ${dis}>+10</button>
@@ -60,6 +64,7 @@ function viewParent() {
           <button class="btn-sm btn-danger" data-act="adj-reset" data-id="${k.id}" ${dis}>Op 0</button></div>
         <p class="small muted">Punten bijgeven of afhalen telt niet mee voor de samen-pot.</p>
         ${p.claims?.length ? `<div class="small"><span class="label">Gekregen prijzen</span><ul class="history">${p.claims.slice(-5).reverse().map(c => `<li>${esc(c.prize)} <span class="muted">(${esc(c.at)})</span></li>`).join("")}</ul></div>` : ""}
+        </div></details>
         ${kidDirty(k0) ? `<p class="small"><b>Nog niet opgeslagen.</b> Tik op Opslaan om de wijzigingen te bewaren.</p>` : ""}
         <div class="grid2"><button class="btn-danger" data-act="del-kid" data-id="${k.id}" ${dis}>${S.confirmDel === k.id ? "Echt verwijderen?" : "Verwijderen"}</button><button class="btn-primary" data-act="save-kid" data-id="${k.id}" ${dis}>Opslaan</button></div>
       </div>`;
@@ -108,8 +113,8 @@ function viewParent() {
       ${devicesHtml(dis)}
       <div class="footer"><button class="linkbtn" data-act="ask-logout">Uitloggen</button></div>`;
   }
-  return `<div>` + topBar("Beheer", "home") + `<div class="stack-lg">
-    <div class="ptabs">${tabs.map(([t, n]) => `<button class="btn-sm" data-act="ptab" data-v="${t}" aria-pressed="${S.parentTab === t}">${n}</button>`).join("")}</div>
+  return `<div class="parent-screen">` + visualTopBar("Beheer", "home") + `<div class="stack-lg">
+    <div class="page-heading"><h1>${S.parentTab === "kids" ? "Kinderen & beloningen" : S.parentTab === "lists" ? "Woordenlijsten" : "Alles voor jullie gezin"}</h1><p class="muted">${S.parentTab === "kids" ? "Ieder een eigen pot. Samen lekker oefenen." : S.parentTab === "lists" ? "De woordjes van school, klaar voor een rondje." : "Codes, sparen en telefoons op één plek."}</p></div><div class="ptabs">${tabs.map(([t, n]) => `<button class="btn-sm" data-act="ptab" data-v="${t}" aria-pressed="${S.parentTab === t}">${n}</button>`).join("")}</div>
     ${body}</div></div>`;
 }
 
@@ -146,7 +151,7 @@ function openEdit(id, imp) {
 }
 function viewEdit() {
   const E = S.edit, L = LANGS[E.lang] || LANGS.en, isNew = !E.id;
-  return `<div>` + topBar(isNew ? "Nieuwe lijst" : "Lijst bewerken", "parent") + `<div class="stack-lg">
+  return `<div class="parent-screen edit-screen">` + visualTopBar(isNew ? "Nieuwe lijst" : "Lijst bewerken", "parent") + `<div class="stack-lg">
     ${E.imported ? `<div class="card small"><b>${E.words.length} woordjes klaargezet vanuit de scanner.</b> Kijk ze even na en tik op Opslaan.${E.kidMiss ? ` Ik vond geen kind met de naam "${esc(E.kidMiss)}"; kies hieronder voor wie de lijst is.` : ""}</div>` : ""}
     <div class="field"><label class="label" for="ltitle">Naam van de lijst</label><input id="ltitle" value="${esc(E.title)}" placeholder="Bijv. ${esc(L.name)} H3 woordenlijst A" maxlength="80"></div>
     <div class="grid2">

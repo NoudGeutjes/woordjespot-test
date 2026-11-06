@@ -3,26 +3,27 @@
  * Volgorde staat in index.html. */
 "use strict";
 
+
+/* Visuele navigatie; bestaande acties en autorisatie blijven intact. */
+function visualTopBar(title, back) {
+  const parentView = ["parent", "edit"].includes(S.view);
+  const help = ["home", "kid", "parent", "edit"].includes(S.view) ? '<button class="btn-ghost btn-sm help-btn" data-act="help" aria-label="Uitleg: hoe werkt Woordjespot?">?</button>' : '';
+  return `<header class="top visual-top">${back ? `<button class="btn-ghost btn-sm" data-act="${back}">← Terug</button>` : ''}<div class="brand">${brandMark(false, "div")}</div><div class="top-actions">${help}${isParent() && (S.view === "home" || parentView) ? '<button class="beheer-link" data-act="open-parent">Beheer</button>' : ''}</div></header>${title && title !== "Beheer" ? `<h1 class="page-title">${esc(title)}</h1>` : ''}`;
+}
+
 /* ---------- schermen: welkom, inloggen, aansluiten ---------- */
 function viewWelcome() {
-  return `<div class="stack-lg">
-    <div class="welcome-hero">${brandMark(true, "h1")}<p class="lead">Oefen precies de woordjes van je toets.</p><p class="muted">Neem de woordenlijst van school in een paar tellen over en oefen precies wat je moet kennen. Voor Frans, Duits, Engels en meer.</p></div>
-    <button class="btn-primary btn-block btn-lg" data-act="go-join">Ik heb een code</button>
+  return `<section class="access-welcome stack-lg">
+    <div class="welcome-hero">${brandMark(true,"h1")}<h2>Een rondje<br>voor je pot.</h2><p class="lead">Oefen je woordjes.<br>Spaar voor iets leuks.</p></div>
+    <div class="welcome-jar" aria-hidden="true">${playfulJar(.55)}</div>
+    <button class="btn-primary btn-block btn-lg" data-act="go-join">Ik heb een code <span aria-hidden="true">→</span></button>
     <button class="btn-ghost btn-block" data-act="go-auth">Ik ben ouder</button>
-    <p class="small muted welcome-note">Een ouder maakt het gezin aan en geeft de kinderen de gezinscode. Kinderen hebben dus geen account nodig.</p>
-    <button class="linkbtn center-self" data-act="tour-open" data-v="parent">Hoe werkt Woordjespot? Bekijk de uitleg</button>
-    <section class="card welcome-feats" aria-labelledby="wf-h">
-      <h2 id="wf-h">Zo werkt het</h2>
-      <ul>
-        <li><b>Je eigen woordjes, in een paar tellen.</b> Typ of plak de lijst uit je boek of van de juf of meester, één woord met vertaling per regel. Geen kant-en-klare lijsten die net niet kloppen met wat je moet leren.</li>
-        <li><b>Oefenen zoals jij wilt.</b> Met flitskaarten, kiezen of typen, van Nederlands naar de vreemde taal, andersom of door elkaar. Een vergeten accent of lidwoord telt als bijna goed.</li>
-        <li><b>Sparen voor een prijs.</b> Elk goed antwoord levert punten op voor je spaarpot. Is de pot vol, dan krijg je de prijs die je ouder heeft gekozen. Samen sparen voor een gezinsuitje kan ook.</li>
-      </ul>
-    </section>
-  </div>`;
+    <p class="small muted center">Je ouder zet de woordjes en je beloning klaar.</p>
+    <button class="linkbtn center-self" data-act="tour-open" data-v="parent">Hoe werkt Woordjespot?</button>
+  </section>`;
 }
 function viewJoin() {
-  return topBar("Code invullen", "welcome") + `<form class="stack-lg" data-form="join" autocomplete="off">
+  return visualTopBar("Code invullen", "welcome") + `<form class="card access-form stack-lg" data-form="join" autocomplete="off">
     <p>Vul de gezinscode in die je van je ouder hebt gekregen. Daarna tik je op je eigen naam en kun je oefenen.</p>
     <input id="jcode" class="pin code-in" maxlength="10" value="${esc(S.joinCode)}" placeholder="ABC123" aria-label="Code" autocapitalize="characters">
     <button class="btn-primary btn-block" type="submit" ${S.busy ? "disabled" : ""}>${S.busy ? "Even geduld…" : "Doe mee"}</button>
@@ -31,7 +32,7 @@ function viewJoin() {
 function viewAuth() {
   const m = S.authMode;
   const title = m === "signup" ? "Account maken" : m === "reset" ? "Wachtwoord vergeten" : m === "newpass" ? "Nieuw wachtwoord" : "Inloggen";
-  return topBar(title, m === "newpass" ? "" : "welcome") + `<form class="stack-lg" data-form="auth">
+  return visualTopBar(title, m === "newpass" ? "" : "welcome") + `<form class="card access-form stack-lg" data-form="auth">
     ${m !== "newpass" ? `<div class="seg"><button type="button" data-act="auth-mode" data-v="login" aria-pressed="${m === "login"}">Inloggen</button><button type="button" data-act="auth-mode" data-v="signup" aria-pressed="${m === "signup"}">Account maken</button></div>` : ""}
     ${S.authMsg ? `<div class="card small">${esc(S.authMsg)}</div>` : ""}
     ${m !== "newpass" ? `<div class="field"><label class="label" for="email">E-mailadres</label><input id="email" type="email" autocomplete="email" required></div>` : ""}
@@ -41,7 +42,7 @@ function viewAuth() {
   </form>`;
 }
 function viewSetup() {
-  return `<div class="stack-lg">${topBar("Welkom!")}
+  return `<div class="stack-lg">${visualTopBar("Welkom!")}
     <form class="card stack" data-form="create">
       <h3>Nieuw gezin maken</h3>
       <div class="field"><label class="label" for="fname">Naam van het gezin</label><input id="fname" placeholder="Bijv. Familie Jansen" maxlength="40"></div>
@@ -77,7 +78,7 @@ function viewHome() {
       <p class="small muted">Elk punt dat jullie verdienen, gaat ook in deze pot. Help elkaar!</p>
       ${pot >= t.goal ? `<button class="btn-reward btn-block" data-act="claim-team">Samen-prijs claimen!</button>` : ""}
     </div>` : "";
-  return topBar() + `<div class="stack-lg">${S.kids.length ? `<p class="muted">Wie gaat er oefenen?${isDevice() ? " Tik op je naam." : ""}</p>` : ""}<div class="kids">${cards}</div>${empty}${team}
+  return visualTopBar() + `<div class="stack-lg">${S.kids.length ? `<div class="page-heading"><h1>Wie gaat er<br>oefenen?</h1><p class="muted">Tik op je naam. Je pot wacht op je!</p></div>` : ""}<div class="kids">${cards}</div>${empty}${team}
     <div class="footer small muted">${esc(S.family?.name || "")} · ${isParent() ? "ouder" : myKid() ? "telefoon van " + esc(kidById(myKid())?.name || "een kind") : "telefoon van een kind"} · <button class="linkbtn" data-act="ask-logout">Afmelden</button></div></div>`;
 }
 
@@ -185,8 +186,8 @@ function modalHtml() {
 
 function render() {
   const v = S.view;
-  const html = v === "loading" ? `<div class="welcome-hero">${brandMark(true)}<div class="loading"><span class="spin"></span> Even laden…</div></div>`
-    : v === "error" ? topBar() + `<div class="card stack"><h3>Er ging iets mis</h3><p class="muted">${esc(S.err)}</p><button class="btn-primary" data-act="retry">Opnieuw proberen</button></div>`
+  const html = v === "loading" ? `<div class="welcome-hero state-screen">${brandMark(true)}<div class="loading" role="status"><span class="spin" aria-hidden="true"></span> Je woordjes komen eraan…</div><p class="muted">Een momentje, we zijn ermee bezig.</p><div class="loading-skeleton" aria-hidden="true"><i></i><i></i><i></i></div></div>`
+    : v === "error" ? visualTopBar() + `<div class="card stack state-screen" role="alert"><span class="state-symbol" aria-hidden="true">↻</span><h1>Even opnieuw proberen</h1><p class="muted">${esc(S.err)}</p><button class="btn-primary" data-act="retry">Opnieuw proberen</button></div>`
     : v === "disabled" ? `<div class="welcome-hero">${brandMark(true)}</div><div class="card stack"><h3>Woordjespot staat uit</h3><p class="muted">${S.session?.user?.is_anonymous
         ? "Oefenen kan op dit moment niet. Vraag je ouder om contact op te nemen met Woordjespot."
         : "Je gezin is (tijdelijk) uitgezet. Je woordenlijsten en punten blijven bewaard. Neem contact op met de beheerder van Woordjespot."}</p>
@@ -195,6 +196,7 @@ function render() {
     : v === "welcome" ? viewWelcome() : v === "join" ? viewJoin() : v === "auth" ? viewAuth() : v === "setup" ? viewSetup()
     : v === "kid" ? viewKid() : v === "practice" ? viewPractice() : v === "done" ? viewDone()
     : v === "parent" ? viewParent() : v === "edit" ? viewEdit() : viewHome();
+  $app.dataset.screen = v;
   $app.innerHTML = html + modalHtml();
   if (S.modal?.type === "pin") document.getElementById("pin")?.focus();
 }
