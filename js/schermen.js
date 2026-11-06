@@ -120,7 +120,7 @@ function viewKid() {
   const capLeft = settings().dailyCap > 0 ? Math.max(0, settings().dailyCap - (p.day?.d === today() ? p.day.e : 0)) : null;
   const listHtml = lists.length ? lists.map(l => {
     const total = l.words?.length || 0, mastered = (l.words || []).filter(w => p.words[wkey(w, l.lang)]?.m).length;
-    return `<label><input type="checkbox" id="l-${l.id}" data-act="toggle-list" data-id="${l.id}" ${S.sel.lists.includes(l.id) ? "checked" : ""}><span class="lp-title">${esc(l.title)}</span><span class="meta" aria-label="${mastered} van ${total} gekend"><span class="minibar"><i style="width:${pct(mastered, total)}%"></i></span>${mastered}/${total}</span></label>`;
+    return `<label><input type="checkbox" id="l-${l.id}" data-act="toggle-list" data-id="${l.id}" ${S.sel.lists.includes(l.id) ? "checked" : ""}><span class="lp-title">${esc(l.title)}</span><span class="meta" aria-label="${mastered} van ${total} gekend"><span class="minibar"><i style="width:${pct(mastered, total)}%"></i></span>${mastered} van ${total} gekend</span></label>`;
   }).join("") : `<div class="card small muted">Er staan nog geen woordjes voor ${esc(L.name)} klaar. Vraag je ouder om je woordenlijst toe te voegen.</div>`;
   const dirs = [["nl2vt", `NL → ${L.code}`], ["vt2nl", `${L.code} → NL`], ["mix", "Door elkaar"]];
   const modes = [["flash", "Flitsen", "opwarmen", 2], ["mc", "Kiezen", "4 opties", 5], ["type", "Typen", "echt kennen", 10]];
@@ -132,13 +132,13 @@ function viewKid() {
       <div class="bar"><i style="width:${pct(q.points, o.goal)}%"></i></div>
       <div class="small muted">${known} ${known === 1 ? "woord" : "woorden"} gekend · vandaag ${td} punten</div></div>`;
   }).join("")}</section>` : "";
-  return `<div class="kid-playful" ${kidStyle(k)}>` + topBar("", back) + `<div class="stack-lg">
+  return `<div class="kid-playful" ${kidStyle(k)}>` + `<div class="top kid-top">${back ? `<button class="btn-ghost btn-sm" data-act="${back}">← Terug</button>` : `<span class="kid-top-spacer" aria-hidden="true"></span>`}<div class="brand">${brandMark(false, "h1")}</div><button class="btn-ghost btn-sm help-btn" data-act="help" aria-label="Uitleg: hoe werkt Woordjespot?">?</button></div>` + `<div class="stack-lg">
     <div class="hero playful-hero">
       ${playfulJar(k.goal ? p.points / k.goal : 0)}
       <div class="stack-sm">
         <div class="row row-md"><button class="avatar-btn" data-act="pick-photo" aria-label="Eigen foto kiezen">${avatarHtml(k, 40)}<span class="edit">${S.photoBusy ? "…" : "✎"}</span></button><h2>Hoi ${esc(k.name)}!</h2></div>
         <div class="playful-score"><span class="num bigpts">${p.points}</span> <span class="score-unit">punten</span></div><p class="small muted">${k.goal <= 0 ? "Je ouder kan nog een puntendoel instellen." : ready ? "Je pot is vol!" : `Nog ${remaining} punten tot je beloning!`}</p>
-        ${k.goal > 0 ? `<div class="bar" role="progressbar" aria-label="Voortgang naar je beloning" aria-valuemin="0" aria-valuemax="${Math.max(1, k.goal)}" aria-valuenow="${Math.min(p.points, Math.max(1, k.goal))}"><i style="width:${pct(p.points, k.goal)}%"></i></div>` : ""}${k.goal > 0 ? `<div class="row between small muted"><span>${p.points} / ${k.goal} punten</span><b>${pct(p.points, k.goal)}% gevuld</b></div>` : `<p class="goal-unset small">Nog geen spaardoel ingesteld</p>`}
+      </div><div class="hero-progress">${k.goal > 0 ? `<div class="bar" role="progressbar" aria-label="Voortgang naar je beloning" aria-valuemin="0" aria-valuemax="${Math.max(1, k.goal)}" aria-valuenow="${Math.min(p.points, Math.max(1, k.goal))}"><i style="width:${pct(p.points, k.goal)}%"></i></div>` : ""}${k.goal > 0 ? `<div class="row between small muted"><span>${p.points} / ${k.goal} punten</span><b>${pct(p.points, k.goal)}% gevuld</b></div>` : `<p class="goal-unset small">Nog geen spaardoel ingesteld</p>`}
       </div><p class="hero-goal"><span>Je spaart voor</span><b>${esc(k.prize || "Een beloning die je ouder kiest")}</b></p>
     </div>
     ${isParent() ? `<div class="card small">Je bekijkt dit scherm als <b>ouder</b>. Oefen je hier, dan tellen de punten en woorden voor ${esc(k.name)}.</div>` : ""}
@@ -147,7 +147,7 @@ function viewKid() {
     ${langs.length > 1 ? `<div class="seg">${langs.map(l => `<button data-act="set-lang" data-v="${l}" aria-pressed="${S.sel.lang === l}">${esc(LANGS[l]?.name || l)}</button>`).join("")}</div>` : ""}
     <section class="stack"><h3>Mijn woordenlijsten</h3><div class="listpick">${listHtml}</div></section>
     <section class="stack"><h3>Kies je oefenvorm</h3>
-      <div class="modes">${modes.map(([m, t, s, pt]) => `<button class="mode" data-act="set-mode" data-v="${m}" aria-pressed="${S.sel.mode === m}"><span class="mode-symbol" aria-hidden="true">${m === "flash" ? "▱ A" : m === "mc" ? "☷" : "⌨"}</span><em>${pt} pt</em><b>${t}</b><span>${s}</span></button>`).join("")}</div>
+      <div class="modes">${modes.map(([m, t, s, pt]) => `<button class="mode" data-act="set-mode" data-v="${m}" aria-pressed="${S.sel.mode === m}"><span class="mode-symbol" aria-hidden="true">${m === "flash" ? "▱ A" : m === "mc" ? "☷" : "⌨"}</span><span class="mode-copy"><b>${t}</b><span>${s}</span></span><em>${pt} pt</em></button>`).join("")}</div>
       <div class="seg">${dirs.map(([d, t]) => `<button data-act="set-dir" data-v="${d}" aria-pressed="${S.sel.dir === d}">${t}</button>`).join("")}</div>
     </section>
     <details class="card small"><summary>Hoe verdien je punten?</summary><ul class="history mt-2">
@@ -175,16 +175,20 @@ function modalHtml() {
       <div class="grid2"><button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button><button class="btn-primary" type="submit" ${M.busy ? "disabled" : ""}>${M.busy ? "…" : "OK"}</button></div>
     </form></div>`;
   if (M.type === "kidcode") {
-    const k = kidById(M.kid);
+    const k = kidById(M.kid), lockLeft = codeLockLeft(M.kid);
+    // Bestaande code: na 4 cijfers controleert de app vanzelf (geen OK-knop). Nieuwe code: twee keer invullen en Bewaar.
+    const status = lockLeft > 0 ? `Te vaak een foute code. Probeer het over <span id="kc-timer">${fmtWait(lockLeft)}</span> opnieuw.`
+      : M.busy && !M.isNew ? "Code controleren…" : "";
     return `<div class="overlay" data-act="close-modal-bg"><form class="modal pop stack" data-form="kidcode" autocomplete="off" ${kidStyle(k)}>
       <div class="row row-md">${avatarHtml(k, 40)}<h3>${M.isNew ? "Kies je eigen code" : `Hoi ${esc(k?.name || "")}!`}</h3></div>
-      <p class="small muted">${M.isNew
+      <p id="kc-hint" class="small muted">${M.isNew
         ? `Kies 4 cijfers die alleen jij weet. Die vul je voortaan in als je gaat oefenen, zodat niemand anders voor ${esc(k?.name || "jou")} kan oefenen.`
         : "Vul je eigen code in (4 cijfers)."}</p>
-      <input id="kc1" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${M.isNew ? "Nieuwe code" : "Je code"}">
-      ${M.isNew ? `<input id="kc2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Nog een keer" placeholder="nog een keer">` : ""}
-      ${M.err ? `<p class="err">${esc(M.err)}</p>` : ""}
-      <div class="grid2"><button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button><button class="btn-primary" type="submit" ${M.busy ? "disabled" : ""}>${M.busy ? "…" : M.isNew ? "Bewaar" : "OK"}</button></div>
+      <input id="kc1" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" enterkeyhint="done" spellcheck="false" required aria-describedby="kc-hint kc-status" aria-label="${M.isNew ? "Nieuwe code" : "Je code"}" ${M.busy || lockLeft > 0 ? "disabled" : ""}>
+      ${M.isNew ? `<input id="kc2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" enterkeyhint="done" spellcheck="false" required aria-label="Nog een keer" placeholder="nog een keer" ${M.busy ? "disabled" : ""}>` : ""}
+      <p id="kc-status" class="${lockLeft > 0 || M.err ? "err" : "small muted"}" role="status" aria-live="polite">${status || (M.err ? esc(M.err) : "")}</p>
+      ${M.isNew ? `<div class="grid2"><button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button><button class="btn-primary" type="submit" ${M.busy ? "disabled" : ""}>${M.busy ? "…" : "Bewaar"}</button></div>`
+        : `<button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button>`}
       ${M.isNew ? "" : `<p class="small muted">Code vergeten? Vraag je ouder om hem te wissen bij Beheer → Kinderen. Dan kies je een nieuwe.</p>`}
     </form></div>`;
   }

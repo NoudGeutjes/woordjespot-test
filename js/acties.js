@@ -172,6 +172,40 @@ async function logout() {
   render();
 }
 
+/* ---------- geheime code van een kind (sinds versie 32) ----------
+   Bestaande code: na precies 4 cijfers één poging, zonder OK-knop. Nieuwe code kiezen: twee velden en Bewaar.
+   De server telt foute codes per toestel (5 fout = 5 minuten) en per kind (10 fout = 15 minuten), zie kid_unlock. */
+$app.addEventListener("input", e => {
+  if (e.target.id !== "kc1" || S.modal?.type !== "kidcode" || S.modal.isNew) return;
+  if (/^[0-9]{4}$/.test(e.target.value)) submitKidCode();
+});
+async function submitKidCode() {
+  const M = S.modal, g = id => document.getElementById(id);
+  if (!M || M.type !== "kidcode" || M.busy || codeLockLeft(M.kid) > 0) return;
+  const v = (g("kc1")?.value || "").trim();
+  const fail = msg => { if (S.modal === M) { M.busy = false; M.err = msg; render(); } };   // render() maakt de velden leeg en zet de focus terug
+  if (!/^[0-9]{4}$/.test(v)) return M.isNew ? fail("Een code is 4 cijfers.") : undefined;   // te kort of geen cijfers: geen poging
+  if (M.isNew && g("kc2").value.trim() !== v) return fail("De twee codes zijn niet hetzelfde. Probeer het nog een keer.");
+  M.busy = true; M.err = null; render();
+  let data;
+  try {
+    const r = await sb.rpc("kid_unlock", { p_kid: M.kid, p_code: v, p_new: !!M.isNew });
+    if (r.error) throw r.error;
+    data = r.data;
+  } catch (err) { return fail(/fetch|network|Failed/i.test(String(err?.message || err)) ? "Geen verbinding. Probeer het nog eens." : errMsg(err)); }
+  if (S.modal !== M) return;   // venster intussen gesloten of ander kind gekozen: antwoord negeren
+  if (data?.error === "NEW") { M.isNew = true; return fail("Je hebt nog geen code. Kies er een."); }
+  if (data?.error === "HAS") { M.isNew = false; S.hasPin?.add(M.kid); return fail("Er is al een code gekozen. Vul die in."); }
+  if (data?.error === "CODE") return fail("Die code klopt niet. Probeer het nog eens.");
+  if (data?.error === "LOCKED") { setCodeLock(M.kid, data.scope, data.retry_after); return fail(null); }
+  if (data?.error) return fail(data.error);
+  S.hasPin?.add(M.kid); locking.delete(M.kid);
+  if (Array.isArray(S.member.unlocked) && !S.member.unlocked.includes(M.kid)) S.member.unlocked.push(M.kid);
+  S.modal = null;
+  if (M.isNew) toast("Je code is bewaard. Onthoud hem goed!");
+  openKid(M.kid);
+}
+
 /* ---------- formulieren ---------- */
 $app.addEventListener("submit", async e => {
   e.preventDefault();
@@ -198,26 +232,7 @@ $app.addEventListener("submit", async e => {
       S.modal.busy = false; S.modal.err = String(err?.message || "") === "PIN" ? "Die code klopt niet. Na 5 foute pogingen moet je 15 minuten wachten." : errMsg(err); render();
     }
   }
-  if (f === "kidcode" && !S.modal.busy) {
-    const M = S.modal, v = g("kc1").value.trim();
-    const fail = msg => { if (S.modal === M) { M.busy = false; M.err = msg; render(); } };
-    if (!/^\d{4}$/.test(v)) return fail("Een code is 4 cijfers.");
-    if (M.isNew && g("kc2").value.trim() !== v) return fail("De twee codes zijn niet hetzelfde. Probeer het nog een keer.");
-    M.busy = true; render();
-    try {
-      const { data, error } = await sb.rpc("kid_unlock", { p_kid: M.kid, p_code: v, p_new: !!M.isNew });
-      if (error) throw error;
-      if (data?.error === "NEW") { M.isNew = true; return fail("Je hebt nog geen code. Kies er een."); }
-      if (data?.error === "HAS") { M.isNew = false; S.hasPin?.add(M.kid); return fail("Er is al een code gekozen. Vul die in."); }
-      if (data?.error === "CODE") return fail("Die code klopt niet. Na 5 foute pogingen moet je 15 minuten wachten.");
-      if (data?.error) return fail(data.error);
-      S.hasPin?.add(M.kid); locking.delete(M.kid);
-      if (Array.isArray(S.member.unlocked) && !S.member.unlocked.includes(M.kid)) S.member.unlocked.push(M.kid);
-      S.modal = null;
-      if (M.isNew) toast("Je code is bewaard. Onthoud hem goed!");
-      openKid(M.kid);
-    } catch (err) { fail(errMsg(err)); }
-  }
+  if (f === "kidcode") submitKidCode();
   if (f === "join") {
     const code = g("jcode").value.trim().toUpperCase(); S.joinCode = code;
     if (code.length < 4) { toast("Vul de code in"); return; }

@@ -87,6 +87,13 @@ create table if not exists public.kid_pins (
   fails        int not null default 0,
   locked_until timestamptz
 );
+-- foute geheime codes per toestelsessie (sinds versie 32): 5 fout = 5 minuten wachten op dit toestel, voor alle kinderen.
+-- Apart van members, zodat afmelden en opnieuw aansluiten de blokkade niet wist.
+create table if not exists public.device_code_locks (
+  user_id      uuid primary key references auth.users on delete cascade,
+  fails        int not null default 0,
+  locked_until timestamptz
+);
 -- kinderen waarvoor deze telefoon (gezinscode) nu open staat, na het invullen van hun code
 alter table public.members add column if not exists unlocked uuid[] not null default '{}';
 
@@ -207,7 +214,8 @@ alter table public.progress       enable row level security;
 alter table public.kid_codes      enable row level security;  -- geen policies: alleen via functies
 alter table public.backups        enable row level security;  -- geen policies: niet via de app
 alter table public.kid_pins       enable row level security;  -- geen policies: alleen via functies
-revoke all on public.family_secrets, public.kid_codes, public.backups, public.kid_pins from anon, authenticated;
+alter table public.device_code_locks enable row level security;  -- geen policies: alleen via kid_unlock
+revoke all on public.family_secrets, public.kid_codes, public.backups, public.kid_pins, public.device_code_locks from anon, authenticated;
 
 -- codes in families zijn niet rechtstreeks leesbaar (anders kan een kind de gezinscode
 -- of oudercode opzoeken); ouders halen ze op via family_codes()
@@ -626,15 +634,20 @@ $$;
 -- Kind tikt op de eigen naam en vult de code in (p_new = true: kiest voor het eerst een code).
 -- Geeft {ok:true} of {error:...} terug in plaats van een fout, zodat de teller van foute pogingen bewaard blijft.
 -- error 'NEW' = er is nog geen code (eerst kiezen), 'HAS' = er is al een code (invullen), 'CODE' = klopt niet.
+-- Geheime code van een kind controleren (of de eerste keer kiezen) op een toestel met de gezinscode.
+-- Sinds versie 32: 5 foute codes op een toestel = dat toestel 5 minuten geen codes, voor alle kinderen (device_code_locks).
+-- Vangnet over toestellen heen: 10 foute codes voor één kind = dat kind 15 minuten op slot (kid_pins).
+-- Antwoorden: {ok}, {error:'NEW'|'HAS'}, {error:'CODE', attempts_remaining}, {error:'LOCKED', retry_after (seconden), locked_until, scope:'device'|'kid'}.
 create or replace function public.kid_unlock(p_kid uuid, p_code text, p_new boolean default false) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare fid uuid := public.my_family(); s public.kid_pins; m public.members;
+declare fid uuid := public.my_family(); s public.kid_pins; m public.members; d public.device_code_locks;
+  uid uuid := auth.uid(); lock_at timestamptz;
 begin
   if fid is null or not exists (select 1 from public.kids where id = p_kid and family_id = fid) then raise exception 'Onbekend kind'; end if;
-  select * into m from public.members where user_id = auth.uid();
+  select * into m from public.members where user_id = uid;
   if m.role = 'parent' or m.kid_id = p_kid then return jsonb_build_object('ok', true); end if;
   if m.kid_id is not null then raise exception 'Je kunt alleen voor jezelf oefenen'; end if;
-  if coalesce(p_code, '') !~ '^\d{4}$' then return jsonb_build_object('error', 'Een code is 4 cijfers'); end if;
+  if coalesce(p_code, '') !~ '^[0-9]{4}$' then return jsonb_build_object('error', 'Een code is 4 cijfers'); end if;
   select * into s from public.kid_pins where kid_id = p_kid for update;
   if not found then
     if not coalesce(p_new, false) then return jsonb_build_object('error', 'NEW'); end if;
@@ -643,21 +656,36 @@ begin
     if not found then return jsonb_build_object('error', 'HAS'); end if;
   else
     if coalesce(p_new, false) then return jsonb_build_object('error', 'HAS'); end if;
-    if s.locked_until is not null and s.locked_until > now() then
-      return jsonb_build_object('error', 'Te vaak een foute code. Over ' || greatest(1, ceil(extract(epoch from s.locked_until - now()) / 60))::int || ' minuten kun je het opnieuw proberen.');
+    insert into public.device_code_locks(user_id) values (uid) on conflict (user_id) do nothing;
+    select * into d from public.device_code_locks where user_id = uid for update;
+    lock_at := greatest(coalesce(d.locked_until, '-infinity'), coalesce(s.locked_until, '-infinity'));
+    if lock_at > now() then
+      return jsonb_build_object('error', 'LOCKED', 'locked_until', lock_at,
+        'retry_after', ceil(extract(epoch from lock_at - now()))::int,
+        'scope', case when coalesce(d.locked_until, '-infinity') >= coalesce(s.locked_until, '-infinity') then 'device' else 'kid' end);
     end if;
     if s.pin_hash <> extensions.crypt(p_code, s.pin_hash) then
-      if s.fails + 1 >= 5 then
-        update public.kid_pins set fails = 0, locked_until = now() + interval '15 minutes' where kid_id = p_kid;
-        return jsonb_build_object('error', 'Te vaak een foute code. Over 15 minuten kun je het opnieuw proberen.');
+      -- vangnet per kind (over toestellen heen)
+      if s.fails + 1 >= 10 then update public.kid_pins set fails = 0, locked_until = now() + interval '15 minutes' where kid_id = p_kid;
+      else update public.kid_pins set fails = s.fails + 1 where kid_id = p_kid; end if;
+      -- per toestel
+      if d.fails + 1 >= 5 then
+        update public.device_code_locks set fails = 0, locked_until = now() + interval '5 minutes' where user_id = uid;
+        lock_at := greatest(now() + interval '5 minutes', case when s.fails + 1 >= 10 then now() + interval '15 minutes' else '-infinity' end);
+        return jsonb_build_object('error', 'LOCKED', 'locked_until', lock_at,
+          'retry_after', ceil(extract(epoch from lock_at - now()))::int, 'scope', case when s.fails + 1 >= 10 then 'kid' else 'device' end);
       end if;
-      update public.kid_pins set fails = s.fails + 1 where kid_id = p_kid;
-      return jsonb_build_object('error', 'CODE');
+      update public.device_code_locks set fails = d.fails + 1 where user_id = uid;
+      if s.fails + 1 >= 10 then
+        return jsonb_build_object('error', 'LOCKED', 'locked_until', now() + interval '15 minutes', 'retry_after', 900, 'scope', 'kid');
+      end if;
+      return jsonb_build_object('error', 'CODE', 'attempts_remaining', 5 - (d.fails + 1));
     end if;
     update public.kid_pins set fails = 0, locked_until = null where kid_id = p_kid;
+    update public.device_code_locks set fails = 0, locked_until = null where user_id = uid;
   end if;
   update public.members set unlocked = array(select distinct x from unnest(array_append(unlocked, p_kid)) x)
-    where user_id = auth.uid();
+    where user_id = uid;
   return jsonb_build_object('ok', true);
 end $$;
 

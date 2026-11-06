@@ -66,3 +66,6 @@ Er is met deze documentatiewijziging geen nieuw schermontwerp vastgesteld of voo
 
 ## Grenzen
 Behoud functionaliteit en gegevens. Ontwerpwijzigingen die functionele logica raken vragen een concrete opdracht van Noud. De technische controles voor wizard, scriptvolgorde, versie/cache en database blijven in CLAUDE.md staan. Deze documenten wijzigen de app niet en vereisen daarom geen wijziging van wizard of appversie. Het kindscherm wordt met deze opdracht niet geïmplementeerd. Werk op test; deze opdracht wijzigt productie niet.
+
+## Mobiele ontwerpcontrole kindscherm en help — 6 november 2026
+Concrete specificatie, bestandsvrijgave, controles en technische opdracht voor automatisch inloggen: [mobiele-review-kindscherm-v32.md](docs/mobiele-review-kindscherm-v32.md). Noud gaf in de huidige Codex-chat akkoord om de besproken visuele correcties te bouwen. Status: visuele implementatie op visual/mobiel-kindscherm-help-v32; nieuwe browsercontrole en technische codeflow nog open. Geen resultaat- of productieakkoord.
