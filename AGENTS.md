@@ -47,3 +47,6 @@ Claim geen automatische directe communicatie tussen ChatGPT en Claude. Een opges
 
 ## Samenhang met technische instructies
 Lees ook `CLAUDE.md`: de bestaande technische instructies blijven gelden, waaronder scriptvolgorde, uitleg-wizard, versie/cache, projectdocumentatie en databasecontroles bij appwijzigingen. Werk voor deze documentatieoverdracht op een aparte branch; een instructie om naar `main` te pushen is geen opdracht om deze branch automatisch samen te voegen. Wijzig productie niet binnen deze opdracht.
+
+## Ontwerpspecificaties
+Lees [DESIGN.md](DESIGN.md) voor de visuele basis, schermspecificaties en het overdrachtsformat. ChatGPT werkt dit document bij; Claude bouwt op basis van het door Noud goedgekeurde ontwerp en legt tests en correcties vast. De technische instructies in CLAUDE.md blijven gelden.
