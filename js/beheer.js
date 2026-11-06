@@ -31,8 +31,8 @@ function devicesHtml(dis) {
       const sub = [d.label && d.device ? esc(d.device) : "", d.device ? "" : "nog niet geopend sinds de laatste update",
         "gekoppeld " + esc(fmtWhen(d.since)), d.seen ? "laatst gebruikt " + esc(fmtWhen(d.seen)) : ""].filter(Boolean).join(" · ");
       return `<div class="lrow devrow"><span class="devicon" aria-hidden="true">${icon}</span><div class="t"><b>${esc(title)}</b>
-          <span class="small">${who}</span><span class="small muted" style="display:block">${sub}</span>
-          <details><summary class="small">Naam geven</summary><div class="grid2" style="margin-top:6px"><input id="dl-${d.id}" maxlength="40" value="${esc(d.label || "")}" placeholder="Bijv. telefoon van ${esc(kid?.name || "Sam")}" aria-label="Naam voor deze telefoon"><button class="btn-sm" data-act="label-device" data-dev="${d.id}" ${dis}>Opslaan</button></div></details></div>
+          <span class="small">${who}</span><span class="small muted">${sub}</span>
+          <details><summary class="small">Naam geven</summary><div class="grid2 mt-2"><input id="dl-${d.id}" maxlength="40" value="${esc(d.label || "")}" placeholder="Bijv. telefoon van ${esc(kid?.name || "Sam")}" aria-label="Naam voor deze telefoon"><button class="btn-sm" data-act="label-device" data-dev="${d.id}" ${dis}>Opslaan</button></div></details></div>
         <button class="btn-sm btn-danger" data-act="remove-device" data-dev="${d.id}" ${dis}>${S.confirmDev === d.id ? "Echt ontkoppelen?" : "Ontkoppelen"}</button></div>`;
     }).join("");
   }
@@ -51,21 +51,25 @@ function viewParent() {
       return `<div class="card stack" ${kidStyle(k)}>
         <div class="row between"><div class="row">${avatarHtml(k, 40)}<h3>${esc(k.name)}</h3></div><span class="num">${p.points} pt</span></div>
         ${timeHtml(p)}
+        <div class="sep"></div><h4 class="sect-title">Gegevens en prijs</h4>
         <div class="grid2">
           <div class="field"><label class="label" for="n-${k.id}">Naam</label><input id="n-${k.id}" value="${esc(k.name)}" maxlength="30"></div>
           <div class="field"><label class="label" for="g-${k.id}">Punten nodig</label><input id="g-${k.id}" type="number" min="10" step="10" inputmode="numeric" value="${k.goal}"></div>
         </div>
         <div class="field"><label class="label" for="pr-${k.id}">Prijs</label><input id="pr-${k.id}" value="${esc(k.prize)}" maxlength="80"></div>
         <div class="field"><span class="label">Vakken</span><div class="langchecks">${Object.entries(LANGS).map(([c, L]) => `<label><input type="checkbox" id="lg-${k.id}-${c}" ${k.langs?.includes(c) ? "checked" : ""}> ${L.name}</label>`).join("")}</div></div>
+        <div class="sep"></div><h4 class="sect-title">Kleur en plaatje</h4>
         <div class="field"><span class="label">Kleur</span><div class="swatches">${Array.from({ length: COLORS }, (_, i) => `<button type="button" data-act="color" data-id="${k.id}" data-v="${i}" aria-pressed="${(k.color || 0) === i}" style="background:var(--c${i})" aria-label="Kleur ${i + 1}"></button>`).join("")}</div></div>
         <div class="field"><span class="label">Plaatje ${k.photo ? "(nu een eigen foto)" : ""}</span><div class="avatars">${AVATARS.map(a => `<button type="button" data-act="avatar" data-id="${k.id}" data-v="${a}" aria-pressed="${!k.photo && k.avatar === a}" aria-label="Kies ${a}">${a}</button>`).join("")}</div>
           <p class="small muted">${esc(k.name)} kan zelf een foto kiezen door in het eigen scherm op het plaatje te tikken.${k.photo ? " Een plaatje hier kiezen haalt de foto weg." : ""}</p></div>
-        <div class="row"><span class="label">Punten</span>
+        <div class="sep"></div><h4 class="sect-title">Punten aanpassen</h4>
+        <div class="row adj-row">
           <button class="btn-sm" data-act="adj" data-id="${k.id}" data-v="-10" ${dis}>−10</button>
           <button class="btn-sm" data-act="adj" data-id="${k.id}" data-v="10" ${dis}>+10</button>
           <button class="btn-sm" data-act="adj" data-id="${k.id}" data-v="50" ${dis}>+50</button>
           <button class="btn-sm btn-danger" data-act="adj-reset" data-id="${k.id}" ${dis}>Op 0</button></div>
-        <p class="small muted" style="margin-top:-6px">Punten bijgeven of afhalen telt niet mee voor de samen-pot.</p>
+        <p class="small muted">Punten bijgeven of afhalen telt niet mee voor de samen-pot.</p>
+        <div class="sep"></div>
         ${kidCodeHtml(k, dis)}
         ${p.claims?.length ? `<div class="small"><span class="label">Gekregen prijzen</span><ul class="history">${p.claims.slice(-5).reverse().map(c => `<li>${esc(c.prize)} <span class="muted">(${esc(c.at)})</span></li>`).join("")}</ul></div>` : ""}
         ${kidDirty(k0) ? `<p class="small"><b>Nog niet opgeslagen.</b> Tik op Opslaan om de wijzigingen te bewaren.</p>` : ""}
@@ -77,7 +81,7 @@ function viewParent() {
     body = (used.length ? used : ["en"]).map(lang => {
       const L = LANGS[lang], ls = Object.values(S.lists).filter(l => l.lang === lang).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
       return `<div class="card stack">
-        <div class="row between"><h3>${esc(L.name)}</h3><button class="btn-primary btn-sm" style="--kid:var(--accent)" data-act="new-list" data-lang="${lang}">+ Nieuwe lijst</button></div>
+        <div class="row between"><h3>${esc(L.name)}</h3><button class="btn-primary btn-sm" data-act="new-list" data-lang="${lang}">+ Nieuwe lijst</button></div>
         <div>${ls.length ? ls.map(l => `<div class="lrow"><div class="t"><b>${esc(l.title)}</b><span class="small muted">${l.words?.length || 0} woorden · ${l.kid_id ? esc(kidById(l.kid_id)?.name || "?") : "alle kinderen"}${l.active === false ? " · verborgen" : ""}</span></div>
           <button class="btn-sm btn-ghost" data-act="toggle-active" data-id="${l.id}" ${dis}>${l.active === false ? "Tonen" : "Verbergen"}</button>
           <button class="btn-sm" data-act="edit-list" data-id="${l.id}">Bewerk</button></div>`).join("") : `<p class="small muted">Nog geen lijsten.</p>`}</div>
@@ -91,9 +95,9 @@ function viewParent() {
         <p class="small muted">Op de telefoon: open <b>${esc(SITE.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</b>, tik op "Ik heb een code" en vul de code in. Of stuur deze link:</p>
         <div class="row"><input id="joinlink" readonly value="${esc(SITE + "#code=" + (S.codes?.join_code || ""))}"><button class="btn-sm" data-act="copy" data-target="joinlink">Kopieer</button></div>
         <details><summary class="small">Zelf een code kiezen</summary>
-          <div class="stack" style="margin-top:8px">
+          <div class="stack mt-2">
             <p class="small muted">6 tot 10 letters of cijfers. Kies iets wat niet makkelijk te raden is, want met deze code kom je in jullie gezin. Telefoons die al meedoen blijven aangemeld.</p>
-            <div class="grid2"><input id="own-code" maxlength="10" placeholder="Bijv. TIJGER77" aria-label="Eigen gezinscode" autocapitalize="characters" style="text-transform:uppercase"><button data-act="set-join-code" ${dis}>Code instellen</button></div>
+            <div class="grid2"><input id="own-code" maxlength="10" placeholder="Bijv. TIJGER77" aria-label="Eigen gezinscode" autocapitalize="characters" class="upper"><button data-act="set-join-code" ${dis}>Code instellen</button></div>
           </div></details>
         <button class="btn-sm btn-ghost" data-act="new-codes" ${dis}>${S.confirmCodes ? "Echt een nieuwe gezinscode maken?" : "Nieuwe gezinscode laten maken"}</button></div>
       <div class="card stack"><h3>Twee ouders</h3>
@@ -109,14 +113,14 @@ function viewParent() {
         <h3>Mail als een doel gehaald is</h3>
         <label class="switch"><input type="checkbox" id="g-mail" ${st.goalMail !== false ? "checked" : ""}> Mail sturen als een kind het puntendoel haalt of de samen-pot vol is</label>
         <p class="small muted">De mail gaat naar het e-mailadres waarmee je inlogt, één keer per keer dat een pot vol raakt.</p>
-        <button class="btn-primary" style="--kid:var(--accent)" data-act="save-settings" ${dis}>Opslaan</button></div>
+        <button class="btn-primary" data-act="save-settings" ${dis}>Opslaan</button></div>
       <div class="card stack"><h3>Pincode voor prijzen</h3>
         <p class="small muted">Nodig als een kind op de eigen telefoon een prijs claimt. Na 5 foute pogingen kan er 15 minuten geen prijs geclaimd worden.</p>
         <div class="grid2"><input id="newpin" type="password" inputmode="numeric" maxlength="8" placeholder="Nieuwe code (4-8 cijfers)" aria-label="Nieuwe pincode"><button data-act="save-pin" ${dis}>Wijzig code</button></div></div>
       ${devicesHtml(dis)}
       <div class="footer"><button class="linkbtn" data-act="ask-logout">Uitloggen</button></div>`;
   }
-  return `<div style="--kid:var(--accent)">` + topBar("Beheer", "home") + `<div class="stack-lg">
+  return `<div>` + topBar("Beheer", "home") + `<div class="stack-lg">
     <div class="ptabs">${tabs.map(([t, n]) => `<button class="btn-sm" data-act="ptab" data-v="${t}" aria-pressed="${S.parentTab === t}">${n}</button>`).join("")}</div>
     ${body}</div></div>`;
 }
@@ -133,10 +137,10 @@ function timeHtml(p) {
   for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); last7.push({ d, s: days[dayKey(d)] || 0 }); }
   const week = last7.reduce((a, x) => a + x.s, 0), max = Math.max(...last7.map(x => x.s), 1);
   const names = ["zo", "ma", "di", "wo", "do", "vr", "za"];
-  return `<div class="stack" style="gap:6px"><span class="label">Oefentijd</span>
+  return `<div class="stack-sm"><span class="label">Oefentijd</span>
     <div class="timestats small"><span>Vandaag <b>${fmtDur(last7[6].s)}</b></span><span>Laatste 7 dagen <b>${fmtDur(week)}</b></span><span>Totaal <b>${fmtDur(p.time)}</b></span></div>
     <div class="timebars" role="img" aria-label="Oefentijd per dag, laatste 7 dagen">${last7.map((x, i) => `<div class="tb" title="${names[x.d.getDay()]}: ${fmtDur(x.s)}"><span class="tb-v small">${x.s >= 30 ? Math.round(x.s / 60) : ""}</span><span class="tb-bar" style="height:${x.s ? Math.max(4, Math.round(x.s / max * 44)) : 2}px"></span><span class="tb-d small muted">${i === 6 ? "nu" : names[x.d.getDay()]}</span></div>`).join("")}</div>
-    <p class="small muted" style="margin:0">Minuten per dag. Pauzes tellen niet mee (hooguit anderhalve minuut per woord). Bijgehouden sinds 6 november 2026.</p></div>`;
+    <p class="small muted">Minuten per dag. Pauzes tellen niet mee (hooguit anderhalve minuut per woord). Bijgehouden sinds 6 november 2026.</p></div>`;
 }
 
 function openEdit(id, imp) {
@@ -154,7 +158,7 @@ function openEdit(id, imp) {
 }
 function viewEdit() {
   const E = S.edit, L = LANGS[E.lang] || LANGS.en, isNew = !E.id;
-  return `<div style="--kid:var(--accent)">` + topBar(isNew ? "Nieuwe lijst" : "Lijst bewerken", "parent") + `<div class="stack-lg">
+  return `<div>` + topBar(isNew ? "Nieuwe lijst" : "Lijst bewerken", "parent") + `<div class="stack-lg">
     ${E.imported ? `<div class="card small"><b>${E.words.length} woordjes klaargezet vanuit de scanner.</b> Kijk ze even na en tik op Opslaan.${E.kidMiss ? ` Ik vond geen kind met de naam "${esc(E.kidMiss)}"; kies hieronder voor wie de lijst is.` : ""}</div>` : ""}
     <div class="field"><label class="label" for="ltitle">Naam van de lijst</label><input id="ltitle" value="${esc(E.title)}" placeholder="Bijv. ${esc(L.name)} H3 woordenlijst A" maxlength="80"></div>
     <div class="grid2">
@@ -172,12 +176,12 @@ function viewEdit() {
       <textarea id="bulk" placeholder="de hond = le chien&#10;de kat = le chat"></textarea>
       <div class="grid2"><button data-act="bulk-add">Toevoegen aan de lijst</button><button class="btn-ghost" data-act="bulk-swap">Toevoegen (talen omgedraaid)</button></div>
       <details><summary class="small">Woordjes uit een foto halen met ChatGPT, Gemini of Copilot</summary>
-        <div class="stack" style="margin-top:8px"><p class="small muted">Maak in de AI-app een foto van de bladzijde, plak deze opdracht erbij en plak het antwoord hierboven.</p>
+        <div class="stack mt-2"><p class="small muted">Maak in de AI-app een foto van de bladzijde, plak deze opdracht erbij en plak het antwoord hierboven.</p>
         <div class="prompt-box" id="aiprompt">${esc(AI_PROMPT)}</div><button class="btn-sm" data-act="copy" data-target="aiprompt">Kopieer opdracht</button></div></details>
     </div>
     <div class="card stack">
       <div class="row between"><h3>Woordjes (${E.words.length})</h3><button class="btn-sm" data-act="add-row">+ Rij</button></div>
-      <div style="overflow-x:auto"><table class="wtable"><thead><tr><th class="label" style="text-align:left">Nederlands</th><th class="label" style="text-align:left">${esc(L.name)}</th><th></th></tr></thead><tbody>
+      <div class="wtable-wrap"><table class="wtable"><thead><tr><th class="label">Nederlands</th><th class="label">${esc(L.name)}</th><th></th></tr></thead><tbody>
       ${E.words.map((w, i) => `<tr><td><input id="wn-${i}" data-row="${i}" data-f="nl" value="${esc(w.nl)}" aria-label="Nederlands ${i + 1}"></td><td><input id="wv-${i}" data-row="${i}" data-f="vt" value="${esc(w.vt)}" aria-label="${esc(L.name)} ${i + 1}"></td><td><button class="btn-sm btn-ghost" data-act="del-row" data-i="${i}" aria-label="Verwijder rij">✕</button></td></tr>`).join("")}
       </tbody></table></div>
     </div>

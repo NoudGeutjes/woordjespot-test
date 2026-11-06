@@ -365,18 +365,21 @@ function jarSVG(k, fill) {
     <defs><clipPath id="${id}"><path d="M22 38 h76 q8 0 8 10 v94 q0 12 -12 12 h-68 q-12 0 -12 -12 v-94 q0 -10 8 -10z"/></clipPath></defs>
     <rect x="30" y="16" width="60" height="20" rx="6" fill="${col}"/>
     <rect x="26" y="30" width="68" height="10" rx="4" fill="${col}" opacity=".75"/>
-    <g clip-path="url(#${id})"><rect x="0" y="${y.toFixed(1)}" width="120" height="${(h + 4).toFixed(1)}" fill="var(--gold-bg)"/>${nuts.join("")}</g>
-    <path d="M22 38 h76 q8 0 8 10 v94 q0 12 -12 12 h-68 q-12 0 -12 -12 v-94 q0 -10 8 -10z" fill="none" stroke="var(--muted)" stroke-width="3"/>
+    <g clip-path="url(#${id})"><rect x="0" y="${y.toFixed(1)}" width="120" height="${(h + 4).toFixed(1)}" fill="var(--jar-fill)"/>${nuts.join("")}</g>
+    <path d="M22 38 h76 q8 0 8 10 v94 q0 12 -12 12 h-68 q-12 0 -12 -12 v-94 q0 -10 8 -10z" fill="none" stroke="var(--jar-line)" stroke-width="3"/>
     <path d="M24 56 v70" stroke="var(--card)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
   </svg>`;
 }
-const brandMark = () => `<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="2.5" width="16" height="5" rx="1.8" fill="var(--accent)"/><path d="M9.5 9h21q3.5 0 3.5 3.5v19.5q0 4-4 4H10q-4 0-4-4V12.5Q6 9 9.5 9z" fill="var(--gold-bg)" stroke="var(--ink)" stroke-width="2.2"/><g font-family="var(--font-display)" font-weight="800" font-size="7.5" text-anchor="middle" fill="var(--card)"><g transform="rotate(4 20 19)"><rect x="15.5" y="14.5" width="9" height="9" rx="2" fill="var(--c2)"/><text x="20" y="21.6">a</text></g><g transform="rotate(-8 14.5 28)"><rect x="10" y="23.5" width="9" height="9" rx="2" fill="var(--c0)"/><text x="14.5" y="30.4">é</text></g><g transform="rotate(7 25.5 28.5)"><rect x="21" y="24" width="9" height="9" rx="2" fill="var(--c1)"/><text x="25.5" y="31">ß</text></g></g></svg>`;
+/* Woordmerk (sinds versie 29): "Woordjes" + lime "pot", met letterblokjes. Klein in de bovenbalk, groot op het welkomstscherm. */
+const brandMark = (big, tag = "div") => big
+  ? `<${tag} class="wordmark wm-lg"><span class="wm-w">Woordjes</span><span class="wm-pot">pot</span><svg class="wm-swoosh" viewBox="0 0 100 14" aria-hidden="true"><path d="M5 10 Q50 1 95 8" fill="none" stroke="var(--brand-purple)" stroke-width="5" stroke-linecap="round"/></svg><i class="wm-tile t1" aria-hidden="true">ç</i><i class="wm-tile p t2" aria-hidden="true">é</i><i class="wm-tile p t3" aria-hidden="true">ñ</i><i class="wm-tile t4" aria-hidden="true">ß</i><svg class="wm-sparks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="var(--brand-lime)" stroke-width="4.5" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"><path vector-effect="non-scaling-stroke" d="M44 4 L47 11"/><path vector-effect="non-scaling-stroke" d="M51 2 L51 10"/><path vector-effect="non-scaling-stroke" d="M58 4 L55 11"/><path vector-effect="non-scaling-stroke" d="M4 58 L11 60"/><path vector-effect="non-scaling-stroke" d="M5 68 L11 66"/><path vector-effect="non-scaling-stroke" d="M96 56 L89 59"/><path vector-effect="non-scaling-stroke" d="M95 66 L89 64"/></g></svg></${tag}>`
+  : `<${tag} class="wordmark"><span class="wm-w">Woordjes</span><span class="wm-pot">pot</span><i class="wm-tile p t-mini" aria-hidden="true">é</i></${tag}>`;
 function topBar(title, back) {
   const help = ["home", "kid", "parent"].includes(S.view) ? `<button class="btn-ghost btn-sm help-btn" data-act="help" aria-label="Uitleg: hoe werkt Woordjespot?">?</button>` : "";
-  const right = S.view === "home" && isParent() ? `<div class="row" style="gap:6px;flex-wrap:nowrap">${help}<button class="btn-ghost btn-sm" data-act="open-parent">Beheer</button></div>` : help || `<span style="width:64px"></span>`;
+  const right = S.view === "home" && isParent() ? `<div class="top-actions">${help}<button class="btn-ghost btn-sm" data-act="open-parent">Beheer</button></div>` : help || `<span class="top-spacer"></span>`;
   return `<div class="top">
-    ${back ? `<button class="btn-ghost btn-sm" data-act="${back}">← Terug</button>` : `<div class="brand">${brandMark()}<h1>Woordjespot</h1></div>`}
-    ${title ? `<h2 style="flex:1;text-align:center;font-size:1.1rem">${esc(title)}</h2>` : ""}
+    ${back ? `<button class="btn-ghost btn-sm" data-act="${back}">← Terug</button>` : `<div class="brand">${brandMark(false, "h1")}</div>`}
+    ${title ? `<h2 class="top-title">${esc(title)}</h2>` : ""}
     ${right}
   </div>`;
 }

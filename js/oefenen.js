@@ -197,9 +197,9 @@ function viewDone() {
   const remaining = Math.max(0, k.goal - p.points), score = P.firstGood / P.n;
   const title = score === 1 ? "Foutloos!" : score >= .7 ? "Goed gedaan!" : "Lekker geoefend!";
   return `<div ${kidStyle(k)} class="stack-lg">${topBar("", "kid")}
-    <div class="card stack" style="text-align:center">
+    <div class="card stack done-card">
       <h1>${title}</h1>
-      <div><span class="num bigpts" style="color:var(--kid)">${P.pts > 0 ? "+" : ""}${P.pts}</span> <span class="muted">punten</span></div>
+      <div><span class="num bigpts done-pts">${P.pts > 0 ? "+" : ""}${P.pts}</span> <span class="muted">punten</span></div>
       <p>${P.firstGood} van de ${P.n} goed${P.fixed ? ` · ${P.fixed} ${P.fixed === 1 ? "fout woord" : "foute woorden"} bij de herhaling alsnog goed` : ""}${P.best >= 3 ? ` · langste reeks ${P.best}` : ""}${P.mastered ? ` · ${P.mastered} ${P.mastered === 1 ? "woord" : "woorden"} nu gekend` : ""}</p>
       <div class="bar"><i style="width:${pct(p.points, k.goal)}%"></i></div>
       <p class="small">${remaining ? `Nog ${remaining} punten tot ${esc(k.prize)}` : "Je pot is vol! Claim je prijs."}</p>
