@@ -1,0 +1,193 @@
+<div id="wp-access-proposal">
+  <div class="wp-preview viz-dotted-background">
+    <main class="wp-phone" aria-label="Woordjespot toegang">
+      <section class="wp-screen" data-screen="welcome" aria-label="Welkom bij Woordjespot">
+        <header class="wp-welcome-brand"><img src="../../icons/logo.png" alt="Woordjespot"></header>
+        <div class="wp-illustration" aria-hidden="true">
+          <span class="wp-floating wp-letter-a">é</span><span class="wp-floating wp-letter-b">ç</span>
+          <div class="wp-jar"><div class="wp-lid"></div><div class="wp-balls"><span>é</span><span>ñ</span><span>ö</span><span>ç</span><span>ß</span><span>à</span><span>é</span></div><span class="wp-jar-label">Jouw<br><b>woordjes</b></span></div>
+        </div>
+        <div class="wp-heading-group"><p class="wp-eyebrow">Kleine rondjes. Grote stappen.</p><h1>Jouw woordjes.<br>Jouw volle pot.</h1><p class="wp-intro">Oefen de woordjes van school<br>en spaar voor iets leuks.</p></div>
+        <div class="wp-actions"><button class="cursor-interaction wp-button wp-main" data-go="family">Ik heb een code <span aria-hidden="true">→</span></button><button class="cursor-interaction wp-button wp-secondary" data-go="parent">Ik ben ouder</button></div>
+        <button class="cursor-interaction wp-text-button" data-go="help"><span aria-hidden="true">?</span> Hoe werkt Woordjespot?</button>
+      </section>
+      <section class="wp-screen" data-screen="family" aria-label="Gezinscode invullen" hidden>
+        <header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar welkom" data-go="welcome">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header>
+        <div class="wp-step"><span>1</span> Jouw gezin</div>
+        <div class="wp-heading-group wp-align-left"><h1>Heb je een<br>gezinscode?</h1><p class="wp-intro">Vul de code in die je van je ouder hebt gekregen.</p></div>
+        <form class="wp-entry" data-form="family"><label for="wp-family-code">Gezinscode</label><input id="wp-family-code" class="wp-code" value="TEST27" autocomplete="off" readonly aria-describedby="wp-code-description"><p id="wp-code-description" class="wp-muted">Deze code gebruik je samen met je gezin.</p><button class="cursor-interaction wp-button wp-main" type="submit">Verder <span aria-hidden="true">→</span></button></form>
+        <div class="wp-note"><i data-lucide="key-round" aria-hidden="true"></i><p>Hierna kies je je naam en vul je jouw eigen geheime code in.</p></div>
+      </section>
+      <section class="wp-screen" data-screen="kids" aria-label="Kies je naam" hidden>
+        <header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar gezinscode" data-go="family">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header>
+        <div class="wp-step"><span>2</span> Jouw plek</div>
+        <div class="wp-heading-group wp-align-left"><h1>Wie gaat er<br>oefenen?</h1><p class="wp-intro">Tik op je eigen naam.</p></div>
+        <div class="wp-kids">
+          <button class="cursor-interaction wp-kid" data-kid="Sam"><span class="wp-avatar wp-sam" aria-hidden="true">🦊</span><span class="wp-kid-info"><b>Sam</b><span>58 van 100 punten</span><span class="wp-progress"><span style="width:58%"></span></span></span><i data-lucide="lock-keyhole" aria-hidden="true"></i></button>
+          <button class="cursor-interaction wp-kid" data-kid="Noor"><span class="wp-avatar wp-noor" aria-hidden="true">🐼</span><span class="wp-kid-info"><b>Noor</b><span>32 van 100 punten</span><span class="wp-progress wp-purple"><span style="width:32%"></span></span></span><i data-lucide="lock-keyhole" aria-hidden="true"></i></button>
+        </div>
+        <p class="wp-family-label">Ons testgezin</p>
+      </section>
+      <section class="wp-screen" data-screen="pin" aria-label="Geheime code" hidden>
+        <header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar namen" data-go="kids">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header>
+        <div class="wp-step"><span>3</span> Helemaal van jou</div>
+        <div class="wp-pin-avatar wp-avatar wp-sam" aria-hidden="true">🦊</div>
+        <div class="wp-heading-group"><h1>Hoi <span data-child-name>Sam</span>!</h1><p class="wp-intro">Vul je geheime code in.<br>Je hebt maar 4 cijfers nodig.</p></div>
+        <div class="wp-entry"><label for="wp-pin">Jouw geheime code</label><input id="wp-pin" class="wp-code wp-pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="••••" aria-describedby="wp-pin-description"><p class="wp-muted" id="wp-pin-description">Na het vierde cijfer ga je vanzelf verder.</p></div>
+        <button class="cursor-interaction wp-text-button" data-go="forgot">Code vergeten?</button>
+      </section>
+      <section class="wp-screen" data-screen="ready" aria-label="Aansluiting op het kindscherm" hidden>
+        <header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar namen" data-go="kids">←</button><img src="../../icons/logo.png" alt="Woordjespot"><button class="cursor-interaction wp-back" aria-label="Uitleg" data-go="help">?</button></header>
+        <div class="wp-score-card"><span class="wp-avatar wp-sam" aria-hidden="true">🦊</span><h1>Hoi <span data-child-name>Sam</span>!</h1><p class="wp-score">58 <span>punten</span></p><p>Nog 42 punten tot je beloning!</p><div class="wp-progress"><span style="width:58%"></span></div><p class="wp-muted">58 / 100 punten · 58% gevuld</p><div class="wp-prize"><span>Je spaart voor</span><b>IJsje</b></div></div>
+        <h2>Mijn woordenlijsten</h2><div class="wp-list"><span class="wp-check" aria-hidden="true">✓</span><div><b>Frans H1</b><p>0 van 6 gekend</p></div></div>
+        <button class="cursor-interaction wp-button wp-main" data-go="welcome">Terug naar het begin</button>
+      </section>
+      <section class="wp-screen" data-screen="parent" aria-label="Inloggen als ouder" hidden>
+        <header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar welkom" data-go="welcome">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header>
+        <div class="wp-heading-group wp-align-left"><p class="wp-eyebrow">Voor ouders</p><h1>Alles klaar<br>voor een rondje.</h1><p class="wp-intro">Beheer de woordenlijsten en kies samen iets leuks om voor te sparen.</p></div>
+        <div class="wp-entry"><label for="wp-email">E-mailadres</label><input id="wp-email" type="email" placeholder="Je e-mailadres" readonly><label for="wp-password">Wachtwoord</label><input id="wp-password" type="password" placeholder="Je wachtwoord" readonly><button class="cursor-interaction wp-text-button wp-forgot" data-go="recovery">Wachtwoord vergeten?</button><button class="cursor-interaction wp-button wp-main" data-go="kids">Inloggen <span aria-hidden="true">→</span></button></div>
+        <button class="cursor-interaction wp-text-button" data-go="signup">Nieuw hier? Maak een account</button>
+      </section>
+      <section class="wp-screen" data-screen="help" aria-label="Zo werkt Woordjespot" hidden><header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar welkom" data-go="welcome">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header><h1>Een rondje<br>voor je pot.</h1><div class="wp-explain"><p><b>1. Je eigen woordjes</b><br>Een ouder zet je woordenlijst klaar.</p><p><b>2. Oefenen op jouw manier</b><br>Flitsen, kiezen of zelf typen.</p><p><b>3. Sparen voor iets leuks</b><br>Goede antwoorden vullen je pot.</p></div><button class="cursor-interaction wp-button wp-main" data-go="welcome">Klinkt goed!</button></section>
+      <section class="wp-screen" data-screen="forgot" aria-label="Code of wachtwoord vergeten" hidden><header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug" data-go="welcome">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header><h1>Even hulp<br>vragen.</h1><p class="wp-intro">Geheime code vergeten? Je ouder kan hem wissen. Daarna kies je een nieuwe.</p><button class="cursor-interaction wp-button wp-main" data-go="kids">Terug naar je naam</button></section>
+      <section class="wp-screen" data-screen="recovery" aria-label="Wachtwoord herstellen" hidden><header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar ouderinlog" data-go="parent">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header><h1>We helpen<br>je weer verder.</h1><p class="wp-intro">Met een herstelmail kies je een nieuw wachtwoord.</p><div class="wp-entry"><label for="wp-recovery-email">E-mailadres</label><input id="wp-recovery-email" type="email" placeholder="Je e-mailadres" readonly><button class="cursor-interaction wp-button wp-main" data-go="parent">Terug naar inloggen</button></div></section>
+      <section class="wp-screen" data-screen="signup" aria-label="Een gezin starten" hidden><header class="wp-top"><button class="cursor-interaction wp-back" aria-label="Terug naar ouderinlog" data-go="parent">←</button><img src="../../icons/logo.png" alt="Woordjespot"><span class="wp-top-spacer"></span></header><h1>Samen een<br>goede start.</h1><p class="wp-intro">Als ouder maak je een account en zet je de woordjes en beloningen klaar.</p><button class="cursor-interaction wp-button wp-main" data-go="parent">Terug naar inloggen</button></section>
+      <div class="wp-announcement" aria-live="polite"></div>
+    </main>
+  </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
+#wp-access-proposal{--wp-navy:#17172b;--wp-blue:#4263ff;--wp-lime:#d6f45b;--wp-white:#fff;--wp-muted:#c3caef;--wp-purple:#8657ff;font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-access-proposal *{box-sizing:border-box}
+#wp-access-proposal .wp-preview{display:flex;justify-content:center;padding:22px 12px}
+#wp-access-proposal .wp-phone{background:var(--wp-navy);color:var(--wp-white);width:390px;max-width:100%;border-radius:28px;overflow:hidden;box-shadow:0 12px 36px #0003;min-width:0}
+#wp-access-proposal .wp-screen{padding:24px;min-height:720px;display:flex;flex-direction:column;gap:24px}
+#wp-access-proposal [hidden]{display:none!important}
+#wp-access-proposal h1,#wp-access-proposal h2,#wp-access-proposal p{margin:0}
+#wp-access-proposal h1,#wp-access-proposal h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+#wp-access-proposal h1{font-size:34px}
+#wp-access-proposal h2{font-size:24px}
+#wp-access-proposal .wp-welcome-brand{text-align:center}
+#wp-access-proposal .wp-welcome-brand img{width:244px;max-width:100%;height:auto;display:block;margin:auto}
+#wp-access-proposal .wp-heading-group{display:grid;gap:12px;text-align:center}
+#wp-access-proposal .wp-eyebrow{color:var(--wp-lime);font-size:14px;font-weight:700}
+#wp-access-proposal .wp-intro{font-size:16px;line-height:1.5;color:var(--wp-muted)}
+#wp-access-proposal .wp-align-left{text-align:left}
+#wp-access-proposal .wp-actions{display:grid;gap:12px}
+#wp-access-proposal button,#wp-access-proposal input{font:inherit}
+#wp-access-proposal .wp-button{border:0;border-radius:18px;min-height:54px;padding:14px 18px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+#wp-access-proposal .wp-main{color:var(--wp-navy);background:var(--wp-lime);box-shadow:0 3px 0 #a9c62a}
+#wp-access-proposal .wp-secondary{color:var(--wp-white);background:#24263f;border:1px solid #535b86;box-shadow:none}
+#wp-access-proposal .wp-text-button{border:0;background:transparent;color:var(--wp-muted);min-height:44px;align-self:center;padding:8px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#wp-access-proposal .wp-text-button>span{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #6874b5;border-radius:50%;margin-right:4px;text-decoration:none}
+#wp-access-proposal .wp-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-bottom:10px}
+#wp-access-proposal .wp-top img{width:126px;max-width:100%;height:auto;justify-self:center}
+#wp-access-proposal .wp-back{width:44px;height:44px;border:1px solid #535b86;border-radius:14px;background:transparent;color:var(--wp-white);font-size:22px}
+#wp-access-proposal .wp-step{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--wp-muted)}
+#wp-access-proposal .wp-step>span{display:grid;place-items:center;background:#2a3063;color:var(--wp-lime);width:28px;height:28px;border-radius:10px;font-weight:700}
+#wp-access-proposal .wp-entry{display:flex;flex-direction:column;gap:12px;background:#222644;border:1px solid #424d8b;padding:20px;border-radius:22px}
+#wp-access-proposal .wp-entry label{font-size:14px;font-weight:700}
+#wp-access-proposal .wp-entry input{width:100%;min-width:0;min-height:52px;padding:12px;border:1px solid #919ccf;border-radius:12px;background:#fff;color:var(--wp-navy);font-size:16px}
+#wp-access-proposal .wp-entry .wp-code{text-align:center;font-size:27px;font-weight:700;letter-spacing:.16em;min-height:64px}
+#wp-access-proposal .wp-muted{color:var(--wp-muted);font-size:14px;line-height:1.5}
+#wp-access-proposal .wp-note{display:flex;align-items:flex-start;gap:12px;color:var(--wp-muted);font-size:14px;line-height:1.5}
+#wp-access-proposal .wp-note>svg{flex:none;margin-top:3px;color:var(--wp-lime)}
+#wp-access-proposal .wp-kids{display:grid;gap:12px}
+#wp-access-proposal .wp-kid{display:flex;align-items:center;gap:14px;background:#fff;color:var(--wp-navy);border:0;border-radius:20px;padding:18px 16px;text-align:left;width:100%}
+#wp-access-proposal .wp-avatar{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:29px;border:2px solid var(--wp-blue);background:#eef1ff}
+#wp-access-proposal .wp-noor{border-color:var(--wp-purple);background:#f1eaff}
+#wp-access-proposal .wp-kid-info{display:grid;gap:6px;flex:1;min-width:0}
+#wp-access-proposal .wp-kid-info>b{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800}
+#wp-access-proposal .wp-kid-info>span:not(.wp-progress){font-size:14px;color:#62657a}
+#wp-access-proposal .wp-kid>svg{color:#62657a;flex:none;width:18px;height:18px}
+#wp-access-proposal .wp-progress{display:block;width:100%;height:8px;background:#e8ecff;border-radius:99px;overflow:hidden}
+#wp-access-proposal .wp-progress>span{height:100%;background:var(--wp-blue);display:block;border-radius:99px}
+#wp-access-proposal .wp-purple>span{background:var(--wp-purple)}
+#wp-access-proposal .wp-family-label{text-align:center;color:var(--wp-muted);font-size:14px;margin-top:4px}
+#wp-access-proposal .wp-pin-avatar{align-self:center;width:80px;height:80px;font-size:43px;margin-top:8px}
+#wp-access-proposal .wp-pin-input{letter-spacing:.3em}
+#wp-access-proposal .wp-forgot{align-self:flex-end;text-align:right;padding:0;min-height:36px}
+#wp-access-proposal .wp-score-card{display:grid;gap:14px;background:linear-gradient(135deg,#262e70,#17172b);border:1px solid #5365c5;border-radius:24px;padding:22px}
+#wp-access-proposal .wp-score-card>p:not(.wp-score){font-size:14px;line-height:1.5;color:var(--wp-muted)}
+#wp-access-proposal .wp-score{font-family:'Bricolage Grotesque',sans-serif;font-size:48px;font-weight:800;line-height:1.1}
+#wp-access-proposal .wp-score>span{color:var(--wp-lime);font-size:24px}
+#wp-access-proposal .wp-score-card .wp-progress{height:12px;background:#ffffff24}
+#wp-access-proposal .wp-score-card .wp-progress>span{background:var(--wp-lime)}
+#wp-access-proposal .wp-prize{display:grid;gap:4px;border-top:1px solid #6576c477;padding-top:14px}
+#wp-access-proposal .wp-prize>span{color:var(--wp-muted);font-size:14px}
+#wp-access-proposal .wp-prize>b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px}
+#wp-access-proposal .wp-list{display:flex;align-items:center;gap:12px;background:#fff;color:var(--wp-navy);border-radius:18px;padding:18px}
+#wp-access-proposal .wp-list p{font-size:14px;color:#62657a;margin-top:4px}
+#wp-access-proposal .wp-check{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--wp-blue);color:#fff;font-weight:700}
+#wp-access-proposal .wp-explain{display:grid;gap:24px;color:var(--wp-muted);line-height:1.5;font-size:16px}
+#wp-access-proposal .wp-explain b{color:var(--wp-white)}
+#wp-access-proposal .wp-illustration{height:160px;position:relative;display:grid;place-items:center;margin-top:-10px}
+#wp-access-proposal .wp-jar{width:112px;height:124px;position:relative;border:3px solid #91dbff;border-radius:32px 32px 26px 26px;background:linear-gradient(110deg,#7ce6ff44,#ffffff08 35%,#4263ff44);box-shadow:inset 8px 0 10px #ffffff15,0 12px 24px #4263ff22;transform:rotate(-7deg)}
+#wp-access-proposal .wp-jar::before{content:'';position:absolute;top:20px;left:10px;height:44px;width:5px;border-radius:9px;background:#ffffffa3}
+#wp-access-proposal .wp-lid{position:absolute;top:-15px;left:19px;width:68px;height:22px;border-radius:10px;background:linear-gradient(#36c9ff,#4263ff);border:2px solid #a4f1ff}
+#wp-access-proposal .wp-balls{position:absolute;inset:42px 8px 6px;display:flex;justify-content:center;align-content:flex-end;gap:0;flex-wrap:wrap}
+#wp-access-proposal .wp-balls>span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#f5ffaf,var(--wp-lime));border:1px solid #a9c62a;color:var(--wp-navy);font-weight:700;font-size:18px;margin:-2px 0;box-shadow:inset -2px -2px 0 #92bd1344}
+#wp-access-proposal .wp-jar-label{position:absolute;right:-29px;top:15px;transform:rotate(18deg);padding:6px 9px;border:2px solid var(--wp-lime);background:#fff;border-radius:9px;color:var(--wp-navy);font-size:10px;line-height:1.15;box-shadow:0 3px 8px #0002}
+#wp-access-proposal .wp-floating{position:absolute;display:grid;place-items:center;width:36px;height:40px;border-radius:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:27px;font-weight:800}
+#wp-access-proposal .wp-letter-a{left:17%;top:25px;transform:rotate(-17deg);background:#4263ff;color:#fff}
+#wp-access-proposal .wp-letter-b{right:14%;top:75px;transform:rotate(16deg);background:#8657ff;color:#fff}
+#wp-access-proposal .wp-announcement:empty{display:none}
+@media(max-width:440px){#wp-access-proposal .wp-preview{padding:12px 0}#wp-access-proposal .wp-screen{padding:22px 20px}#wp-access-proposal .wp-phone{border-radius:22px}}
+@media(max-width:350px){#wp-access-proposal .wp-screen{padding:20px 16px;gap:22px}#wp-access-proposal h1{font-size:30px}#wp-access-proposal .wp-entry{padding:16px}#wp-access-proposal .wp-welcome-brand img{width:220px}#wp-access-proposal .wp-illustration{height:144px}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('wp-access-proposal');
+  const phone = root.querySelector('.wp-phone');
+  const settings = { width: '390', illustration: true };
+  let selectedName = 'Sam';
+  function show(screen, save = true) {
+    root.querySelectorAll('[data-screen]').forEach(panel => { panel.hidden = panel.dataset.screen !== screen; });
+    root.querySelectorAll('[data-child-name]').forEach(el => { el.textContent = selectedName; });
+    const noor = selectedName === 'Noor';
+    const points = noor ? 32 : 58;
+    root.querySelectorAll('.wp-pin-avatar,.wp-score-card>.wp-avatar').forEach(el => {
+      el.textContent = noor ? '🐼' : '🦊';
+      el.classList.toggle('wp-noor',noor);
+    });
+    root.querySelector('.wp-score').innerHTML = points+' <span>punten</span>';
+    root.querySelector('.wp-score-card>p:not(.wp-score):not(.wp-muted)').textContent = 'Nog '+(100-points)+' punten tot je beloning!';
+    root.querySelector('.wp-score-card>.wp-muted').textContent = points+' / 100 punten · '+points+'% gevuld';
+    root.querySelector('.wp-score-card .wp-progress>span').style.width=points+'%';
+    const input = root.querySelector('#wp-pin');
+    if (screen !== 'pin') input.value = '';
+    root.querySelector('.wp-announcement').textContent = '';
+    if (save && window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{screen,child:selectedName},privateContent:{width:settings.width,illustration:settings.illustration}}).catch(() => {});
+  }
+  function renderSettings() {
+    phone.style.width = settings.width + 'px';
+    root.querySelector('.wp-illustration').hidden = !settings.illustration;
+  }
+  root.addEventListener('click', e => {
+    const child = e.target.closest('[data-kid]');
+    if (child) { selectedName = child.dataset.kid; show('pin'); return; }
+    const button = e.target.closest('[data-go]');
+    if (button) show(button.dataset.go);
+  });
+  root.querySelector('[data-form="family"]').addEventListener('submit',e => {e.preventDefault();show('kids');});
+  root.querySelector('#wp-pin').addEventListener('input',e => {if (/^[0-9]{4}$/.test(e.target.value)) show('ready');});
+  function restore(state) {
+    if (!state) return;
+    if (['Sam','Noor'].includes(state.modelContent?.child)) selectedName = state.modelContent.child;
+    if (['320','390'].includes(state.privateContent?.width)) settings.width=state.privateContent.width;
+    if (typeof state.privateContent?.illustration === 'boolean') settings.illustration=state.privateContent.illustration;
+    renderSettings();
+    const screen=state.modelContent?.screen;
+    if (root.querySelector('[data-screen="'+String(screen).replace(/[^a-z]/g,'')+'"]')) show(screen,false);
+  }
+  renderSettings();
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+  if (globalThis.Tweak) {
+    const tweak=new Tweak({container:phone,onChange:renderSettings});
+    tweak.addSelect(settings,'width',{label:'Mobiele breedte',options:[{label:'320 px',value:'320'},{label:'390 px',value:'390'}]});
+    tweak.addToggle(settings,'illustration',{label:'Spaarpot op welkomscherm'});
+  }
+})();
+</script>
