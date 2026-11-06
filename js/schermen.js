@@ -175,16 +175,20 @@ function modalHtml() {
       <div class="grid2"><button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button><button class="btn-primary" type="submit" ${M.busy ? "disabled" : ""}>${M.busy ? "…" : "OK"}</button></div>
     </form></div>`;
   if (M.type === "kidcode") {
-    const k = kidById(M.kid);
+    const k = kidById(M.kid), lockLeft = codeLockLeft(M.kid);
+    // Bestaande code: na 4 cijfers controleert de app vanzelf (geen OK-knop). Nieuwe code: twee keer invullen en Bewaar.
+    const status = lockLeft > 0 ? `Te vaak een foute code. Probeer het over <span id="kc-timer">${fmtWait(lockLeft)}</span> opnieuw.`
+      : M.busy && !M.isNew ? "Code controleren…" : "";
     return `<div class="overlay" data-act="close-modal-bg"><form class="modal pop stack" data-form="kidcode" autocomplete="off" ${kidStyle(k)}>
       <div class="row row-md">${avatarHtml(k, 40)}<h3>${M.isNew ? "Kies je eigen code" : `Hoi ${esc(k?.name || "")}!`}</h3></div>
       <p id="kc-hint" class="small muted">${M.isNew
         ? `Kies 4 cijfers die alleen jij weet. Die vul je voortaan in als je gaat oefenen, zodat niemand anders voor ${esc(k?.name || "jou")} kan oefenen.`
         : "Vul je eigen code in (4 cijfers)."}</p>
-      <input id="kc1" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" enterkeyhint="done" spellcheck="false" required aria-describedby="kc-hint" aria-label="${M.isNew ? "Nieuwe code" : "Je code"}">
-      ${M.isNew ? `<input id="kc2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" enterkeyhint="done" spellcheck="false" required aria-label="Nog een keer" placeholder="nog een keer">` : ""}
-      ${M.err ? `<p class="err">${esc(M.err)}</p>` : ""}
-      <div class="grid2"><button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button><button class="btn-primary" type="submit" ${M.busy ? "disabled" : ""}>${M.busy ? "…" : M.isNew ? "Bewaar" : "OK"}</button></div>
+      <input id="kc1" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" enterkeyhint="done" spellcheck="false" required aria-describedby="kc-hint kc-status" aria-label="${M.isNew ? "Nieuwe code" : "Je code"}" ${M.busy || lockLeft > 0 ? "disabled" : ""}>
+      ${M.isNew ? `<input id="kc2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" enterkeyhint="done" spellcheck="false" required aria-label="Nog een keer" placeholder="nog een keer" ${M.busy ? "disabled" : ""}>` : ""}
+      <p id="kc-status" class="${lockLeft > 0 || M.err ? "err" : "small muted"}" role="status" aria-live="polite">${status || (M.err ? esc(M.err) : "")}</p>
+      ${M.isNew ? `<div class="grid2"><button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button><button class="btn-primary" type="submit" ${M.busy ? "disabled" : ""}>${M.busy ? "…" : "Bewaar"}</button></div>`
+        : `<button type="button" class="btn-ghost" data-act="close-modal">Annuleer</button>`}
       ${M.isNew ? "" : `<p class="small muted">Code vergeten? Vraag je ouder om hem te wissen bij Beheer → Kinderen. Dan kies je een nieuwe.</p>`}
     </form></div>`;
   }

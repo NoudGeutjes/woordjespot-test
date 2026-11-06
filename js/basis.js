@@ -305,7 +305,32 @@ function codeLost(kid) {
 }
 // Kind kiest of vult de eigen code in op een telefoon of tablet met de gezinscode
 function askKidCode(k) {
-  S.modal = { type: "kidcode", kid: k.id, isNew: !!S.hasPin && !S.hasPin.has(k.id) }; render();
+  S.modal = { type: "kidcode", kid: k.id, isNew: !!S.hasPin && !S.hasPin.has(k.id) }; render(); tickCodeLock();
+}
+/* Blokkade na te veel foute codes (sinds versie 32). De server bewaakt het echt; de app onthoudt alleen
+   hoe lang het nog duurt om een aftelklok te tonen (ook na herladen, in localStorage wp-codelock).
+   scope "device" = dit toestel voor alle kinderen, "kid" = dat ene kind op alle toestellen. */
+function codeLockLeft(kid) {
+  const L = lsGet("wp-codelock"); if (!L) return 0;
+  const left = Math.ceil((L.until - Date.now()) / 1000);
+  if (left <= 0) { lsSet("wp-codelock", null); return 0; }
+  return L.scope === "kid" && L.kid !== kid ? 0 : left;
+}
+function setCodeLock(kid, scope, secs) {
+  lsSet("wp-codelock", { until: Date.now() + Math.max(1, +secs || 300) * 1000, scope: scope === "kid" ? "kid" : "device", kid });
+  tickCodeLock();
+}
+const fmtWait = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+let codeTimer = null;
+function tickCodeLock() {
+  clearInterval(codeTimer); codeTimer = null;
+  if (S.modal?.type !== "kidcode" || codeLockLeft(S.modal.kid) <= 0) return;
+  codeTimer = setInterval(() => {
+    const M = S.modal, left = M?.type === "kidcode" ? codeLockLeft(M.kid) : 0;
+    if (left > 0) { const t = document.getElementById("kc-timer"); if (t) t.textContent = fmtWait(left); return; }
+    clearInterval(codeTimer); codeTimer = null;
+    if (M?.type === "kidcode") { M.err = null; render(); }   // slot voorbij: veld weer open, focus terug
+  }, 1000);
 }
 function openKid(id) {
   S.kidId = id; lsSet("wp-kid", id); S.sel.lists = null; S.sel.lang = null; S.view = "kid";
