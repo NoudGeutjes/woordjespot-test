@@ -4,6 +4,10 @@
 "use strict";
 
 /* ---------- beheer (alleen ouders) ---------- */
+/* Inklapbare blokken bij Kinderen blijven open na opnieuw tekenen (kleur, plaatje, punten). */
+const KID_OPEN = {};
+function kidOpen(id, part) { return KID_OPEN[id + ":" + part] ? `data-id="${id}" data-part="${part}" open` : `data-id="${id}" data-part="${part}"`; }
+document.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.kid-extra[data-part]")) KID_OPEN[d.dataset.id + ":" + d.dataset.part] = d.open; }, true);
 function devicesHtml(dis) {
   const n = S.deviceCount, list = S.devices;
   let rows = "";
@@ -40,7 +44,7 @@ function viewParent() {
       const k = kidEdit(k0), p = prog(k.id);
       return `<div class="card stack" ${kidStyle(k)}>
         <div class="row between"><div class="row">${avatarHtml(k, 40)}<h3>${esc(k.name)}</h3></div><span class="num">${p.points} pt</span></div>
-        <details class="kid-extra"><summary>Oefentijd bekijken</summary>${timeHtml(p)}</details>
+        <details class="kid-extra" ${kidOpen(k.id, "tijd")}><summary>Oefentijd bekijken</summary>${timeHtml(p)}</details>
         <div class="sep"></div><h4 class="sect-title">Gegevens en prijs</h4>
         <div class="grid2">
           <div class="field"><label class="label" for="n-${k.id}">Naam</label><input id="n-${k.id}" value="${esc(k.name)}" maxlength="30"></div>
@@ -48,11 +52,11 @@ function viewParent() {
         </div>
         <div class="field"><label class="label" for="pr-${k.id}">Prijs</label><input id="pr-${k.id}" value="${esc(k.prize)}" maxlength="80"></div>
         <div class="field"><span class="label">Vakken</span><div class="langchecks">${Object.entries(LANGS).map(([c, L]) => `<label><input type="checkbox" id="lg-${k.id}-${c}" ${k.langs?.includes(c) ? "checked" : ""}> ${L.name}</label>`).join("")}</div></div>
-        <details class="kid-extra"><summary>Kleur en plaatje</summary><div class="stack mt-2">
+        <details class="kid-extra" ${kidOpen(k.id, "kleur")}><summary>Kleur en plaatje</summary><div class="stack mt-2">
         <div class="field"><span class="label">Kleur</span><div class="swatches">${Array.from({ length: COLORS }, (_, i) => `<button type="button" data-act="color" data-id="${k.id}" data-v="${i}" aria-pressed="${(k.color || 0) === i}" style="background:var(--c${i})" aria-label="Kleur ${i + 1}"></button>`).join("")}</div></div>
         <div class="field"><span class="label">Plaatje ${k.photo ? "(nu een eigen foto)" : ""}</span><div class="avatars">${AVATARS.map(a => `<button type="button" data-act="avatar" data-id="${k.id}" data-v="${a}" aria-pressed="${!k.photo && k.avatar === a}" aria-label="Kies ${a}">${a}</button>`).join("")}</div>
           <p class="small muted">${esc(k.name)} kan zelf een foto kiezen door in het eigen scherm op het plaatje te tikken.${k.photo ? " Een plaatje hier kiezen haalt de foto weg." : ""}</p></div>
-        </div></details><details class="kid-extra"><summary>Punten aanpassen en prijzen</summary><div class="stack mt-2"><p class="small muted">Deze puntenknoppen passen de punten direct aan.</p>
+        </div></details><details class="kid-extra" ${kidOpen(k.id, "punten")}><summary>Punten aanpassen en prijzen</summary><div class="stack mt-2"><p class="small muted">Deze puntenknoppen passen de punten direct aan.</p>
         <div class="row adj-row">
           <button class="btn-sm" data-act="adj" data-id="${k.id}" data-v="-10" ${dis}>−10</button>
           <button class="btn-sm" data-act="adj" data-id="${k.id}" data-v="10" ${dis}>+10</button>
