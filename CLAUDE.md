@@ -1,0 +1,25 @@
+# Werkafspraken voor Woordjespot
+
+## Bij elke aanpassing aan de app
+1. Werk in deze repository en test de logica.
+2. **Werk de uitleg-wizard bij** als de wijziging iets verandert aan wat gebruikers zien of hoe het werkt
+   (punten, bonussen, nakijken, oefenvormen, schermen, knoppen, namen van menu's, codes, prijzen, instellingen).
+   - De wizard staat in `app.js` onder "uitleg-wizard (rondleiding)": `tourSteps("kid")` voor kinderen, `tourSteps("parent")` voor ouders.
+   - Pas de tekst (`d`), de titel (`t`) en het voorbeeldscherm (`v`) aan, of voeg een stap toe als er een nieuwe functie bij komt.
+   - Getallen in de uitleg moeten kloppen met de code (bijv. `BASE` voor punten, `award()` voor bonussen, `check()` voor nakijken).
+   - Gebruik in voorbeelden neutrale namen (zoals "Sam"), geen echte namen van kinderen.
+   - Moet iedereen de nieuwe uitleg zien? Verhoog dan de sleutel in `TOUR_SEEN` (bijv. `"wp-tour2-"`), dan opent de wizard op elke telefoon opnieuw.
+   - Noem in je samenvatting aan Noud wat er in de wizard is veranderd (of waarom dat niet nodig was).
+3. Verhoog het versienummer `?v=` in `index.html` en `sw.js` (en de cache-naam in `sw.js`).
+4. Push naar `main`.
+5. **Documenteer de aanpassing** in het projectdocument `woordjespot-context.md` van het Claude-project Woordjespot (standaard, in ieder gesprek): beschrijving bijwerken, een regel in het Wijzigingslog (datum, versie, wat er veranderd is, wizard, database) en het huidige versienummer.
+6. Databasewijzigingen: aanpassen in `supabase/schema.sql` (herhaald te draaien, in één transactie). Bij een push naar `main` voert de GitHub Action `database-bijwerken.yml` het bestand uit op Supabase (geheim `SUPABASE_DB_URL`); controleer daarna of de run gelukt is. Werkt die Action niet, voer het dan door via de Supabase-koppeling (goedkeuren lukt alleen vanaf de computer) of geef de SQL om in Supabase → SQL Editor te plakken.
+
+## Beheer en mails
+- `beheer/index.html` (woordjespot.nl/beheer): overzicht van alle gezinnen en ouderaccounts, alleen voor accounts in tabel `app_admins` (functie `admin_overview`). Mailinstellingen via `admin_set_mail`, testmail via `admin_test_mail`.
+- Gezin uit-/aanzetten via `admin_set_family_active` (kolom `families.disabled_at`; dan geven `my_family()`, `is_parent()` en `my_kid()` niets terug, dus ouder en kindertelefoons kunnen niets en zien via `my_status()` de melding "Woordjespot staat uit"). Aanmelding zonder gezin verwijderen via `admin_delete_account`.
+- Twee ouders delen één account (de oudercode is vervallen in versie 16).
+- Meldingen bij een nieuw ouderaccount of nieuw gezin: triggers `notify_new_user` / `notify_new_parent` → `send_mail` (Resend via pg_net, sleutel in Vault als `resend_api_key`). Een mislukte mail mag een aanmelding nooit tegenhouden.
+- Mail aan ouders als een kind het puntendoel haalt of de samen-pot vol raakt: vanuit `save_answers` → `send_family_mail` / `team_goal_check` (zelfde Resend-sleutel en afzender). Eén mail per keer dat een pot vol raakt (`progress.data.goalMailed`, `families.goal_mail_spent`); punten die een ouder geeft, sturen geen mail. Uit te zetten per gezin bij Beheer → Instellingen (`settings.goalMail`).
+- Opmaak van de mails die ouders krijgen (bevestigen, wachtwoord): `supabase/mails/`, te plakken in Supabase → Authentication → Emails → Templates.
+- Geen e-mailadressen in de code zetten: de repository is openbaar.

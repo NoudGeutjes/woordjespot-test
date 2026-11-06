@@ -1,0 +1,22 @@
+# Houdt de gratis Supabase-database wakker: Supabase zet een gratis project op pauze
+# als het een week niet gebruikt wordt (bijvoorbeeld in de zomervakantie).
+# Elke maandag en donderdag vraagt dit "ben je er nog?" aan de database.
+# Mislukt het, dan krijgt Noud een mail van GitHub.
+name: Database wakker houden
+on:
+  schedule:
+    - cron: "23 6 * * 1,4"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Database aanroepen
+        run: |
+          # In de test-repository (woordjespot-test) de testdatabase, anders de echte
+          if [[ "${GITHUB_REPOSITORY,,}" == */woordjespot-test ]]; then
+            URL="https://frjemnjsljntitcvyxaj.supabase.co"; KEY="sb_publishable_srEtIcWD_D_WHuMx-DxBEg_Zyfav67w"
+          else
+            URL="https://thkcqtphzuetcysvpzyx.supabase.co"; KEY="sb_publishable_lE1CHBmg4G9TL5TC46y-PA_A12Udm6l"
+          fi
+          curl -fsS -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
