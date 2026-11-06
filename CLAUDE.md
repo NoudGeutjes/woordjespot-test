@@ -1,3 +1,24 @@
+# Woordjespot — instructies voor Claude
+
+Lees en volg AGENTS.md in deze projectmap. Daarin staan de gezamenlijke werkafspraken.
+
+## Overdracht van Noud aan Claude — 6 november 2026
+Noud heeft de volgende rolverdeling afgesproken:
+- ChatGPT is de designer en gaat over het uiterlijk van de app.
+- Claude is de bouwer en past de werking van de app aan.
+- Beide assistenten mogen elkaar adviseren.
+
+Bewaar bij functionele wijzigingen het afgesproken ontwerp. Geef ontwerpvragen en voorstellen voor visuele wijzigingen mee in een concrete overdracht aan ChatGPT. Werk uitsluitend in de testrepository; productie vereist expliciete toestemming van Noud.
+
+Deze notitie legt de afspraak vast voor je volgende sessie in deze projectmap. Zij betekent niet dat een actieve Claude-sessie automatisch een bericht heeft ontvangen.
+
+## Toepassing van de gezamenlijke afspraken
+Noud keurt ontwerpen en resultaten goed. Volg voor ieder scherm de volledige overdracht in [AGENTS.md](AGENTS.md): ChatGPT ontwerpt, Noud keurt goed, ChatGPT specificeert bestanden en gedrag, Claude bouwt en test op test, ChatGPT beoordeelt de visuele uitwerking en Claude verwerkt correcties. Bouw in HTML/CSS/vanilla JS en behoud functionaliteit en gegevens. Leg overdracht, controles en correcties vast in GitHub; deze bestanden sturen geen automatisch bericht naar een andere assistent.
+
+De bestaande technische instructies hieronder zijn ongewijzigd behouden. De stap “Push naar main” geldt bij het uitbrengen op test, niet als toestemming om een afzonderlijke reviewbranch automatisch samen te voegen. Deze documentatiewijziging blijft op een aparte branch. Productie blijft buiten deze opdracht.
+
+---
+
 # Werkafspraken voor Woordjespot
 
 ## Bij elke aanpassing aan de app
@@ -15,11 +36,6 @@
 5. **Documenteer de aanpassing** in het projectdocument `woordjespot-context.md` van het Claude-project Woordjespot (standaard, in ieder gesprek): beschrijving bijwerken, een regel in het Wijzigingslog (datum, versie, wat er veranderd is, wizard, database) en het huidige versienummer.
 6. Databasewijzigingen: aanpassen in `supabase/schema.sql` (herhaald te draaien, in één transactie). Bij een push naar `main` voert de GitHub Action `database-bijwerken.yml` het bestand uit op Supabase (geheim `SUPABASE_DB_URL`); controleer daarna of de run gelukt is. Werkt die Action niet, voer het dan door via de Supabase-koppeling (goedkeuren lukt alleen vanaf de computer) of geef de SQL om in Supabase → SQL Editor te plakken.
 
-## Samenwerking met ChatGPT (sinds 6 november 2026)
-- ChatGPT is ook aan GitHub gekoppeld en doet vooral het **design** (vormgeving, `app.css`, logo, beelden). Claude doet vooral het **bouwen** van de app (functies, logica, database, testen, uitrollen).
-- Haal daarom altijd eerst de nieuwste versie op (`git pull` / `git fetch`) voordat je begint, en kijk wat er sinds je laatste werk is veranderd. Overschrijf geen designwijzigingen van ChatGPT; past een functie niet bij het design, overleg dan met Noud.
-- Ook voor ChatGPT geldt: eerst `woordjespot-test`, naar `Woordjespot` pas na akkoord van Noud, versienummer ophogen en wijzigingen documenteren.
-
 ## Beheer en mails
 - `beheer/index.html` (woordjespot.nl/beheer): overzicht van alle gezinnen en ouderaccounts, alleen voor accounts in tabel `app_admins` (functie `admin_overview`). Mailinstellingen via `admin_set_mail`, testmail via `admin_test_mail`.
 - Gezin uit-/aanzetten via `admin_set_family_active` (kolom `families.disabled_at`; dan geven `my_family()`, `is_parent()` en `my_kid()` niets terug, dus ouder en kindertelefoons kunnen niets en zien via `my_status()` de melding "Woordjespot staat uit"). Aanmelding zonder gezin verwijderen via `admin_delete_account`.
@@ -34,6 +50,7 @@
 - Dezelfde code: `TEST_SITE` in `js/basis.js` en `beheer/index.html` kiest de database op basis van het adres.
 - **Alle wijzigingen eerst daar bouwen en proberen. Naar `Woordjespot` (de echte site) pas na akkoord van Noud: vraag het expliciet.** Zo kunnen meerdere wijzigingen op test gebundeld worden tot één versie op woordjespot.nl (het versienummer op test mag vooruitlopen; bij het overzetten één nieuw nummer, eerst kijken wat er op `main` staat). Verschillen tussen de repositories: alleen `CNAME`, `robots.txt`, `sitemap.xml` (niet in test) en `README.md`.
 - Na een push naar `Woordjespot` de test-repository weer gelijk zetten (en andersom).
+- Haal vóór je begint altijd eerst de nieuwste versie op (`git fetch` / `git pull`, ook de branches): ChatGPT werkt ook in deze repository.
 
 ## Waar staat wat (sinds versie 27)
 De app-code is verdeeld over gewone scripts (geen modules, geen build-stap) die samen dezelfde namen delen. Volgorde in `index.html`:
@@ -45,3 +62,6 @@ De app-code is verdeeld over gewone scripts (geen modules, geen build-stap) die 
 - `js/acties.js` – alle klikken en formulieren
 - `app.js` – nieuwe versie herkennen (`checkVersion`) en de app starten; moet als laatste en moet `app.js` heten
 Regels: code die direct bij het laden draait mag alleen namen uit hetzelfde of een eerder bestand gebruiken (binnen functies maakt de volgorde niet uit). Geen namen gebruiken die de browser al heeft (zoals `open`, `close`, `name`, `top`, `status`). Een nieuw bestand ook in `index.html` en in `SHELL` in `sw.js` zetten, en alle `?v=` samen ophogen.
+
+## Ontwerpspecificaties
+Lees [DESIGN.md](DESIGN.md) voor de visuele basis, schermspecificaties en het overdrachtsformat. ChatGPT werkt dit document bij; Claude bouwt op basis van het door Noud goedgekeurde ontwerp en legt tests en correcties vast. De technische instructies in CLAUDE.md blijven gelden.
