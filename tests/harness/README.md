@@ -1,0 +1,39 @@
+# Testopstelling Woordjespot (alleen voor tests, geen deel van de app)
+
+Draait de echte `index.html` + `js/` in headless Chrome met een **nep-Supabase** (`fake-supabase.js`), en de echte `supabase/schema.sql` in een lokale PostgreSQL met een **nep-Supabase-schema** (`supa-stub.sql`).
+
+## Klaarzetten (eenmalig per werkomgeving)
+```sh
+cd tests/harness && npm i --silent
+mkdir -p fonts && cd fonts   # optioneel, voor echte lettertypes in screenshots
+curl -sSL -o BricolageGrotesque.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz%2Cwdth%2Cwght%5D.ttf"
+curl -sSL -o AtkinsonHyperlegible-Regular.ttf.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf"
+curl -sSL -o AtkinsonHyperlegible-Bold.ttf.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf"
+```
+Chrome: `/usr/bin/google-chrome`.
+
+## Schermen en oefenroutes
+Serveer een checkout met `python3 -m http.server <poort>` (vanuit de repo-map) en draai:
+```sh
+node schermen.mjs <poort> <uitmap>          # screenshots + aria.json + routes.json + errors.json
+node schermen.mjs <poort> <uitmap> routes   # alleen de oefenroutes
+```
+Vergelijk `routes.json` van de PR met die van `main` (twee checkouts op twee poorten): de punten per oefenvorm × richting moeten gelijk zijn (vaste `Math.random`). `errors.json` moet leeg zijn.
+
+## Geheime code (sinds v32)
+`node code.mjs <poort> <uitmap>`: automatisch inloggen, foute codes, blokkade + aftelklok, herladen, laat antwoord, netwerkfout, nieuwe code.
+
+## Database
+```sh
+service postgresql start
+su postgres -c "psql -q -c 'drop database if exists wp' -c 'create database wp'"
+su postgres -c "psql -q -d wp -f tests/harness/supa-stub.sql"
+tests/harness/loadschema.sh supabase/schema.sql   # twee keer draaien = herhaalbaar
+su postgres -c "psql -q -d wp -f tests/kidcode.sql"   # alleen met het v32-schema
+```
+(`supa-stub.sql`, `kidcode.sql` en `schema.sql` moeten leesbaar zijn voor de gebruiker postgres; kopieer ze anders eerst naar /tmp.)
+
+## Let op
+- Schakel de service worker uit in tests (`setBypassServiceWorker`), anders komt de echte `vendor/supabase.js` uit de cache.
+- `S` is een `const`: gebruik `typeof S !== "undefined"`, niet `window.S`.
+- Zwevende startknop: venster zo hoog maken als de pagina vóór een screenshot (gebeurt in `shot()`).

@@ -1,0 +1,1 @@
+{ "name": "woordjespot-testopstelling", "private": true, "type": "module", "dependencies": { "puppeteer-core": "^23" } }
