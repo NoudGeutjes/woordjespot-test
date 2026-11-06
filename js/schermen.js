@@ -122,7 +122,7 @@ function viewKid() {
   const capLeft = settings().dailyCap > 0 ? Math.max(0, settings().dailyCap - (p.day?.d === today() ? p.day.e : 0)) : null;
   const listHtml = lists.length ? lists.map(l => {
     const total = l.words?.length || 0, mastered = (l.words || []).filter(w => p.words[wkey(w, l.lang)]?.m).length;
-    return `<label><input type="checkbox" id="l-${l.id}" data-act="toggle-list" data-id="${l.id}" ${S.sel.lists.includes(l.id) ? "checked" : ""}><span class="lp-title">${esc(l.title)}</span><span class="meta" aria-label="${mastered} van ${total} gekend"><span class="minibar"><i style="width:${pct(mastered, total)}%"></i></span>${mastered} van ${total} gekend</span></label>`;
+    return `<label><input type="checkbox" id="l-${l.id}" data-act="toggle-list" data-id="${l.id}" ${S.sel.lists.includes(l.id) ? "checked" : ""}><span class="lp-title">${esc(l.title)}</span><span class="meta" aria-label="${mastered} van ${total} gekend"><span class="minibar"><i style="width:${pct(mastered, total)}%"></i></span>${mastered} van ${total} gekend</span><span class="list-check" aria-hidden="true">✓</span></label>`;
   }).join("") : `<div class="card small muted">Er staan nog geen woordjes voor ${esc(L.name)} klaar. Vraag je ouder om je woordenlijst toe te voegen.</div>`;
   const dirs = [["nl2vt", `NL → ${L.code}`], ["vt2nl", `${L.code} → NL`], ["mix", "Door elkaar"]];
   const modes = [["flash", "Flitsen", "opwarmen", 2], ["mc", "Kiezen", "4 opties", 5], ["type", "Typen", "echt kennen", 10]];
