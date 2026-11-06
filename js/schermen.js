@@ -84,21 +84,23 @@ function viewHome() {
 
 /* Visuele pot voor het kindscherm; uitsluitend afgeleid van bestaande voortgang. */
 function playfulJar(fill) {
-  const level = Math.max(0, Math.min(1, fill));
+  const level = Number.isFinite(fill) ? Math.max(0, Math.min(1, fill)) : 0;
+  // Vaste stapel van onder naar boven; bovenaan past de smallere hals.
+  const slots = [194,160,126,92].flatMap(y => [48,84,120,156].map(x => [x,y])).concat([[84,66],[120,66]]);
   const balls = Array.from({length: Math.round(level * 18)}, (_, i) => {
-    const x = 39 + (i % 4) * 32 + (Math.floor(i / 4) % 2) * 5;
-    const y = 187 - Math.floor(i / 4) * 27;
+    const [x,y] = slots[i];
     return `<g transform="translate(${x} ${y}) rotate(${(i * 37) % 50 - 25})"><circle r="18" fill="url(#wp-ball)" stroke="#eaff9a" stroke-width="1.5"/><ellipse cx="-6" cy="-8" rx="5" ry="3" fill="white" opacity=".7"/><text y="7" text-anchor="middle" fill="#17172B" font-size="23" font-weight="800">${["é","ñ","ç","ö","ß","à"][i % 6]}</text></g>`;
   }).join("");
   return `<svg class="playful-jar" viewBox="0 0 210 245" role="img" aria-label="Woordjespot ${Math.round(level * 100)} procent gevuld">
   <defs>
+    <clipPath id="wp-jar-inside"><path d="M57 53 Q18 74 20 119 L24 184 Q27 218 63 220 L148 220 Q183 217 187 183 L190 117 Q191 78 153 53Z"/></clipPath>
     <linearGradient id="wp-glass" x1="0" x2="1"><stop stop-color="#7ce6ff" stop-opacity=".5"/><stop offset=".22" stop-color="#ffffff" stop-opacity=".08"/><stop offset=".8" stop-color="#4263ff" stop-opacity=".2"/><stop offset="1" stop-color="#64ddff" stop-opacity=".6"/></linearGradient>
     <linearGradient id="wp-lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ae8ff"/><stop offset=".4" stop-color="#4263ff"/><stop offset="1" stop-color="#172cb5"/></linearGradient>
     <radialGradient id="wp-ball" cx=".3" cy=".2" r=".85"><stop stop-color="#f5ffaf"/><stop offset=".4" stop-color="#d6f45b"/><stop offset="1" stop-color="#92bd13"/></radialGradient>
   </defs>
   <ellipse cx="105" cy="227" rx="79" ry="9" fill="#4263ff" opacity=".25"/>
   <path d="M57 53 Q18 74 20 119 L24 184 Q27 218 63 220 L148 220 Q183 217 187 183 L190 117 Q191 78 153 53Z" fill="url(#wp-glass)" stroke="#91dbff" stroke-width="3"/>
-  ${balls}
+  <g clip-path="url(#wp-jar-inside)">${balls}</g>
   <path d="M57 53 Q18 74 20 119 L24 184 Q27 218 63 220 L148 220 Q183 217 187 183 L190 117 Q191 78 153 53Z" fill="url(#wp-glass)" stroke="#91dbff" stroke-width="3"/>
   <path d="M47 79 Q30 97 34 139" fill="none" stroke="white" stroke-width="6" opacity=".8" stroke-linecap="round"/>
   <rect x="49" y="28" width="113" height="32" rx="10" fill="url(#wp-lid)" stroke="#79e9ff" stroke-width="2"/>
