@@ -20,8 +20,8 @@ node schermen.mjs <poort> <uitmap> routes   # alleen de oefenroutes
 ```
 Vergelijk `routes.json` van de PR met die van `main` (twee checkouts op twee poorten): de punten per oefenvorm × richting moeten gelijk zijn (vaste `Math.random`). `errors.json` moet leeg zijn.
 
-## Geheime code (sinds v32)
-`node code.mjs <poort> <uitmap>`: automatisch inloggen, foute codes, blokkade + aftelklok, herladen, laat antwoord, netwerkfout, nieuwe code.
+## Zonder geheime code (sinds v37)
+`node geencode.mjs <poort> <uitmap>`: op je naam tikken opent meteen het kind (geen venster, geen 🔒), ← Terug, volgende keer vanzelf open, punten gaan naar `save_answers`, Beheer en uitleg noemen geen geheime code meer. (`code.mjs` voor de v32-code is vervallen.)
 
 ## Database
 ```sh
@@ -29,7 +29,7 @@ service postgresql start
 su postgres -c "psql -q -c 'drop database if exists wp' -c 'create database wp'"
 su postgres -c "psql -q -d wp -f tests/harness/supa-stub.sql"
 tests/harness/loadschema.sh supabase/schema.sql   # twee keer draaien = herhaalbaar
-su postgres -c "psql -q -d wp -f tests/kidcode.sql"   # alleen met het v32-schema
+su postgres -c "psql -q -d wp -f tests/kidcode.sql"   # oude functies kid_unlock e.d. (bestaan nog voor oudere app-versies)
 ```
 (`supa-stub.sql`, `kidcode.sql` en `schema.sql` moeten leesbaar zijn voor de gebruiker postgres; kopieer ze anders eerst naar /tmp.)
 
