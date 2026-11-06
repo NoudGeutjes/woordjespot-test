@@ -383,7 +383,7 @@ body:has(.wrap > .kid-playful){background:#17172B}
 .kid-playful :focus-visible{outline:3px solid #4263FF;outline-offset:4px}
 .kid-playful .mode:focus-visible,.kid-playful .top :focus-visible,.kid-playful .sticky-start :focus-visible{outline-color:#D6F45B}
 .kid-playful .listpick label:focus-within{outline:3px solid #D6F45B;outline-offset:3px}
-.kid-playful .others{color:#17172B}
+.kid-playful .others,.kid-playful .prize-ready{color:#17172B}
 .kid-playful section>.label{color:#c3caef}
 @media(min-width:760px){.wrap:has(> .kid-playful){max-width:760px;padding-top:28px}.kid-playful .bigpts{font-size:5rem}.playful-jar{max-height:280px}.kid-playful .mode{min-height:150px}}
 @media(max-width:360px){.kid-playful .playful-hero{padding:16px 12px;grid-template-columns:minmax(0,1fr) 36%;gap:8px}.kid-playful .mode{padding:14px}.kid-playful .listpick label{flex-wrap:wrap}.kid-playful .listpick .meta{margin-left:32px}}
