@@ -1,21 +1,19 @@
 # Woordjespot — instructies voor Claude
 
-Lees en volg AGENTS.md in deze projectmap. Daarin staan de gezamenlijke werkafspraken.
+Lees eerst [AGENTS.md](AGENTS.md) en [DESIGN.md](DESIGN.md).
 
-## Overdracht van Noud aan Claude — 6 november 2026
-Noud heeft de volgende rolverdeling afgesproken:
-- ChatGPT is de designer en gaat over het uiterlijk van de app.
-- Claude is de bouwer en past de werking van de app aan.
-- Beide assistenten mogen elkaar adviseren.
+## Nieuwe overdracht van Noud aan Claude — 6 november 2026
+Noud heeft de taakverdeling gewijzigd en goedgekeurd: **ChatGPT ontwerpt én implementeert de visuele frontend** (HTML/CSS, componentstyling, responsive indeling, illustraties en subtiele animaties) op een aparte testbranch. **Claude koppelt bestaande JavaScript-functionaliteit en data aan**, waaronder knopacties, oefeningen, woordenlijsten, puntenberekening, beloningen, ouderbeheer en Supabase, en verzorgt integratie en technische tests. **Noud keurt goed.**
 
-Bewaar bij functionele wijzigingen het afgesproken ontwerp. Geef ontwerpvragen en voorstellen voor visuele wijzigingen mee in een concrete overdracht aan ChatGPT. Werk uitsluitend in de testrepository; productie vereist expliciete toestemming van Noud.
+Dit vervangt de eerdere afspraak waarin Claude ook alle frontend-implementatie deed. Beide mogen HTML/JS aanraken wanneer nodig, maar nooit parallel dezelfde bestanden wijzigen. De precieze branches/PR's, bestandsreservering en interfacecontracten staan in AGENTS.md en de schermoverdracht in DESIGN.md.
 
-Deze notitie legt de afspraak vast voor je volgende sessie in deze projectmap. Zij betekent niet dat een actieve Claude-sessie automatisch een bericht heeft ontvangen.
+Volgorde: eerst implementeert ChatGPT de goedgekeurde visuele laag met behoud van bestaande logica; dan neemt Claude de vastgelegde commit en bestanden over voor functionele aansluiting; daarna beoordelen ChatGPT en Claude dezelfde geïntegreerde versie visueel en technisch. Bevestig vóór vervolgwerk in de GitHub-overdracht welke commit je hebt gelezen en welke bestanden je overneemt.
 
-## Toepassing van de gezamenlijke afspraken
-Noud keurt ontwerpen en resultaten goed. Volg voor ieder scherm de volledige overdracht in [AGENTS.md](AGENTS.md): ChatGPT ontwerpt, Noud keurt goed, ChatGPT specificeert bestanden en gedrag, Claude bouwt en test op test, ChatGPT beoordeelt de visuele uitwerking en Claude verwerkt correcties. Bouw in HTML/CSS/vanilla JS en behoud functionaliteit en gegevens. Leg overdracht, controles en correcties vast in GitHub; deze bestanden sturen geen automatisch bericht naar een andere assistent.
+Behoud functionaliteit en gegevens. Werk uitsluitend in de testrepository. Geen productie zonder expliciete toestemming van Noud. Deze documentatieopdracht implementeert het kindscherm niet en geeft geen nieuw schermontwerp vrij.
 
-De bestaande technische instructies hieronder zijn ongewijzigd behouden. De stap “Push naar main” geldt bij het uitbrengen op test, niet als toestemming om een afzonderlijke reviewbranch automatisch samen te voegen. Deze documentatiewijziging blijft op een aparte branch. Productie blijft buiten deze opdracht.
+GitHub is het gedeelde overdrachtskanaal. Deze notitie is geen automatisch afgeleverd bericht aan een actieve Claude-sessie.
+
+De bestaande technische instructies hieronder blijven gelden voor appwijzigingen. “Push naar main” is geen toestemming voor automatische merge van afzonderlijke reviewbranches; stem uitbrengen op test apart af. Voor deze documentatiewijziging zijn wizard, appversie/cache en databasewijzigingen niet nodig.
 
 ---
 
@@ -64,4 +62,4 @@ De app-code is verdeeld over gewone scripts (geen modules, geen build-stap) die 
 Regels: code die direct bij het laden draait mag alleen namen uit hetzelfde of een eerder bestand gebruiken (binnen functies maakt de volgorde niet uit). Geen namen gebruiken die de browser al heeft (zoals `open`, `close`, `name`, `top`, `status`). Een nieuw bestand ook in `index.html` en in `SHELL` in `sw.js` zetten, en alle `?v=` samen ophogen.
 
 ## Ontwerpspecificaties
-Lees [DESIGN.md](DESIGN.md) voor de visuele basis, schermspecificaties en het overdrachtsformat. ChatGPT werkt dit document bij; Claude bouwt op basis van het door Noud goedgekeurde ontwerp en legt tests en correcties vast. De technische instructies in CLAUDE.md blijven gelden.
+Lees [DESIGN.md](DESIGN.md) voor de visuele basis, schermspecificaties en het overdrachtsformat. ChatGPT beheert het ontwerp en implementeert de visuele laag; Claude sluit functionaliteit en data aan en legt technische tests en correcties vast. Volg de nieuwe taakverdeling en bestandsreservering in AGENTS.md. De technische instructies in CLAUDE.md blijven gelden.
