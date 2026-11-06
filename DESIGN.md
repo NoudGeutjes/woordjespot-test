@@ -72,3 +72,6 @@ Concrete specificatie, bestandsvrijgave, controles en technische opdracht voor a
 
 ## Vaste taalachtergrond en neon-diepte — v33
 Op verzoek van Noud op test: vast donkerblauw woordpatroon en subtiele kaartdiepte, met behoud van de bestaande indeling. Specificatie, autorisatie, controles en vrijgave: [taalachtergrond-v33.md](docs/taalachtergrond-v33.md).
+
+## Actuele goedgekeurde schermbundel — 6 november 2026
+De [definitieve ontwerpoverdracht](docs/definitieve-ontwerpoverdracht-2026-11-06.md) bundelt de goedgekeurde schermreferenties, het gedempte palet, de vaste taalachtergrond en de laatste tekstafspraken. Deze gaat voor oudere prototypekleuren en kindcodevoorbeelden. Status: referenties en specificaties gereed; volgende stap visuele app-implementatie ChatGPT, daarna expliciete overname/integratie Claude. Geen appimplementatie of resultaatakkoord door deze docs-bundel.

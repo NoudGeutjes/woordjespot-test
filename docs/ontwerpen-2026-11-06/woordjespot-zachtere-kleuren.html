@@ -1,0 +1,67 @@
+<div id="wp-soft-colors">
+ <div class="wc-stage viz-dotted-background">
+  <section class="wc-phone" aria-label="Zachter kleurvoorstel Woordjespot">
+   <header><img src="../../icons/logo.png" alt="Woordjespot"><span class="wc-avatar" aria-label="Sam">🦊</span></header>
+   <h2>Mijn woordenlijsten</h2><p class="wc-intro">Kies één of meer lijsten voor je rondje.</p>
+   <div class="wc-lists">
+    <label class="wc-list cursor-interaction"><input type="checkbox" value="h1" checked><span class="wc-copy"><b>Frans H1 · Op school</b><span class="wc-meta">4 van 20 gekend</span></span><span class="wc-check" aria-hidden="true">✓</span></label>
+    <label class="wc-list cursor-interaction"><input type="checkbox" value="h2"><span class="wc-copy"><b>Frans H2 · Thuis</b><span class="wc-meta">8 van 16 gekend</span></span><span class="wc-check" aria-hidden="true">✓</span></label>
+   </div>
+   <h2>Kies je oefenvorm</h2>
+   <div class="wc-modes" role="group" aria-label="Oefenvorm">
+    <button class="wc-mode cursor-interaction" aria-pressed="false" data-mode="Flitsen"><span class="wc-symbol" aria-hidden="true">▱</span><span class="wc-copy"><b>Flitsen</b><span class="wc-meta">Even opwarmen</span></span><span class="wc-points">2 pt</span></button>
+    <button class="wc-mode cursor-interaction" aria-pressed="true" data-mode="Kiezen"><span class="wc-symbol" aria-hidden="true">☷</span><span class="wc-copy"><b>Kiezen</b><span class="wc-meta">Kies uit 4 antwoorden</span></span><span class="wc-points">✓ 5 pt</span></button>
+    <button class="wc-mode cursor-interaction" aria-pressed="false" data-mode="Typen"><span class="wc-symbol" aria-hidden="true">⌨</span><span class="wc-copy"><b>Typen</b><span class="wc-meta">Zelf het antwoord typen</span></span><span class="wc-points">10 pt</span></button>
+   </div>
+   <p class="wc-status" aria-live="polite">1 lijst gekozen · Kiezen</p>
+   <button class="wc-start cursor-interaction" type="button">Start rondje <span aria-hidden="true">→</span></button>
+  </section>
+ </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-soft-colors{--wc-bg:#17172b;--wc-selected:#4d6494;--wc-surface:#d6d5d1;--wc-text:#e4e7ed;--wc-ink:#252838;--wc-muted:#555968;--wc-edge:#94a4c2;--wc-lime:#d6f45b;font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-soft-colors *{box-sizing:border-box}
+#wp-soft-colors .wc-stage{padding:18px 8px;display:flex;justify-content:center}
+#wp-soft-colors .wc-phone{width:390px;max-width:100%;background:var(--wc-bg);color:var(--wc-text);border-radius:26px;padding:22px 20px;display:grid;gap:12px}
+#wp-soft-colors header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+#wp-soft-colors header img{width:148px;height:auto}
+#wp-soft-colors .wc-avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2c2948;border:2px solid var(--wc-edge);font-size:25px}
+#wp-soft-colors h2{font-family:'Bricolage Grotesque',sans-serif;font-size:23px;font-weight:800;line-height:1.15;margin:0}
+#wp-soft-colors p{margin:0}
+#wp-soft-colors .wc-intro,#wp-soft-colors .wc-status{font-size:14px;line-height:1.5;color:#c5c0d8}
+#wp-soft-colors .wc-lists,#wp-soft-colors .wc-modes{display:grid;gap:10px}
+#wp-soft-colors .wc-lists{margin:4px 0 12px}
+#wp-soft-colors .wc-list,#wp-soft-colors .wc-mode{position:relative;display:flex;align-items:center;gap:12px;min-width:0;width:100%;min-height:76px;padding:14px;border:2px solid transparent;border-radius:17px;background:var(--wc-surface);color:var(--wc-ink);text-align:left;font:inherit}
+#wp-soft-colors .wc-list:has(input:checked),#wp-soft-colors .wc-mode[aria-pressed="true"]{background:var(--wc-selected);color:var(--wc-text);border-color:var(--wc-edge)}
+#wp-soft-colors .wc-copy{display:grid;gap:5px;flex:1;min-width:0}
+#wp-soft-colors .wc-copy>b{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+#wp-soft-colors .wc-meta{font-size:14px;line-height:1.3;color:var(--wc-muted)}
+#wp-soft-colors .wc-list:has(input:checked) .wc-meta,#wp-soft-colors .wc-mode[aria-pressed="true"] .wc-meta{color:var(--wc-text)}
+#wp-soft-colors input{position:absolute;right:14px;top:14px;opacity:0;width:24px;height:24px;margin:0}
+#wp-soft-colors .wc-check{display:grid;place-items:center;width:23px;height:23px;flex:none;border-radius:50%;color:transparent}
+#wp-soft-colors .wc-list:has(input:checked) .wc-check{background:var(--wc-text);color:var(--wc-selected);font-weight:700}
+#wp-soft-colors .wc-symbol{color:var(--wc-selected);font-size:27px;width:30px;flex:none;text-align:center}
+#wp-soft-colors .wc-mode[aria-pressed="true"] .wc-symbol{color:var(--wc-text)}
+#wp-soft-colors .wc-points{font-size:13px;font-weight:700;flex:none;white-space:nowrap;background:#2528380c;border-radius:8px;padding:5px 6px}
+#wp-soft-colors .wc-mode[aria-pressed="true"] .wc-points{background:#ffffff19}
+#wp-soft-colors .wc-status{margin-top:6px}
+#wp-soft-colors .wc-start{display:flex;align-items:center;justify-content:center;gap:18px;min-height:54px;border:0;border-radius:18px;background:var(--wc-lime);color:var(--wc-bg);font:inherit;font-weight:700;font-size:18px;margin-top:4px;padding:14px}
+#wp-soft-colors .wc-start:disabled{opacity:.45;cursor:default}
+#wp-soft-colors .wc-list:has(input:focus-visible){outline:3px solid var(--wc-lime);outline-offset:3px}
+@media(max-width:350px){#wp-soft-colors .wc-phone{padding:20px 16px}#wp-soft-colors .wc-mode{gap:8px;padding:12px}#wp-soft-colors .wc-copy>b{font-size:15px}#wp-soft-colors .wc-meta{font-size:13px}#wp-soft-colors .wc-symbol{width:24px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-soft-colors');
+ const settings={palette:'Gedempt blauw',width:'390'};
+ const colors={'Gedempt blauw':{selected:'#4d6494',surface:'#d6d5d1',text:'#e4e7ed',edge:'#94a4c2'},'Diep petrol':{selected:'#236a73',surface:'#eeeee6',text:'#f2f4ed',edge:'#80b1b4'},'Huidig blauw':{selected:'#4263ff',surface:'#ffffff',text:'#ffffff',edge:'#a8d7ff'}};
+ const modes=[...root.querySelectorAll('[data-mode]')];
+ function render(save=false){const palette=colors[settings.palette];for(const [key,value]of Object.entries(palette))root.style.setProperty('--wc-'+key,value);root.querySelector('.wc-phone').style.width=settings.width+'px';const selected=[...root.querySelectorAll('input:checked')].map(i=>i.value);const mode=modes.find(b=>b.getAttribute('aria-pressed')==='true').dataset.mode;root.querySelector('.wc-status').textContent=selected.length+' '+(selected.length===1?'lijst':'lijsten')+' gekozen · '+mode;root.querySelector('.wc-start').disabled=selected.length===0;if(save&&window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{palette:settings.palette,selectedLists:selected,mode},privateContent:{width:settings.width}}).catch(()=>{});}
+ root.addEventListener('change',()=>render(true));
+ root.addEventListener('click',e=>{const button=e.target.closest('[data-mode]');if(button){modes.forEach(b=>{const active=b===button;b.setAttribute('aria-pressed',String(active));const points={Flitsen:'2 pt',Kiezen:'5 pt',Typen:'10 pt'};b.querySelector('.wc-points').textContent=(active?'✓ ':'')+points[b.dataset.mode];});render(true);}if(e.target.closest('.wc-start')){const message=root.querySelector('.wc-status');message.textContent='Klaar voor een rondje · kleurvoorbeeld';}});
+ function restore(s){if(colors[s?.modelContent?.palette])settings.palette=s.modelContent.palette;if(['320','390'].includes(s?.privateContent?.width))settings.width=s.privateContent.width;render();}
+ render();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+ if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:()=>render(true)});tweak.addSelect(settings,'palette',{label:'Kleurvoorstel',options:['Gedempt blauw','Diep petrol','Huidig blauw']});tweak.addSelect(settings,'width',{label:'Mobiele breedte',options:['320','390']});}
+})();
+</script>

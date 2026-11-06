@@ -1,0 +1,70 @@
+<div id="wp-theme-board" aria-label="Moodboard Woordjespot">
+ <header class="mb-hero"><div><span class="mb-label">WOORDJESPOT · ONS THEMA</span><img src="../../icons/logo.png" alt="Het bestaande kleurrijke Woordjespot-logo"><h1>Speels leren.<br>Rustig voor je ogen.</h1><p>Kleine rondjes. Grote stappen.</p></div><div class="mb-character" aria-hidden="true"><div class="mb-jar"><div class="mb-lid"></div><div class="mb-glass"><span>é</span><span>ñ</span><span>ç</span><span>ö</span><span>ß</span><span>à</span><span>é</span></div></div><span class="mb-word">bonjour!</span></div></header>
+ <div class="mb-body">
+  <section class="mb-palette"><h2>De kleuren</h2><div class="mb-swatches"><div><span style="background:#171c2d"></span><b>Nachtblauw</b><code>#171C2D</code></div><div><span style="background:#4d6494"></span><b>Gedempt blauw</b><code>#4D6494</code></div><div><span style="background:#d6d5d1"></span><b>Warm lichtgrijs</b><code>#D6D5D1</code></div><div><span style="background:#d6f45b"></span><b>Lime accent</b><code>#D6F45B</code></div><div><span style="background:#e4e7ed"></span><b>Zachte tekst</b><code>#E4E7ED</code></div></div></section>
+  <div class="mb-columns">
+   <section class="mb-type"><span class="mb-label">LETTERTYPEN</span><h2>Hoi Sam!<br>Wat oefen jij vandaag?</h2><p>Je hoeft niet alles in één keer te weten.<br>Elk rondje helpt je verder.</p><div class="mb-font-names"><b>Bricolage Grotesque</b><span>Koppen · rond en eigenwijs</span><b>Atkinson Hyperlegible</b><span>Tekst · helder en goed leesbaar</span></div></section>
+   <section class="mb-components"><span class="mb-label">ZO VOELT DE APP</span><label class="mb-list cursor-interaction"><input type="checkbox" checked><span><b>Frans H1 · Op school</b><small>4 van 20 gekend</small></span><em aria-hidden="true">✓</em></label><div class="mb-neutral"><span aria-hidden="true">⌨</span><span><b>Typen</b><small>Zelf het antwoord typen</small></span><strong>10 pt</strong></div><button class="mb-start cursor-interaction" type="button">Start rondje <span aria-hidden="true">→</span></button><p class="mb-feedback" aria-live="polite">Een beetje licht. Een beetje diepte. Veel leesrust.</p></section>
+  </div>
+  <section class="mb-background"><div><span class="mb-label">DE ACHTERGROND</span><h2>Een wereld vol woordjes.</h2><p>Het afgesproken vollere taalpatroon,<br>met hetzelfde lettertype als de site.</p><span class="mb-detail">Vaste achtergrond · zachte lichtlijnen · subtiele schaduw</span></div></section>
+  <footer><span>Speels</span><span>Overzichtelijk</span><span>Persoonlijk</span><span>Motiverend</span></footer>
+ </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
+#wp-theme-board{--mb-bg:#171c2d;--mb-blue:#4d6494;--mb-surface:#d6d5d1;--mb-ink:#252838;--mb-text:#e4e7ed;--mb-lime:#d6f45b;--mb-pattern:url('../../icons/taalpatroon.svg');background:var(--mb-bg);color:var(--mb-text);font-family:'Atkinson Hyperlegible',sans-serif;border-radius:22px;overflow:hidden}
+#wp-theme-board *{box-sizing:border-box}
+#wp-theme-board h1,#wp-theme-board h2,#wp-theme-board p{margin:0}
+#wp-theme-board h1,#wp-theme-board h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+#wp-theme-board .mb-label{display:block;font-size:11px;letter-spacing:.14em;font-weight:700;color:#aebbd2}
+#wp-theme-board .mb-hero{display:grid;grid-template-columns:minmax(0,1fr) 155px;gap:20px;padding:32px;background:linear-gradient(90deg,#171c2d33,#171c2d22),var(--mb-pattern) center / 840px 500px}
+#wp-theme-board .mb-hero img{display:block;width:270px;max-width:100%;height:auto;margin:20px 0 24px}
+#wp-theme-board h1{font-size:36px}
+#wp-theme-board .mb-hero p{font-size:16px;color:var(--mb-lime);margin-top:14px}
+#wp-theme-board .mb-character{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16px;gap:24px}
+#wp-theme-board .mb-jar{position:relative;width:127px;height:154px;transform:rotate(7deg)}
+#wp-theme-board .mb-glass{position:absolute;inset:15px 0 0;border:3px solid #94c0d8;border-radius:32px 32px 26px 26px;background:linear-gradient(110deg,#b6d5e322,#ffffff08,#4d649444);display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;padding:40px 12px 13px;gap:0;overflow:hidden;box-shadow:inset 7px 0 10px #ffffff12,0 14px 30px #0003}
+#wp-theme-board .mb-glass>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#efffa4,var(--mb-lime));color:var(--mb-ink);font-size:21px;font-weight:700;margin:-2px 0;box-shadow:inset -2px -2px 0 #77992344}
+#wp-theme-board .mb-lid{position:absolute;left:24px;top:0;width:79px;height:24px;border:2px solid #acc0df;border-radius:10px;background:linear-gradient(#7086af,var(--mb-blue));z-index:1}
+#wp-theme-board .mb-word{color:#acbad4;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;transform:rotate(-7deg)}
+#wp-theme-board .mb-body{padding:28px 32px;display:grid;gap:30px}
+#wp-theme-board h2{font-size:24px}
+#wp-theme-board .mb-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+#wp-theme-board .mb-swatches>div{display:grid;gap:5px;min-width:0}
+#wp-theme-board .mb-swatches>div>span{height:66px;display:block;border-radius:13px;box-shadow:inset 0 1px 0 #ffffff22}
+#wp-theme-board .mb-swatches b{font-size:12px;font-weight:700;line-height:1.3}
+#wp-theme-board code{font-size:11px;color:#aebbd2;background:none;padding:0}
+#wp-theme-board .mb-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+#wp-theme-board .mb-type{display:grid;align-content:start;gap:16px}
+#wp-theme-board .mb-type h2{font-size:28px}
+#wp-theme-board .mb-type p{font-size:14px;line-height:1.5;color:#c2cadb}
+#wp-theme-board .mb-font-names{display:grid;gap:4px;font-size:12px}
+#wp-theme-board .mb-font-names b:not(:first-child){margin-top:8px}
+#wp-theme-board .mb-font-names span{color:#aebbd2}
+#wp-theme-board .mb-components{display:grid;align-content:start;gap:12px}
+#wp-theme-board .mb-list,#wp-theme-board .mb-neutral{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;min-height:74px;box-shadow:inset 0 1px 0 #ffffff30,0 3px 0 #101522,0 8px 18px #080d253d}
+#wp-theme-board .mb-list{position:relative;background:var(--mb-surface);color:var(--mb-ink);border:1px solid #94a4c2}
+#wp-theme-board .mb-list:has(input:checked){background:var(--mb-blue);color:var(--mb-text)}
+#wp-theme-board .mb-list input{position:absolute;right:14px;top:14px;width:22px;height:22px;opacity:0}
+#wp-theme-board .mb-list>span,#wp-theme-board .mb-neutral>span:nth-child(2){display:grid;gap:5px;min-width:0;flex:1}
+#wp-theme-board .mb-list b,#wp-theme-board .mb-neutral b{font-size:14px;overflow-wrap:anywhere}
+#wp-theme-board small{font-size:12px;font-weight:400}
+#wp-theme-board .mb-list em{font-style:normal;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;background:var(--mb-text);color:var(--mb-blue);flex:none}
+#wp-theme-board .mb-list:not(:has(input:checked)) em{visibility:hidden}
+#wp-theme-board .mb-list:has(input:focus-visible){outline:3px solid var(--mb-lime);outline-offset:3px}
+#wp-theme-board .mb-neutral{background:var(--mb-surface);color:var(--mb-ink)}
+#wp-theme-board .mb-neutral>span:first-child{font-size:24px;color:var(--mb-blue)}
+#wp-theme-board .mb-neutral strong{font-size:11px;white-space:nowrap}
+#wp-theme-board .mb-start{font:inherit;font-weight:700;display:flex;justify-content:center;gap:18px;align-items:center;min-height:50px;padding:12px;border:0;border-radius:16px;background:var(--mb-lime);color:var(--mb-bg);box-shadow:0 3px 0 #a9c62a}
+#wp-theme-board .mb-feedback{font-size:12px;line-height:1.5;color:#aebbd2}
+#wp-theme-board .mb-background{min-height:220px;display:flex;align-items:center;background:var(--mb-bg) var(--mb-pattern) center / 840px 500px;border-radius:18px;padding:24px}
+#wp-theme-board .mb-background>div{background:#171c2ddf;padding:16px;border-radius:12px;display:grid;gap:10px}
+#wp-theme-board .mb-background p{font-size:14px;line-height:1.5;color:#c2cadb}
+#wp-theme-board .mb-detail{font-size:11px;line-height:1.5;color:#aebbd2}
+#wp-theme-board footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mb-lime);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700}
+@media(max-width:560px){#wp-theme-board .mb-hero{padding:24px;grid-template-columns:minmax(0,1fr) 90px;gap:12px}#wp-theme-board .mb-hero img{width:235px}#wp-theme-board h1{font-size:29px}#wp-theme-board .mb-jar{transform:scale(.7) rotate(7deg);transform-origin:center bottom;width:127px;margin-left:-18px}#wp-theme-board .mb-word{font-size:17px}#wp-theme-board .mb-body{padding:24px}#wp-theme-board .mb-columns{grid-template-columns:minmax(0,1fr)}#wp-theme-board .mb-swatches{grid-template-columns:repeat(3,minmax(0,1fr))}#wp-theme-board .mb-background{padding:12px}#wp-theme-board footer{justify-content:flex-start}}
+@media(max-width:350px){#wp-theme-board .mb-hero{grid-template-columns:minmax(0,1fr);padding:22px}#wp-theme-board .mb-character{display:none}#wp-theme-board .mb-body{padding:22px}#wp-theme-board h1{font-size:30px}}
+</style>
+<script>
+(()=>{const root=document.getElementById('wp-theme-board');const feedback=root.querySelector('.mb-feedback');root.querySelector('.mb-list input').addEventListener('change',e=>{feedback.textContent=e.target.checked?'Gekozen: gedempt blauw met een vinkje.':'Niet gekozen: warm lichtgrijs.';});root.querySelector('.mb-start').addEventListener('click',()=>{feedback.textContent='Lime wijst de weg naar de belangrijkste actie.';});})();
+</script>

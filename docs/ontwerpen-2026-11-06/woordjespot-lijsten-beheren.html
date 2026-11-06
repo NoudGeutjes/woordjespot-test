@@ -1,0 +1,122 @@
+<div id="wp-manage-lists">
+ <div class="ml-stage viz-dotted-background"><section class="ml-phone" aria-label="Woordenlijsten beheren">
+  <header class="ml-header"><img src="../../icons/logo.png" alt="Woordjespot"><span>Beheer</span></header>
+  <section class="ml-overview">
+   <div class="ml-heading"><h1>De juiste<br>woordjes klaar.</h1><span>Alleen oefenen wat er op de toets komt.</span></div>
+   <button type="button" class="ml-primary cursor-interaction" data-action="new">+ Nieuwe woordenlijst</button>
+   <p class="ml-status" aria-live="polite" hidden></p>
+   <div class="ml-list-groups">
+    <section class="ml-group"><h2>Frans <span>2 lijsten</span></h2><article class="ml-card"><div class="ml-card-top"><span class="ml-tag">FR</span><span class="ml-badge">Zichtbaar</span></div><h3>H1 · Op school</h3><p>3 woorden · Sam</p><div class="ml-card-actions"><button class="ml-edit cursor-interaction" data-edit="fr1">Bewerken →</button><button class="ml-toggle cursor-interaction" data-toggle="fr1">Verbergen</button></div></article><article class="ml-card"><div class="ml-card-top"><span class="ml-tag">FR</span><span class="ml-badge ml-hidden-badge">Verborgen</span></div><h3>H2 · Thuis</h3><p>2 woorden · Sam</p><div class="ml-card-actions"><button class="ml-edit cursor-interaction" data-edit="fr2">Bewerken →</button><button class="ml-toggle cursor-interaction" data-toggle="fr2">Tonen</button></div></article></section>
+    <section class="ml-group"><h2>Engels <span>1 lijst</span></h2><article class="ml-card"><div class="ml-card-top"><span class="ml-tag">EN</span><span class="ml-badge">Zichtbaar</span></div><h3>Unit 1 · Animals</h3><p>3 woorden · Noor</p><div class="ml-card-actions"><button class="ml-edit cursor-interaction" data-edit="en1">Bewerken →</button><button class="ml-toggle cursor-interaction" data-toggle="en1">Verbergen</button></div></article></section>
+   </div>
+   <p class="ml-tip">Toets gehad? Verberg de lijst. Je bewaart de woordjes en houdt het oefenscherm rustig.</p>
+  </section>
+  <section class="ml-editor" hidden>
+   <div class="ml-editor-top"><button class="ml-back cursor-interaction" type="button" aria-label="Terug naar woordenlijsten" data-action="cancel">←</button><div><p>Woordenlijsten</p><h1>Lijst bewerken</h1></div></div>
+   <form class="ml-form">
+    <section class="ml-panel"><h2>Over deze lijst</h2><label for="ml-title">Naam van de lijst</label><input id="ml-title" maxlength="80" value="H1 · Op school" placeholder="Bijvoorbeeld Frans H3" required><div class="ml-two"><div><label for="ml-lang">Vak</label><select id="ml-lang"><option value="fr">Frans</option><option value="en">Engels</option><option value="de">Duits</option><option value="es">Spaans</option></select></div><div><label for="ml-child">Voor wie</label><select id="ml-child"><option>Sam</option><option>Noor</option><option>Alle kinderen</option></select></div></div><label class="ml-visible"><input id="ml-active" type="checkbox" checked> Zichtbaar bij het oefenen</label></section>
+    <section class="ml-panel ml-scanner" hidden><span class="ml-camera" aria-hidden="true">📷</span><h2>Van boek naar lijst</h2><p>Laat de woordjes-scanner je lijst klaarzetten. Daarna kijk je de woordjes na.</p><button class="ml-blue cursor-interaction" type="button" data-action="scan">Open de woordjes-scanner</button><p class="ml-scan-note" aria-live="polite" hidden>In de app opent hier de bestaande woordjes-scanner.</p></section>
+    <details class="ml-panel ml-paste" open><summary>Woordjes plakken</summary><p>Eén paar per regel. Nederlands links, de vertaling rechts.</p><label for="ml-bulk" class="ml-sr">Woordparen om toe te voegen</label><textarea id="ml-bulk" rows="4" placeholder="de hond = le chien&#10;de kat = le chat"></textarea><button class="ml-blue cursor-interaction" type="button" data-action="paste">Toevoegen aan de lijst</button><button class="ml-inline cursor-interaction" type="button" data-action="swap">Omgekeerd toevoegen</button><p class="ml-paste-message" aria-live="polite" hidden></p></details>
+    <section class="ml-panel"><div class="ml-words-heading"><h2>Woordjes <span data-count>3</span></h2><button class="ml-inline cursor-interaction" type="button" data-action="row">+ Rij</button></div><div class="ml-column-head"><span>Nederlands</span><span data-language-name>Frans</span><span></span></div><div class="ml-rows"></div></section>
+    <p class="ml-error" role="alert" hidden></p><p class="ml-dirty" aria-live="polite" hidden>Nog niet opgeslagen</p>
+    <div class="ml-save-actions"><button class="ml-primary cursor-interaction" type="submit">Opslaan <span aria-hidden="true">✓</span></button><button class="ml-secondary cursor-interaction" type="button" data-action="cancel">Annuleren</button></div>
+   </form>
+   <button class="ml-delete cursor-interaction" type="button" data-action="delete">Lijst verwijderen</button>
+   <section class="ml-confirm" role="dialog" aria-modal="true" aria-label="Lijst verwijderen" hidden><h2>Lijst verwijderen?</h2><p>Deze lijst wordt uit het ontwerpvoorbeeld verwijderd.</p><button class="ml-danger cursor-interaction" type="button" data-action="confirm-delete">Verwijderen</button><button class="ml-secondary cursor-interaction" type="button" data-action="dismiss">Annuleren</button></section>
+  </section>
+ </section></div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-manage-lists{--ml-bg:#171c2d;--ml-blue:#4d6494;--ml-card:#d6d5d1;--ml-ink:#252838;--ml-text:#e4e7ed;--ml-muted:#555968;--ml-lime:#d6f45b;--ml-pattern:url('../../icons/taalpatroon.svg');font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-manage-lists *{box-sizing:border-box}
+#wp-manage-lists [hidden]{display:none!important}
+#wp-manage-lists p,#wp-manage-lists h1,#wp-manage-lists h2,#wp-manage-lists h3{margin:0}
+#wp-manage-lists button,#wp-manage-lists input,#wp-manage-lists select,#wp-manage-lists textarea{font:inherit}
+#wp-manage-lists .ml-stage{display:flex;justify-content:center;padding:18px 8px}
+#wp-manage-lists .ml-phone{width:390px;max-width:100%;background:var(--ml-bg) var(--ml-pattern) center top / 840px 500px;color:var(--ml-text);border-radius:26px;padding:24px 20px;display:grid;gap:26px;box-shadow:0 14px 34px #0003}
+#wp-manage-lists .ml-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#wp-manage-lists .ml-header img{width:140px;max-width:55%;height:auto}
+#wp-manage-lists .ml-header>span{font-size:14px;color:var(--ml-lime);font-weight:700}
+#wp-manage-lists .ml-overview,#wp-manage-lists .ml-editor{display:grid;gap:22px;min-width:0}
+#wp-manage-lists .ml-heading{display:grid;gap:12px}
+#wp-manage-lists .ml-heading>p{color:var(--ml-lime);font-size:14px;font-weight:700}
+#wp-manage-lists h1,#wp-manage-lists h2,#wp-manage-lists h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+#wp-manage-lists h1{font-size:34px}
+#wp-manage-lists .ml-heading>span{color:#c3cbda;font-size:15px;line-height:1.5}
+#wp-manage-lists .ml-primary,#wp-manage-lists .ml-secondary,#wp-manage-lists .ml-blue,#wp-manage-lists .ml-danger{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:13px 14px;width:100%;border-radius:16px;font-weight:700;font-size:16px;border:0}
+#wp-manage-lists .ml-primary{background:var(--ml-lime);color:var(--ml-bg);box-shadow:0 3px 0 #a9c62a}
+#wp-manage-lists .ml-secondary{background:#2a364e;color:var(--ml-text);border:1px solid #7183a3}
+#wp-manage-lists .ml-blue{background:var(--ml-blue);color:var(--ml-text)}
+#wp-manage-lists .ml-list-groups{display:grid;gap:24px}
+#wp-manage-lists .ml-group{display:grid;gap:12px}
+#wp-manage-lists .ml-group>h2{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:24px;margin-bottom:2px}
+#wp-manage-lists .ml-group>h2>span{font-family:'Atkinson Hyperlegible',sans-serif;font-size:13px;color:#c3cbda;font-weight:400}
+#wp-manage-lists .ml-card{display:grid;gap:11px;background:var(--ml-card);color:var(--ml-ink);border:1px solid #9ca6b7;border-radius:20px;padding:17px 16px;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-manage-lists .ml-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#wp-manage-lists .ml-tag{font-size:12px;font-weight:700;padding:4px 8px;background:#bdc7d7;color:#364968;border-radius:8px}
+#wp-manage-lists .ml-badge{font-size:12px;color:#315b49;background:#bed0c4;padding:4px 8px;border-radius:8px}
+#wp-manage-lists .ml-hidden-badge{background:#c2c5cc;color:#4e5361}
+#wp-manage-lists h3{font-size:22px;overflow-wrap:anywhere}
+#wp-manage-lists .ml-card>p{font-size:14px;color:var(--ml-muted)}
+#wp-manage-lists .ml-card-actions{display:flex;gap:10px;justify-content:space-between;margin-top:2px}
+#wp-manage-lists .ml-edit,#wp-manage-lists .ml-toggle{min-height:44px;padding:10px 13px;font-size:14px;font-weight:700;border-radius:11px}
+#wp-manage-lists .ml-edit{background:var(--ml-blue);color:var(--ml-text);border:0}
+#wp-manage-lists .ml-toggle{background:transparent;color:#3b4358;border:1px solid #929bad}
+#wp-manage-lists .ml-tip{font-size:14px;color:#c3cbda;line-height:1.5}
+#wp-manage-lists .ml-editor-top{display:flex;align-items:center;gap:12px}
+#wp-manage-lists .ml-back{width:44px;height:44px;border:1px solid #7183a3;border-radius:14px;background:#2a364e;color:var(--ml-text);font-size:22px;flex:none}
+#wp-manage-lists .ml-editor-top p{font-size:12px;color:#c3cbda;margin-bottom:5px}
+#wp-manage-lists .ml-editor-top h1{font-size:25px}
+#wp-manage-lists .ml-form{display:grid;gap:16px;min-width:0}
+#wp-manage-lists .ml-panel{display:grid;gap:12px;padding:18px 16px;background:var(--ml-card);color:var(--ml-ink);border-radius:20px;min-width:0;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-manage-lists h2{font-size:21px}
+#wp-manage-lists .ml-panel>label,#wp-manage-lists .ml-two label{font-size:14px;font-weight:700}
+#wp-manage-lists input:not([type="checkbox"]),#wp-manage-lists select,#wp-manage-lists textarea{width:100%;min-width:0;min-height:48px;border:1px solid #929bad;border-radius:12px;background:#e4e7ed;color:var(--ml-ink);padding:11px 12px;font-size:16px}
+#wp-manage-lists .ml-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#wp-manage-lists .ml-two>div{display:grid;gap:8px;min-width:0}
+#wp-manage-lists .ml-visible{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400!important;font-size:14px}
+#wp-manage-lists .ml-visible input{width:20px;height:20px;margin:0;accent-color:var(--ml-blue)}
+#wp-manage-lists .ml-camera{font-size:27px}
+#wp-manage-lists .ml-panel>p{font-size:14px;line-height:1.5;color:var(--ml-muted)}
+#wp-manage-lists .ml-paste{display:block}
+#wp-manage-lists summary{font-size:18px;font-weight:700;line-height:1.4;min-height:28px}
+#wp-manage-lists .ml-paste>p{margin-top:14px}
+#wp-manage-lists textarea{display:block;margin:12px 0;resize:vertical;min-height:120px;line-height:1.5}
+#wp-manage-lists .ml-inline{min-height:44px;border:0;background:none;color:#374c72;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;font-size:14px;font-weight:700}
+#wp-manage-lists .ml-paste>.ml-inline{display:block;margin:auto}
+#wp-manage-lists .ml-words-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#wp-manage-lists .ml-words-heading h2>span{color:var(--ml-muted);font-family:'Atkinson Hyperlegible',sans-serif;font-size:15px;font-weight:400;margin-left:5px}
+#wp-manage-lists .ml-column-head,#wp-manage-lists .ml-word-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:7px;align-items:center}
+#wp-manage-lists .ml-column-head{font-size:12px;color:var(--ml-muted);font-weight:700}
+#wp-manage-lists .ml-rows{display:grid;gap:9px;min-width:0}
+#wp-manage-lists .ml-word-row input{padding:10px 8px;font-size:16px}
+#wp-manage-lists .ml-remove{height:44px;min-width:30px;border:0;border-radius:8px;background:transparent;color:#734852;font-size:21px;padding:0}
+#wp-manage-lists .ml-save-actions{display:grid;gap:12px}
+#wp-manage-lists .ml-dirty{color:#f0df9e;font-size:14px;text-align:center}
+#wp-manage-lists .ml-error{color:#f4c2c7;background:#543842;font-size:14px;line-height:1.5;padding:14px;border-radius:14px}
+#wp-manage-lists .ml-status{background:#2b4136;color:#dbf0df;font-size:14px;line-height:1.5;padding:14px 16px;border-radius:14px}
+#wp-manage-lists .ml-delete{min-height:44px;color:#f0bec2;border:0;background:none;font-size:14px;padding:8px;text-decoration:underline;text-underline-offset:3px;justify-self:center}
+#wp-manage-lists .ml-confirm{display:grid;gap:16px;background:#2a364e;border:1px solid #7183a3;border-radius:20px;padding:20px;color:var(--ml-text)}
+#wp-manage-lists .ml-confirm p{font-size:14px;line-height:1.5}
+#wp-manage-lists .ml-danger{background:#75404c;color:#f7e1e5;border:1px solid #b98b91}
+#wp-manage-lists .ml-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:350px){#wp-manage-lists .ml-phone{padding:22px 16px}#wp-manage-lists h1{font-size:31px}#wp-manage-lists .ml-panel{padding:18px 12px}#wp-manage-lists .ml-two{gap:8px}#wp-manage-lists .ml-word-row,#wp-manage-lists .ml-column-head{gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 27px}#wp-manage-lists .ml-word-row input{padding:10px 6px}#wp-manage-lists .ml-card{padding:16px 14px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-manage-lists');const config={width:'390'};const languages={fr:'Frans',en:'Engels',de:'Duits',es:'Spaans'};
+ const lists={fr1:{title:'H1 · Op school',lang:'fr',child:'Sam',active:true,words:[['de hond','le chien'],['de kat','le chat'],['het boek','le livre']]},fr2:{title:'H2 · Thuis',lang:'fr',child:'Sam',active:false,words:[['het huis','la maison'],['de tuin','le jardin']]},en1:{title:'Unit 1 · Animals',lang:'en',child:'Noor',active:true,words:[['de hond','the dog'],['de kat','the cat'],['het paard','the horse']]}};
+ let editId='fr1',draft=null;
+ const field={title:root.querySelector('#ml-title'),lang:root.querySelector('#ml-lang'),child:root.querySelector('#ml-child'),active:root.querySelector('#ml-active')};
+ const dirty=()=>root.querySelector('.ml-dirty').hidden=false;
+ function rows(){const target=root.querySelector('.ml-rows');target.replaceChildren();draft.words.forEach((pair,i)=>{const row=document.createElement('div');row.className='ml-word-row';pair.forEach((value,col)=>{const input=document.createElement('input');input.type='text';input.value=value;input.autocomplete='off';input.setAttribute('aria-label',(col===0?'Nederlands':languages[field.lang.value])+' woord '+(i+1));input.addEventListener('input',()=>{draft.words[i][col]=input.value;dirty();});row.append(input);});const del=document.createElement('button');del.type='button';del.className='ml-remove cursor-interaction';del.textContent='×';del.dataset.remove=i;del.setAttribute('aria-label','Verwijder woordpaar '+(i+1));row.append(del);target.append(row);});root.querySelector('[data-count]').textContent=draft.words.length;root.querySelector('[data-language-name]').textContent=languages[field.lang.value];}
+ function edit(id){editId=id;draft=id?{...lists[id],words:lists[id].words.map(w=>[...w])}:{title:'',lang:'fr',child:'Sam',active:true,words:[['','']]};root.querySelector('.ml-overview').hidden=true;root.querySelector('.ml-editor').hidden=false;root.querySelector('.ml-editor-top h1').textContent=id?'Lijst bewerken':'Nieuwe woordenlijst';for(const key of ['title','lang','child'])field[key].value=draft[key];field.active.checked=draft.active;root.querySelector('.ml-scanner').hidden=!!id;root.querySelector('.ml-paste').open=!id;root.querySelector('.ml-delete').hidden=!id;root.querySelector('.ml-confirm').hidden=true;root.querySelector('.ml-dirty').hidden=true;root.querySelector('.ml-error').hidden=true;root.querySelector('#ml-bulk').value='';root.querySelector('.ml-paste-message').hidden=true;rows();}
+ function overview(message){root.querySelector('.ml-overview').hidden=false;root.querySelector('.ml-editor').hidden=true;if(message){const status=root.querySelector('.ml-status');status.hidden=false;status.textContent=message;}const groups=root.querySelector('.ml-list-groups');groups.replaceChildren();for(const [lang,name]of Object.entries(languages)){const entries=Object.entries(lists).filter(([,l])=>l.lang===lang);if(!entries.length)continue;const group=document.createElement('section');group.className='ml-group';const heading=document.createElement('h2');heading.textContent=name+' ';const count=document.createElement('span');count.textContent=entries.length+' '+(entries.length===1?'lijst':'lijsten');heading.append(count);group.append(heading);for(const [id,list]of entries){const card=document.createElement('article');card.className='ml-card';card.innerHTML='<div class="ml-card-top"><span class="ml-tag"></span><span class="ml-badge"></span></div><h3></h3><p></p><div class="ml-card-actions"><button class="ml-edit cursor-interaction">Bewerken →</button><button class="ml-toggle cursor-interaction"></button></div>';card.querySelector('.ml-tag').textContent=lang.toUpperCase();const badge=card.querySelector('.ml-badge');badge.textContent=list.active?'Zichtbaar':'Verborgen';badge.classList.toggle('ml-hidden-badge',!list.active);card.querySelector('h3').textContent=list.title;card.querySelector('p').textContent=list.words.length+' woorden · '+list.child;card.querySelector('.ml-edit').dataset.edit=id;card.querySelector('.ml-toggle').dataset.toggle=id;card.querySelector('.ml-toggle').textContent=list.active?'Verbergen':'Tonen';group.append(card);}groups.append(group);}if(!Object.keys(lists).length){const empty=document.createElement('p');empty.className='ml-tip';empty.textContent='Nog geen woordenlijsten. Maak je eerste lijst.';groups.append(empty);}}
+ function addPasted(reverse){const text=root.querySelector('#ml-bulk').value;const pairs=text.split(/\r?\n/).map(line=>line.split(/\s*=\s*|\t+/).map(s=>s.trim())).filter(p=>p.length>=2&&p[0]&&p[1]).map(p=>reverse?[p[1],p[0]]:[p[0],p[1]]);const msg=root.querySelector('.ml-paste-message');msg.hidden=false;if(!pairs.length){msg.textContent='Plak bijvoorbeeld: de hond = le chien';return;}draft.words=draft.words.filter(p=>p[0]||p[1]).concat(pairs);msg.textContent=pairs.length+' woordparen toegevoegd aan dit voorbeeld. Kijk ze nog even na.';root.querySelector('#ml-bulk').value='';rows();dirty();}
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit){edit(b.dataset.edit);return;}if(b.dataset.toggle){const l=lists[b.dataset.toggle];l.active=!l.active;overview('Voorbeeld: '+l.title+' is nu '+(l.active?'zichtbaar.':'verborgen.'));return;}if(b.hasAttribute('data-remove')){draft.words.splice(+b.dataset.remove,1);rows();dirty();return;}const action=b.dataset.action;if(action==='new')edit(null);if(action==='cancel')overview();if(action==='row'){draft.words.push(['','']);rows();dirty();root.querySelector('.ml-rows').lastElementChild.querySelector('input').focus();}if(action==='paste')addPasted(false);if(action==='swap')addPasted(true);if(action==='scan')root.querySelector('.ml-scan-note').hidden=false;if(action==='delete'){root.querySelector('.ml-confirm').hidden=false;root.querySelector('[data-action="confirm-delete"]').focus();}if(action==='dismiss')root.querySelector('.ml-confirm').hidden=true;if(action==='confirm-delete'){delete lists[editId];overview('Lijst uit het ontwerpvoorbeeld verwijderd.');}});
+ root.querySelector('.ml-form').addEventListener('input',dirty);root.querySelector('.ml-form').addEventListener('change',e=>{dirty();if(e.target===field.lang)rows();});
+ root.querySelector('.ml-form').addEventListener('submit',e=>{e.preventDefault();const nonempty=draft.words.filter(p=>p[0].trim()||p[1].trim());if(nonempty.some(p=>!p[0].trim()||!p[1].trim())){root.querySelector('.ml-error').hidden=false;root.querySelector('.ml-error').textContent='Vul bij elk woord ook de vertaling in.';return;}const id=editId||'list'+Date.now();lists[id]={title:field.title.value.trim(),lang:field.lang.value,child:field.child.value,active:field.active.checked,words:nonempty.map(p=>p.map(v=>v.trim()))};overview('Voorbeeldlijst bijgewerkt. Er zijn geen echte gegevens gewijzigd.');if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{view:'overzicht'},privateContent:{width:config.width}}).catch(()=>{});});
+ function size(){root.querySelector('.ml-phone').style.width=config.width+'px';}function restore(s){if(['320','390'].includes(s?.privateContent?.width))config.width=s.privateContent.width;size();}size();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:size});tweak.addSelect(config,'width',{label:'Mobiele breedte',options:['320','390']});}
+})();
+</script>

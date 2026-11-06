@@ -1,0 +1,44 @@
+<div id="wp-list-proposal">
+ <div class="wl-stage viz-dotted-background"><section class="wl-phone" aria-label="Woordenlijsten kiezen">
+  <h2>Mijn woordenlijsten</h2><p class="wl-intro">Kies één of meer lijsten voor je rondje.</p>
+  <div class="wl-options">
+   <label class="wl-option cursor-interaction"><input type="checkbox" value="h1" checked><span class="wl-copy"><b>Frans H1 · Op school</b><span class="wl-meta">4 van 20 gekend</span><span class="wl-track" aria-hidden="true"><span style="width:20%"></span></span></span><span class="wl-tick" aria-hidden="true">✓</span></label>
+   <label class="wl-option cursor-interaction"><input type="checkbox" value="h2" checked><span class="wl-copy"><b>Frans H2 · Thuis</b><span class="wl-meta">8 van 16 gekend</span><span class="wl-track" aria-hidden="true"><span style="width:50%"></span></span></span><span class="wl-tick" aria-hidden="true">✓</span></label>
+   <label class="wl-option cursor-interaction"><input type="checkbox" value="h3"><span class="wl-copy"><b>Frans H3 · Onderweg</b><span class="wl-meta">0 van 18 gekend</span><span class="wl-track" aria-hidden="true"><span style="width:0%"></span></span></span><span class="wl-tick" aria-hidden="true">✓</span></label>
+  </div>
+  <p class="wl-summary" aria-live="polite">2 lijsten gekozen</p>
+ </section></div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-list-proposal{font-family:'Atkinson Hyperlegible',sans-serif;--wl-blue:#4D6494;--wl-navy:#171C2D}
+#wp-list-proposal *{box-sizing:border-box}
+#wp-list-proposal .wl-stage{display:flex;justify-content:center;padding:20px 8px}
+#wp-list-proposal .wl-phone{width:390px;max-width:100%;padding:24px 20px;background:var(--wl-navy);color:#D6D5D1;border-radius:24px}
+#wp-list-proposal h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:25px;font-weight:800;line-height:1.15}
+#wp-list-proposal p{margin:0;font-size:14px;line-height:1.5}
+#wp-list-proposal .wl-intro{margin-top:8px;margin-bottom:22px;color:#c3caef}
+#wp-list-proposal .wl-options{display:grid;gap:10px}
+#wp-list-proposal .wl-option{position:relative;display:flex;align-items:center;gap:12px;padding:16px;background:#D6D5D1;color:var(--wl-navy);border:2px solid #D6D5D1;border-radius:17px;min-height:104px}
+#wp-list-proposal .wl-option:has(input:checked){background:var(--wl-blue);border-color:#a8d7ff;color:#D6D5D1}
+#wp-list-proposal input{position:absolute;top:15px;right:15px;width:24px;height:24px;margin:0;opacity:0}
+#wp-list-proposal .wl-copy{display:grid;gap:6px;min-width:0;flex:1}
+#wp-list-proposal .wl-copy>b{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+#wp-list-proposal .wl-meta{font-size:14px;color:#62657a}
+#wp-list-proposal .wl-option:has(input:checked) .wl-meta{color:#D6D5D1}
+#wp-list-proposal .wl-tick{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;align-self:flex-start;color:transparent;flex:none;font-weight:700}
+#wp-list-proposal .wl-option:has(input:checked) .wl-tick{background:#D6D5D1;color:var(--wl-blue)}
+#wp-list-proposal .wl-track{height:6px;width:74px;background:#e1e5f4;border-radius:99px;overflow:hidden;margin-top:2px}
+#wp-list-proposal .wl-track>span{height:100%;background:var(--wl-blue);display:block;border-radius:99px}
+#wp-list-proposal .wl-option:has(input:checked) .wl-track{background:#ffffff35}
+#wp-list-proposal .wl-option:has(input:checked) .wl-track>span{background:#d6f45b}
+#wp-list-proposal .wl-option:has(input:focus-visible){outline:3px solid #d6f45b;outline-offset:3px}
+#wp-list-proposal .wl-summary{color:#c3caef;margin-top:20px}
+@media(max-width:350px){#wp-list-proposal .wl-phone{padding:22px 16px}#wp-list-proposal .wl-option{padding:14px}#wp-list-proposal .wl-copy>b{font-size:16px}}
+</style>
+<script>
+(()=>{const root=document.getElementById('wp-list-proposal');const inputs=[...root.querySelectorAll('input')];const preferences={width:'390'};
+function render(save=false){const chosen=inputs.filter(i=>i.checked).map(i=>i.value);root.querySelector('.wl-summary').textContent=chosen.length===0?'Kies een lijst om te beginnen':chosen.length+' '+(chosen.length===1?'lijst gekozen':'lijsten gekozen');root.querySelector('.wl-phone').style.width=preferences.width+'px';if(save&&window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{selectedLists:chosen},privateContent:{width:preferences.width}}).catch(()=>{});}
+function restore(s){if(Array.isArray(s?.modelContent?.selectedLists))inputs.forEach(i=>i.checked=s.modelContent.selectedLists.includes(i.value));if(['320','390'].includes(s?.privateContent?.width))preferences.width=s.privateContent.width;render();}
+root.addEventListener('change',()=>render(true));render();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:()=>render()});tweak.addSelect(preferences,'width',{label:'Mobiele breedte',options:['320','390']});}})();
+</script>

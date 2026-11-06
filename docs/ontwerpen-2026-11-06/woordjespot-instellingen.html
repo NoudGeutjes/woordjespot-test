@@ -1,0 +1,114 @@
+<div id="wp-family-settings">
+ <div class="st-stage viz-dotted-background"><section class="st-phone" aria-label="Instellingen voor ouders">
+  <header class="st-header"><img src="../../icons/logo.png" alt="Woordjespot"><span>Beheer</span></header>
+  <div class="st-heading"><h1>Instellingen</h1><p>Zo werkt Woordjespot voor jullie gezin.</p></div>
+  <section class="st-code-panel"><div class="st-code-heading"><span aria-hidden="true">⌁</span><h2>Jullie gezinscode</h2></div><p>Met deze code doet een telefoon of tablet mee.</p><div class="st-code" aria-label="Voorbeeldgezinscode">TEST27</div><button type="button" class="st-code-button cursor-interaction" data-action="copy">Kopieer aanmeldlink <span aria-hidden="true">↗</span></button><details class="st-code-options"><summary>Gezinscode aanpassen</summary><p>Kies zelf 6 tot 10 letters of cijfers, of laat een nieuwe code maken.</p><label for="st-new-code">Eigen gezinscode</label><input id="st-new-code" maxlength="10" placeholder="Bijvoorbeeld TIJGER77" autocapitalize="characters" autocomplete="off"><button type="button" class="st-code-button cursor-interaction" data-action="custom-code">Code instellen</button><button type="button" class="st-code-button st-code-ghost cursor-interaction" data-action="new-code">Nieuwe code laten maken</button></details><p class="st-code-message" aria-live="polite" hidden></p></section>
+  <form class="st-main-form">
+   <details class="st-panel" open><summary>Gezin <span>Naam &amp; oefenafspraken</span></summary><div class="st-panel-body"><label for="st-family">Naam van jullie gezin</label><input id="st-family" maxlength="40" value="Ons testgezin" autocomplete="off"><label for="st-cap">Maximaal te verdienen punten per dag</label><input id="st-cap" type="number" min="0" step="10" inputmode="numeric" value="200" required><p class="st-hint">Per kind. Vul 0 in voor geen maximum. Oefenen mag altijd verder.</p></div></details>
+   <details class="st-panel"><summary>Samen-pot <span data-team-summary>Aan</span></summary><div class="st-panel-body"><label class="st-check"><input id="st-team" type="checkbox" checked><span>Samen sparen voor één beloning</span></label><p class="st-hint">Voor gezinnen met twee of meer kinderen.</p><div class="st-team-fields"><label for="st-prize">Samen-prijs</label><input id="st-prize" value="Naar de bioscoop" autocomplete="off"><label for="st-goal">Punten nodig</label><input id="st-goal" type="number" min="10" step="10" inputmode="numeric" value="1000" required><div class="st-pot-progress"><div class="st-track" aria-hidden="true"><span style="width:45%"></span></div><p>Nu in de pot: <b data-team-points>450 punten</b></p></div><button type="button" class="st-danger-link cursor-interaction" data-action="reset">Samen-pot op 0 zetten</button></div></div></details>
+   <details class="st-panel"><summary>Mail bij een volle pot <span data-mail-summary>Aan</span></summary><div class="st-panel-body"><label class="st-check"><input id="st-mail" type="checkbox" checked><span>Stuur mij een mail als een spaardoel gehaald is</span></label><p class="st-hint">Voor een kind of de samen-pot. Eén bericht per keer dat een pot vol raakt, naar het e-mailadres waarmee je inlogt.</p></div></details>
+   <p class="st-dirty" aria-live="polite" hidden>Nog niet opgeslagen</p><button class="st-primary cursor-interaction" type="submit">Instellingen opslaan <span aria-hidden="true">✓</span></button><p class="st-saved" aria-live="polite" hidden></p>
+  </form>
+  <details class="st-panel"><summary>Pincode voor prijzen <span>Alleen voor ouders</span></summary><div class="st-panel-body"><p class="st-hint">Deze pincode gebruik je als je op een kindertelefoon een prijs bevestigt.</p><form class="st-pin-form"><label for="st-pin">Nieuwe pincode</label><input id="st-pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" placeholder="4 tot 8 cijfers" required><button type="submit" class="st-blue cursor-interaction">Pincode wijzigen</button></form><p class="st-hint">Na 5 foute pogingen kan er 15 minuten geen prijs worden geclaimd.</p><p class="st-pin-message" aria-live="polite" hidden></p></div></details>
+  <details class="st-panel"><summary>Telefoons van de kinderen <span data-device-count>2 gekoppeld</span></summary><div class="st-panel-body"><div class="st-devices"><article class="st-device" data-device="sam"><span class="st-device-icon" aria-hidden="true">📱</span><div><h3>Telefoon van Sam</h3><p>Gezinscode · voor alle kinderen</p><p>Laatst gebruikt: vandaag</p><details><summary>Naam geven</summary><label for="st-device-sam" class="st-sr">Naam voor deze telefoon</label><input id="st-device-sam" maxlength="40" value="Telefoon van Sam"><button type="button" class="st-blue cursor-interaction" data-label-device="sam">Naam opslaan</button></details><button type="button" class="st-danger-link cursor-interaction" data-remove-device="sam">Ontkoppelen</button></div></article><article class="st-device" data-device="tablet"><span class="st-device-icon" aria-hidden="true">📲</span><div><h3>Gezinstablet</h3><p>Gezinscode · voor alle kinderen</p><p>Laatst gebruikt: gisteren</p><details><summary>Naam geven</summary><label for="st-device-tablet" class="st-sr">Naam voor deze tablet</label><input id="st-device-tablet" maxlength="40" value="Gezinstablet"><button type="button" class="st-blue cursor-interaction" data-label-device="tablet">Naam opslaan</button></details><button type="button" class="st-danger-link cursor-interaction" data-remove-device="tablet">Ontkoppelen</button></div></article></div><p class="st-hint">Een ontkoppeld toestel doet pas weer mee nadat de gezinscode opnieuw is ingevuld.</p><button type="button" class="st-danger-link cursor-interaction" data-action="disconnect-all">Alle kindertelefoons ontkoppelen</button><p class="st-device-message" aria-live="polite" hidden></p></div></details>
+  <details class="st-panel"><summary>Twee ouders <span>Samen beheren</span></summary><div class="st-panel-body"><p class="st-hint">De andere ouder kan op de eigen telefoon inloggen met hetzelfde ouderaccount. Jullie beheren dan hetzelfde gezin.</p></div></details>
+  <button type="button" class="st-signout cursor-interaction" data-action="signout">Uitloggen</button>
+  <section class="st-confirm" role="dialog" aria-modal="true" aria-label="Bevestigen" hidden><h2>Weet je het zeker?</h2><p></p><button type="button" class="st-danger cursor-interaction" data-action="confirm">Bevestigen</button><button type="button" class="st-secondary cursor-interaction" data-action="cancel-confirm">Annuleren</button></section>
+  <p class="st-demo-message" aria-live="polite" hidden></p>
+ </section></div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-family-settings{--st-bg:#171c2d;--st-blue:#4d6494;--st-card:#d6d5d1;--st-ink:#252838;--st-text:#e4e7ed;--st-muted:#555968;--st-lime:#d6f45b;--st-pattern:url('../../icons/taalpatroon.svg');font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-family-settings *{box-sizing:border-box}
+#wp-family-settings [hidden]{display:none!important}
+#wp-family-settings p,#wp-family-settings h1,#wp-family-settings h2,#wp-family-settings h3{margin:0}
+#wp-family-settings button,#wp-family-settings input{font:inherit}
+#wp-family-settings .st-stage{display:flex;justify-content:center;padding:18px 8px}
+#wp-family-settings .st-phone{width:390px;max-width:100%;padding:24px 20px;background:var(--st-bg) var(--st-pattern) center top / 840px 500px;border-radius:26px;color:var(--st-text);display:flex;flex-direction:column;gap:20px;box-shadow:0 14px 34px #0003}
+#wp-family-settings .st-header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#wp-family-settings .st-header img{width:140px;max-width:55%;height:auto}
+#wp-family-settings .st-header>span{font-size:14px;font-weight:700;color:var(--st-lime)}
+#wp-family-settings .st-heading{display:grid;gap:10px;margin:4px 0}
+#wp-family-settings h1,#wp-family-settings h2,#wp-family-settings h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+#wp-family-settings h1{font-size:34px}
+#wp-family-settings h2{font-size:22px}
+#wp-family-settings .st-heading>p{font-size:15px;color:#c3cbda;line-height:1.5}
+#wp-family-settings .st-code-panel{display:grid;gap:14px;background:var(--st-blue);border:1px solid #94a4c2;border-radius:22px;padding:20px 18px;box-shadow:inset 0 1px 0 #d6dfea35,0 3px 0 #253550,0 8px 18px #080d2540}
+#wp-family-settings .st-code-heading{display:flex;align-items:center;gap:10px}
+#wp-family-settings .st-code-heading>span{font-size:26px;color:var(--st-lime);line-height:1}
+#wp-family-settings .st-code-panel>p{font-size:14px;line-height:1.5}
+#wp-family-settings .st-code{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800;letter-spacing:.13em;color:var(--st-lime);text-align:center;padding:9px 0;overflow-wrap:anywhere}
+#wp-family-settings .st-code-button{display:flex;justify-content:center;align-items:center;gap:12px;min-height:48px;padding:11px 12px;border:0;border-radius:13px;background:var(--st-card);color:var(--st-ink);font-weight:700;font-size:15px;width:100%}
+#wp-family-settings .st-code-ghost{background:transparent;color:var(--st-text);border:1px solid #a1b1cd}
+#wp-family-settings .st-code-options{font-size:14px}
+#wp-family-settings .st-code-options summary{padding:8px 0;min-height:40px}
+#wp-family-settings .st-code-options>p{line-height:1.5;margin:10px 0 14px}
+#wp-family-settings .st-code-options>label{display:block;font-size:14px;font-weight:700;margin:10px 0}
+#wp-family-settings .st-code-options input{margin-bottom:12px;text-transform:uppercase}
+#wp-family-settings .st-code-options button+button{margin-top:10px}
+#wp-family-settings .st-main-form{display:grid;gap:16px}
+#wp-family-settings .st-panel{background:var(--st-card);color:var(--st-ink);padding:18px 16px;border-radius:20px;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-family-settings .st-panel>summary{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;line-height:1.25;min-height:29px;overflow-wrap:anywhere}
+#wp-family-settings .st-panel>summary>span{display:block;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:400;font-size:13px;line-height:1.4;color:var(--st-muted);margin-top:6px;padding-left:21px}
+#wp-family-settings .st-panel-body{display:grid;gap:12px;margin-top:20px}
+#wp-family-settings label:not(.st-check){font-size:14px;font-weight:700;line-height:1.4}
+#wp-family-settings input:not([type="checkbox"]){width:100%;min-width:0;min-height:48px;padding:11px 12px;background:#e4e7ed;border:1px solid #929bad;border-radius:12px;color:var(--st-ink);font-size:16px}
+#wp-family-settings .st-hint{font-size:13px;line-height:1.5;color:var(--st-muted)}
+#wp-family-settings .st-check{display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-size:15px;min-height:44px}
+#wp-family-settings .st-check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--st-blue)}
+#wp-family-settings .st-team-fields{display:grid;gap:12px}
+#wp-family-settings .st-pot-progress{display:grid;gap:8px;margin-top:4px}
+#wp-family-settings .st-pot-progress p{font-size:13px;color:var(--st-muted)}
+#wp-family-settings .st-track{height:8px;border-radius:99px;background:#b9bfcc;overflow:hidden}
+#wp-family-settings .st-track>span{display:block;height:100%;border-radius:99px;background:var(--st-blue)}
+#wp-family-settings .st-primary,#wp-family-settings .st-secondary,#wp-family-settings .st-blue,#wp-family-settings .st-danger{width:100%;min-height:52px;padding:13px 14px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;font-size:16px;font-weight:700}
+#wp-family-settings .st-primary{color:var(--st-bg);background:var(--st-lime);box-shadow:0 3px 0 #a9c62a}
+#wp-family-settings .st-secondary{background:#2a364e;color:var(--st-text);border:1px solid #7183a3}
+#wp-family-settings .st-blue{background:var(--st-blue);color:var(--st-text)}
+#wp-family-settings .st-danger{background:#75404c;color:#f7e1e5;border:1px solid #b98b91}
+#wp-family-settings .st-danger-link{min-height:44px;background:none;color:#713e49;text-align:left;border:0;padding:8px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+#wp-family-settings .st-pin-form{display:grid;gap:12px}
+#wp-family-settings .st-devices{display:grid;gap:18px}
+#wp-family-settings .st-device{display:flex;align-items:flex-start;gap:10px;min-width:0}
+#wp-family-settings .st-device>div{min-width:0;flex:1;display:grid;gap:6px}
+#wp-family-settings .st-device-icon{font-size:26px;flex:none;line-height:1.1}
+#wp-family-settings h3{font-size:18px;overflow-wrap:anywhere}
+#wp-family-settings .st-device p{font-size:12px;color:var(--st-muted);line-height:1.5}
+#wp-family-settings .st-device details{font-size:13px}
+#wp-family-settings .st-device details summary{padding:9px 0;min-height:40px}
+#wp-family-settings .st-device details button{margin-top:10px;font-size:14px;min-height:44px}
+#wp-family-settings .st-dirty{font-size:14px;color:#f0df9e;text-align:center}
+#wp-family-settings .st-saved,#wp-family-settings .st-demo-message{font-size:14px;line-height:1.5;padding:14px 16px;border-radius:14px;background:#2b4136;color:#dbf0df}
+#wp-family-settings .st-code-message,#wp-family-settings .st-pin-message,#wp-family-settings .st-device-message{font-size:13px;line-height:1.5}
+#wp-family-settings .st-signout{justify-self:center;align-self:center;min-height:44px;border:0;background:none;color:#c3cbda;text-decoration:underline;text-underline-offset:3px;padding:8px 12px;font-size:14px}
+#wp-family-settings .st-confirm{display:grid;gap:16px;background:#2a364e;color:var(--st-text);border:1px solid #7183a3;padding:20px;border-radius:20px}
+#wp-family-settings .st-confirm p{font-size:14px;line-height:1.5}
+#wp-family-settings .st-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:350px){#wp-family-settings .st-phone{padding:22px 16px}#wp-family-settings h1{font-size:31px}#wp-family-settings .st-panel{padding:17px 14px}#wp-family-settings .st-code-panel{padding:18px 16px}#wp-family-settings .st-code{font-size:30px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-family-settings');const config={width:'390'};let pending=null;
+ const main=root.querySelector('.st-main-form'),team=root.querySelector('#st-team'),mail=root.querySelector('#st-mail');
+ function states(){root.querySelector('.st-team-fields').hidden=!team.checked;root.querySelector('[data-team-summary]').textContent=team.checked?'Aan':'Uit';root.querySelector('#st-goal').disabled=!team.checked;root.querySelector('[data-mail-summary]').textContent=mail.checked?'Aan':'Uit';}
+ function dirty(){root.querySelector('.st-dirty').hidden=false;root.querySelector('.st-saved').hidden=true;states();}
+ function message(selector,text){const box=root.querySelector(selector);box.textContent=text;box.hidden=false;}
+ function confirm(type,id=null){pending={type,id};const texts={reset:'Wil je de samen-pot in dit voorbeeld op nul zetten?','new-code':'Wil je de voorbeeldgezinscode vervangen?','device':'Dit toestel wordt alleen uit het ontwerpvoorbeeld ontkoppeld.','all':'Wil je alle toestellen uit dit ontwerpvoorbeeld ontkoppelen?'};root.querySelector('.st-confirm').hidden=false;root.querySelector('.st-confirm>p').textContent=texts[type];root.querySelector('[data-action="confirm"]').focus();}
+ main.addEventListener('input',dirty);main.addEventListener('change',dirty);main.addEventListener('submit',e=>{e.preventDefault();root.querySelector('.st-dirty').hidden=true;message('.st-saved','Voorbeeldinstellingen opgeslagen. Er zijn geen echte gegevens gewijzigd.');if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{view:'instellingen'},privateContent:{width:config.width,team:team.checked,mail:mail.checked}}).catch(()=>{});});
+ root.querySelector('.st-pin-form').addEventListener('submit',e=>{e.preventDefault();root.querySelector('#st-pin').value='';message('.st-pin-message','Voorbeeld: hier wordt de ouderpincode gewijzigd. Er is geen echte pincode opgeslagen.');});
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.removeDevice){confirm('device',b.dataset.removeDevice);return;}
+  if(b.dataset.labelDevice){const id=b.dataset.labelDevice;root.querySelector('[data-device="'+id+'"] h3').textContent=root.querySelector('#st-device-'+id).value.trim()||'Onbekend toestel';message('.st-device-message','Toestelnaam bijgewerkt in dit voorbeeld.');return;}
+  const a=b.dataset.action;
+  if(a==='copy')message('.st-code-message','Voorbeeld: hier kopieer je de aanmeldlink voor jullie gezin.');
+  if(a==='custom-code'){const value=root.querySelector('#st-new-code').value.trim().toUpperCase();if(!/^[A-Z0-9]{6,10}$/.test(value)){message('.st-code-message','Kies 6 tot 10 letters of cijfers.');return;}root.querySelector('.st-code').textContent=value;message('.st-code-message','Voorbeeldcode aangepast; de echte gezinscode blijft hetzelfde.');}
+  if(a==='new-code')confirm('new-code');if(a==='reset')confirm('reset');if(a==='disconnect-all')confirm('all');
+  if(a==='cancel-confirm'){root.querySelector('.st-confirm').hidden=true;pending=null;}
+  if(a==='signout')message('.st-demo-message','Dit is een ontwerpvoorbeeld; er is geen account uitgelogd.');
+  if(a==='confirm'&&pending){if(pending.type==='reset'){root.querySelector('[data-team-points]').textContent='0 punten';root.querySelector('.st-track>span').style.width='0%';message('.st-demo-message','De samen-pot is alleen in dit voorbeeld op nul gezet.');}if(pending.type==='new-code'){root.querySelector('.st-code').textContent='TEST42';message('.st-code-message','Nieuwe voorbeeldcode gemaakt; er is geen echte code gewijzigd.');}if(pending.type==='device'||pending.type==='all'){if(pending.type==='all')root.querySelectorAll('.st-device').forEach(d=>d.remove());else root.querySelector('[data-device="'+pending.id+'"]')?.remove();const count=root.querySelectorAll('.st-device').length;root.querySelector('[data-device-count]').textContent=count+' gekoppeld';message('.st-device-message',count?'Toestel uit dit ontwerpvoorbeeld ontkoppeld.':'Er zijn geen voorbeeldtoestellen meer gekoppeld.');}root.querySelector('.st-confirm').hidden=true;pending=null;}
+ });
+ function size(){root.querySelector('.st-phone').style.width=config.width+'px';}function restore(s){if(['320','390'].includes(s?.privateContent?.width))config.width=s.privateContent.width;if(typeof s?.privateContent?.team==='boolean')team.checked=s.privateContent.team;if(typeof s?.privateContent?.mail==='boolean')mail.checked=s.privateContent.mail;states();size();}
+ states();size();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:size});tweak.addSelect(config,'width',{label:'Mobiele breedte',options:['320','390']});}
+})();
+</script>
