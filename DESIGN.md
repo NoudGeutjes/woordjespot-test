@@ -72,3 +72,6 @@ Concrete specificatie, bestandsvrijgave, controles en technische opdracht voor a
 
 ## Vaste taalachtergrond en neon-diepte — v33
 Op verzoek van Noud op test: vast donkerblauw woordpatroon en subtiele kaartdiepte, met behoud van de bestaande indeling. Specificatie, autorisatie, controles en vrijgave: [taalachtergrond-v33.md](docs/taalachtergrond-v33.md).
+
+## Ontwerpvoorstellen toegang, oefenen en meervoudige lijstkeuze — 6 november 2026
+Goedgekeurde toegangsschermen en oefenschermen, aanvullende directe opdracht voor volledig meekleurende woordenlijsten, ontwerpbronnen en technische aansluitafspraken: [ontwerpoverdracht](docs/ontwerpen-overdracht-toegang-oefenen.md). Dit is een documentatie-/ontwerppakket; de echte visuele app-implementatie en integratie volgen apart. De bestaande inlogbeveiliging, puntentelling en opslag blijven behouden. Geen uitrol of productieakkoord.
