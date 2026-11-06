@@ -518,3 +518,49 @@ body:has(.wrap > .kid-playful)::before{
 @media(prefers-reduced-motion:reduce){
   .kid-playful .mode,.kid-playful .listpick label{transition:none;transform:none!important}
 }
+
+/* v36 — goedgekeurd gedempt blauw en warm lichtgrijs; bestaand taalpatroon blijft staan. */
+.kid-playful{
+ --wp-choice:#4d6494;--wp-choice-ink:#e4e7ed;--wp-choice-edge:#94a4c2;
+ --card:#d6d5d1;--ink:#252838;--muted:#555968;--soft:#c9cdd7;
+ --brand-blue:#4d6494;--line:#94a4c2;--on-kid:#e4e7ed;--hero-ink:#e4e7ed;
+ color:#e4e7ed;
+}
+.kid-playful .playful-hero{
+ background:linear-gradient(135deg,#293750,#171c2d 75%);
+ border-color:#657b9e;
+ box-shadow:inset 0 1px 0 #d6dfea25,0 12px 30px #08081755;
+}
+.kid-playful .mode,.kid-playful .listpick label{
+ background:#d6d5d1;color:#252838;border-color:#bdc0c6;
+ box-shadow:inset 0 1px 0 #e4e7ed55,0 3px 0 #101522,0 8px 18px #080d2540;
+}
+.kid-playful .mode[aria-pressed="true"],
+.kid-playful .listpick label:has(input:checked){
+ background:var(--wp-choice);color:var(--wp-choice-ink);border-color:var(--wp-choice-edge);
+ box-shadow:inset 0 1px 0 #d6dfea35,0 3px 0 #253550,0 8px 18px #080d2540;
+}
+.kid-playful .mode-symbol{color:var(--wp-choice)}
+.kid-playful .mode .mode-copy>span,
+.kid-playful .listpick .meta{color:#555968}
+.kid-playful .mode[aria-pressed="true"] .mode-symbol,
+.kid-playful .mode[aria-pressed="true"] .mode-copy>span,
+.kid-playful .listpick label:has(input:checked) .meta,
+.kid-playful .listpick label:has(input:checked) .lp-title{color:var(--wp-choice-ink)}
+.kid-playful .mode em{background:#c6cbd6;color:#33466c}
+.kid-playful .mode[aria-pressed="true"] em{background:#e4e7ed1f;color:#e4e7ed}
+.kid-playful .listpick input{accent-color:var(--wp-choice)}
+.kid-playful .listpick label:has(input:checked) input{accent-color:#e4e7ed}
+.kid-playful .minibar{background:#b9bfcc}
+.kid-playful .minibar i{background:var(--wp-choice)}
+.kid-playful .listpick label:has(input:checked) .minibar{background:#e4e7ed40}
+.kid-playful .listpick label:has(input:checked) .minibar i{background:#d6f45b}
+.kid-playful .seg button{color:#343c51}
+.kid-playful .seg button[aria-pressed="true"]{background:var(--wp-choice);color:#e4e7ed}
+.kid-playful .sticky-start .btn-primary{background:#d6f45b;color:#171c2d}
+@media(hover:hover) and (pointer:fine){
+ .kid-playful .mode:not(:disabled):hover,
+ .kid-playful .listpick label:not(:has(input:disabled)):hover{
+  box-shadow:inset 0 1px 0 #d6dfea55,0 5px 0 #101522,0 12px 24px #080d2559;
+ }
+}
