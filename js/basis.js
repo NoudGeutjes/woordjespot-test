@@ -42,6 +42,27 @@ const LANGS = {
   la: { name: "Latijn", code: "LA", keys: ["ā","ē","ī","ō","ū"], good: ["Optime!","Bene!","Euge!"] },
   gr: { name: "Grieks", code: "GR", keys: [], good: ["Εὖ γε!","Καλῶς!"] }
 };
+// Raad het vak van een woordenlijst: eerst de naam van de lijst ("Duits H3"), anders de woordjes zelf (lidwoorden, letters).
+const LANG_HINTS = {
+  de: [/^(der|die|das|den|dem|ein|eine|sich) /, /[äöüß]/],
+  fr: [/^(le|la|les|un|une|des|du|se) |^l['’]|^s['’]/, /[èêàâçôûùîïœ]/],
+  en: [/^(the|to|a|an) /],
+  es: [/^(el|los|las|unos|unas) /, /[ñ¿¡áíóú]/]
+};
+function guessLang(title, words) {
+  const t = String(title || "").toLowerCase();
+  const named = Object.entries(LANGS).filter(([, L]) => new RegExp(`(^|[^a-z])${L.name.toLowerCase()}([^a-z]|$)`).test(t)).map(([c]) => c);
+  if (named.length === 1) return named[0];
+  const score = {};
+  for (const w of words || []) {
+    const v = String(w.vt || "").trim().toLowerCase();
+    for (const [c, res] of Object.entries(LANG_HINTS)) if (res.some(re => re.test(v))) score[c] = (score[c] || 0) + 1;
+  }
+  const [a, b] = Object.entries(score).sort((x, y) => y[1] - x[1]);
+  if (!a) return null;
+  const n = (words || []).filter(w => w.vt).length;
+  return a[1] >= Math.min(3, Math.ceil(n / 2)) && a[1] >= 2 * (b?.[1] || 0) ? a[0] : null;
+}
 const AVATARS = ["🦊","🦉","🐼","🐯","🐸","🦄","🐙","🚀","⚽","🏸","🎧","🌟","🐴","🐶","🐱","🎨"];
 const COLORS = 6;
 const DEFAULT_SETTINGS = { dailyCap: 150, goalMail: true, team: { enabled: true, goal: 800, prize: "Samen naar de film", spent: 0 } };

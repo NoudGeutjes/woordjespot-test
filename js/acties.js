@@ -107,13 +107,14 @@ $app.addEventListener("click", async e => {
       collectEdit(); const E = S.edit;
       const words = E.words.map(w => ({ nl: String(w.nl).trim(), vt: String(w.vt).trim() })).filter(w => w.nl && w.vt);
       if (!words.length) { toast("Vul minstens één woordpaar in"); break; }
-      const row = { family_id: S.family.id, kid_id: E.kid || null, lang: E.lang, title: E.title.trim() || "Woordenlijst " + today(), words, active: E.active !== false };
-      const ok = await busy(async () => {
-        if (E.id) must(await sb.from("lists").update(row).eq("id", E.id)); else must(await sb.from("lists").insert(row));
-        await loadAll();
-      }, "Lijst opgeslagen");
-      if (ok) { S.edit = null; S.view = "parent"; S.parentTab = "lists"; render(); }
-      break; }
+      const guess = guessLang(E.title, words);
+      if (guess && guess !== E.lang && E.langAsked !== guess) {
+        E.langAsked = guess;
+        S.modal = { type: "confirm", title: "Klopt het vak?", text: `Deze lijst lijkt ${LANGS[guess].name}, maar het vak staat op ${(LANGS[E.lang] || LANGS.en).name}. Tik op Annuleer als je het vak zelf wilt kiezen.`,
+          ok: `Opslaan als ${LANGS[guess].name}`, onOk: () => { E.lang = guess; saveList(E, words); } };
+        render(); break;
+      }
+      await saveList(E, words); break; }
     case "del-list": {
       const E = S.edit; if (!E.confirmDel) { collectEdit(); E.confirmDel = true; render(); break; }
       const ok = await busy(async () => { must(await sb.from("lists").delete().eq("id", E.id)); await loadAll(); }, "Lijst verwijderd");
@@ -240,3 +241,18 @@ $app.addEventListener("submit", async e => {
     if (ok) { S.parentTab = "kids"; await loadMember(); await loadAll(); S.view = "parent"; render(); toast("Gezin gemaakt! Voeg nu je kinderen toe."); }
   }
 });
+
+// Lijst opslaan. Is de lijst voor één kind dat dit vak nog niet heeft, dan krijgt dat kind het vak erbij (anders ziet het kind de lijst niet).
+async function saveList(E, words) {
+  const row = { family_id: S.family.id, kid_id: E.kid || null, lang: E.lang, title: E.title.trim() || "Woordenlijst " + today(), words, active: E.active !== false };
+  const k = E.kid ? kidById(E.kid) : null, addLang = k && !(k.langs || []).includes(E.lang);
+  const ok = await busy(async () => {
+    if (E.id) must(await sb.from("lists").update(row).eq("id", E.id)); else must(await sb.from("lists").insert(row));
+    if (addLang) {
+      must(await sb.from("kids").update({ langs: [...(k.langs || []), E.lang] }).eq("id", k.id));
+      if (kidDraft[k.id]?.langs && !kidDraft[k.id].langs.includes(E.lang)) kidDraft[k.id].langs.push(E.lang);
+    }
+    await loadAll();
+  }, addLang ? `Lijst opgeslagen. ${LANGS[E.lang]?.name || E.lang} staat nu ook bij de vakken van ${k.name}.` : "Lijst opgeslagen");
+  if (ok) { S.edit = null; S.view = "parent"; S.parentTab = "lists"; render(); }
+}
