@@ -1,0 +1,134 @@
+<div id="wp-parent-kids">
+ <div class="pk-stage viz-dotted-background"><section class="pk-phone" aria-label="Kinderen en beloningen beheren">
+  <header class="pk-header"><img src="../../icons/logo.png" alt="Woordjespot"><span style="color:#D6F45B">Beheer</span></header>
+  <section class="pk-overview">
+   <div class="pk-heading"><p>Beheer</p><h1>Kinderen &amp;<br>beloningen</h1><span>Een eigen plek. Een doel om voor te gaan.</span></div>
+   <p class="pk-saved" aria-live="polite" hidden></p>
+   <div class="pk-children">
+    <button type="button" class="pk-child cursor-interaction" data-edit="sam"><span class="pk-avatar" aria-hidden="true">🦊</span><span class="pk-child-copy"><span class="pk-child-top"><b>Sam</b><span>Bewerken →</span></span><span class="pk-child-prize">Spaart voor een ijsje</span><span class="pk-track"><span style="width:58%"></span></span><span class="pk-child-points">58 / 100 punten</span></span></button>
+    <button type="button" class="pk-child cursor-interaction" data-edit="noor"><span class="pk-avatar pk-teal" aria-hidden="true">🐼</span><span class="pk-child-copy"><span class="pk-child-top"><b>Noor</b><span>Bewerken →</span></span><span class="pk-child-prize">Spaart voor een boek</span><span class="pk-track pk-track-teal"><span style="width:32%"></span></span><span class="pk-child-points">32 / 100 punten</span></span></button>
+   </div>
+   <button class="pk-primary cursor-interaction" type="button" data-action="add">+ Kind toevoegen</button>
+  </section>
+  <section class="pk-editor" hidden>
+   <div class="pk-editor-top"><button class="pk-back cursor-interaction" type="button" data-action="cancel" aria-label="Terug naar kinderen">←</button><div><p>Kinderen &amp; beloningen</p><h1>Sam aanpassen</h1></div></div>
+   <form class="pk-form">
+    <section class="pk-panel"><h2>Gegevens &amp; beloning</h2><label for="pk-name">Naam</label><input id="pk-name" maxlength="30" value="Sam" required autocomplete="off"><div class="pk-two"><div><label for="pk-goal">Puntendoel</label><input id="pk-goal" type="number" min="10" step="10" inputmode="numeric" value="100" required></div><div class="pk-current"><span>Nu in de pot</span><b>58 punten</b></div></div><label for="pk-prize">Spaart voor</label><input id="pk-prize" maxlength="80" value="IJsje" placeholder="Bijvoorbeeld een boek of uitje" autocomplete="off"><fieldset><legend>Vakken</legend><div class="pk-langs"><label><input type="checkbox" value="Frans" checked> Frans</label><label><input type="checkbox" value="Engels"> Engels</label><label><input type="checkbox" value="Duits"> Duits</label><label><input type="checkbox" value="Spaans"> Spaans</label></div></fieldset></section>
+    <section class="pk-panel"><h2>Een eigen gezicht</h2><div class="pk-identity"><span class="pk-avatar pk-preview-avatar" aria-hidden="true">🦊</span><p>Een herkenbaar plaatje en een eigen kleur.</p></div><fieldset><legend>Kleur</legend><div class="pk-colors"><button type="button" class="cursor-interaction" data-color="#4d6494" style="background:#4d6494" aria-label="Gedempt blauw" aria-pressed="true">✓</button><button type="button" class="cursor-interaction" data-color="#397363" style="background:#397363" aria-label="Groen" aria-pressed="false"></button><button type="button" class="cursor-interaction" data-color="#9c5168" style="background:#9c5168" aria-label="Roze" aria-pressed="false"></button><button type="button" class="cursor-interaction" data-color="#a2683f" style="background:#a2683f" aria-label="Oranje" aria-pressed="false"></button><button type="button" class="cursor-interaction" data-color="#647185" style="background:#647185" aria-label="Blauwgrijs" aria-pressed="false"></button><button type="button" class="cursor-interaction" data-color="#396b7b" style="background:#396b7b" aria-label="Petrol" aria-pressed="false"></button></div></fieldset><fieldset><legend>Plaatje</legend><div class="pk-avatars"><button type="button" class="cursor-interaction" data-avatar="🦊" aria-label="Vos" aria-pressed="true">🦊</button><button type="button" class="cursor-interaction" data-avatar="🐼" aria-label="Panda" aria-pressed="false">🐼</button><button type="button" class="cursor-interaction" data-avatar="🐸" aria-label="Kikker" aria-pressed="false">🐸</button><button type="button" class="cursor-interaction" data-avatar="🐯" aria-label="Tijger" aria-pressed="false">🐯</button><button type="button" class="cursor-interaction" data-avatar="🐨" aria-label="Koala" aria-pressed="false">🐨</button><button type="button" class="cursor-interaction" data-avatar="🦁" aria-label="Leeuw" aria-pressed="false">🦁</button></div></fieldset><p class="pk-small">Een kind kan op het eigen scherm ook een foto kiezen.</p></section>
+    <details class="pk-panel pk-details"><summary>Oefentijd bekijken</summary><div class="pk-times"><div><b>8 min</b><span>Vandaag</span></div><div><b>34 min</b><span>Laatste 7 dagen</span></div><div><b>1 u 12 min</b><span>Totaal</span></div></div></details>
+    <details class="pk-panel pk-details"><summary>Punten aanpassen</summary><div class="pk-adjust"><button class="cursor-interaction" type="button" data-adjust="-10">−10</button><button class="cursor-interaction" type="button" data-adjust="10">+10</button><button class="cursor-interaction" type="button" data-adjust="50">+50</button><button class="pk-reset cursor-interaction" type="button" data-action="reset">Op 0</button></div><p class="pk-small">Punten bijgeven of afhalen telt niet mee voor de samen-pot.</p><p class="pk-adjust-message" aria-live="polite"></p></details>
+    <details class="pk-panel pk-details"><summary>Gekregen prijzen</summary><p class="pk-history">Nog geen prijzen ontvangen.</p></details>
+    <p class="pk-dirty" aria-live="polite" hidden>Nog niet opgeslagen</p>
+    <div class="pk-editor-actions"><button class="pk-primary cursor-interaction" type="submit">Opslaan <span aria-hidden="true">✓</span></button><button class="pk-secondary cursor-interaction" type="button" data-action="cancel">Annuleren</button></div>
+   </form>
+   <button class="pk-delete cursor-interaction" type="button" data-action="delete">Kind verwijderen</button>
+   <div class="pk-confirm" hidden role="dialog" aria-modal="true" aria-label="Bevestiging"><h2>Weet je het zeker?</h2><p></p><button type="button" class="pk-danger cursor-interaction" data-action="confirm">Bevestigen</button><button type="button" class="pk-secondary cursor-interaction" data-action="dismiss">Annuleren</button></div>
+  </section>
+  <p class="pk-demo-note" aria-live="polite" hidden>Dit is alleen een ontwerpvoorbeeld; er zijn geen echte gegevens aangepast.</p>
+ </section></div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-parent-kids{--pk-bg:#171c2d;--pk-blue:#4d6494;--pk-card:#d6d5d1;--pk-ink:#252838;--pk-text:#e4e7ed;--pk-muted:#555968;--pk-lime:#d6f45b;--pk-pattern:url('../../icons/taalpatroon.svg');font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-parent-kids *{box-sizing:border-box}
+#wp-parent-kids [hidden]{display:none!important}
+#wp-parent-kids p,#wp-parent-kids h1,#wp-parent-kids h2{margin:0}
+#wp-parent-kids button,#wp-parent-kids input{font:inherit}
+#wp-parent-kids .pk-stage{display:flex;justify-content:center;padding:18px 8px}
+#wp-parent-kids .pk-phone{position:relative;width:390px;max-width:100%;background:var(--pk-bg) var(--pk-pattern) center top / 840px 500px;color:var(--pk-text);border-radius:26px;padding:24px 20px;display:grid;gap:26px;overflow:hidden;box-shadow:0 14px 34px #0003}
+#wp-parent-kids .pk-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#wp-parent-kids .pk-header img{width:140px;height:auto;max-width:55%}
+#wp-parent-kids .pk-header>span{font-size:13px;color:#c3cbda}
+#wp-parent-kids .pk-overview,#wp-parent-kids .pk-editor{display:grid;gap:22px}
+#wp-parent-kids .pk-heading{display:grid;gap:12px}
+#wp-parent-kids .pk-heading>p{font-size:14px;color:var(--pk-lime);font-weight:700}
+#wp-parent-kids h1,#wp-parent-kids h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+#wp-parent-kids h1{font-size:34px}
+#wp-parent-kids .pk-heading>span{font-size:15px;line-height:1.5;color:#c3cbda}
+#wp-parent-kids .pk-children{display:grid;gap:14px}
+#wp-parent-kids .pk-child{display:flex;align-items:flex-start;gap:13px;border:1px solid #9ca6b7;border-radius:20px;padding:18px 16px;width:100%;background:var(--pk-card);color:var(--pk-ink);text-align:left;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-parent-kids .pk-avatar{display:grid;place-items:center;width:48px;height:48px;flex:none;background:#bdc7d9;border:2px solid var(--pk-blue);border-radius:50%;font-size:27px}
+#wp-parent-kids .pk-teal{border-color:#397363;background:#bdd0ca}
+#wp-parent-kids .pk-child-copy{flex:1;min-width:0;display:grid;gap:9px}
+#wp-parent-kids .pk-child-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#wp-parent-kids .pk-child-top>b{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;overflow-wrap:anywhere}
+#wp-parent-kids .pk-child-top>span{font-size:12px;color:#3e4963}
+#wp-parent-kids .pk-child-prize,#wp-parent-kids .pk-child-points{font-size:13px;color:var(--pk-muted);line-height:1.4;overflow-wrap:anywhere}
+#wp-parent-kids .pk-track{display:block;background:#b9bfcc;height:7px;border-radius:99px;overflow:hidden}
+#wp-parent-kids .pk-track>span{display:block;height:100%;background:var(--pk-blue);border-radius:99px}
+#wp-parent-kids .pk-track-teal>span{background:#397363}
+#wp-parent-kids .pk-primary,#wp-parent-kids .pk-secondary,#wp-parent-kids .pk-danger{min-height:54px;width:100%;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:14px}
+#wp-parent-kids .pk-primary{border:0;background:var(--pk-lime);color:var(--pk-bg);box-shadow:0 3px 0 #a9c62a}
+#wp-parent-kids .pk-secondary{border:1px solid #7183a3;background:#2a364e;color:var(--pk-text)}
+#wp-parent-kids .pk-editor-top{display:flex;align-items:center;gap:12px}
+#wp-parent-kids .pk-back{height:44px;width:44px;border-radius:14px;border:1px solid #7183a3;background:#2a364e;color:var(--pk-text);font-size:22px;flex:none}
+#wp-parent-kids .pk-editor-top p{font-size:12px;color:#c3cbda;margin-bottom:5px}
+#wp-parent-kids .pk-editor-top h1{font-size:25px;overflow-wrap:anywhere}
+#wp-parent-kids .pk-form{display:grid;gap:16px}
+#wp-parent-kids .pk-panel{background:var(--pk-card);color:var(--pk-ink);padding:18px 16px;border-radius:20px;display:grid;gap:12px;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-parent-kids h2{font-size:21px;margin-bottom:4px}
+#wp-parent-kids .pk-panel>label,#wp-parent-kids .pk-two label,#wp-parent-kids legend{font-size:14px;font-weight:700}
+#wp-parent-kids input:not([type="checkbox"]){width:100%;min-width:0;min-height:48px;border:1px solid #929bad;border-radius:12px;padding:11px 12px;background:#e4e7ed;color:var(--pk-ink);font-size:16px}
+#wp-parent-kids .pk-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#wp-parent-kids .pk-two>div{display:grid;gap:9px;align-content:center;min-width:0}
+#wp-parent-kids .pk-current>span{font-size:13px;color:var(--pk-muted)}
+#wp-parent-kids .pk-current>b{font-family:'Bricolage Grotesque',sans-serif;font-size:23px;font-weight:800}
+#wp-parent-kids fieldset{border:0;min-width:0;padding:0;margin:3px 0 0}
+#wp-parent-kids legend{margin-bottom:10px;padding:0}
+#wp-parent-kids .pk-langs{display:flex;flex-wrap:wrap;gap:8px}
+#wp-parent-kids .pk-langs label{display:flex;align-items:center;gap:7px;padding:9px 10px;min-height:44px;background:#c2c7d1;border-radius:11px;font-size:14px}
+#wp-parent-kids .pk-langs label:has(input:checked){background:var(--pk-blue);color:var(--pk-text)}
+#wp-parent-kids .pk-langs input{width:18px;height:18px;margin:0;accent-color:#e4e7ed}
+#wp-parent-kids .pk-identity{display:flex;align-items:center;gap:12px}
+#wp-parent-kids .pk-identity p{font-size:14px;line-height:1.5;color:var(--pk-muted)}
+#wp-parent-kids .pk-colors,#wp-parent-kids .pk-avatars{display:flex;flex-wrap:wrap;gap:8px}
+#wp-parent-kids .pk-colors button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;color:#e4e7ed;font-size:18px;font-weight:700}
+#wp-parent-kids .pk-colors button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pk-ink)}
+#wp-parent-kids .pk-avatars button{width:40px;height:44px;padding:0;background:#c2c7d1;border:2px solid transparent;border-radius:11px;font-size:25px}
+#wp-parent-kids .pk-avatars button[aria-pressed="true"]{border-color:var(--pk-blue);background:#e4e7ed}
+#wp-parent-kids .pk-small{font-size:13px;line-height:1.5;color:var(--pk-muted)}
+#wp-parent-kids .pk-details{display:block}
+#wp-parent-kids summary{font-weight:700;min-height:28px;line-height:1.5}
+#wp-parent-kids .pk-times{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+#wp-parent-kids .pk-times>div{display:grid;gap:4px}
+#wp-parent-kids .pk-times b{font-size:19px}
+#wp-parent-kids .pk-times span{font-size:12px;color:var(--pk-muted)}
+#wp-parent-kids .pk-adjust{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+#wp-parent-kids .pk-adjust button{min-height:44px;min-width:48px;padding:8px 10px;border:0;border-radius:10px;background:var(--pk-blue);color:var(--pk-text);font-weight:700}
+#wp-parent-kids .pk-adjust .pk-reset{background:#cfb9b9;color:#632c33}
+#wp-parent-kids .pk-adjust-message,#wp-parent-kids .pk-history{font-size:13px;line-height:1.5;margin-top:14px}
+#wp-parent-kids .pk-editor-actions{display:grid;gap:12px}
+#wp-parent-kids .pk-dirty{font-size:14px;color:#f0df9e;text-align:center}
+#wp-parent-kids .pk-saved{font-size:14px;line-height:1.5;background:#2b4136;color:#dbf0df;border-radius:14px;padding:14px 16px}
+#wp-parent-kids .pk-delete{font-size:14px;min-height:44px;color:#f0bec2;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:8px;justify-self:center}
+#wp-parent-kids .pk-confirm{display:grid;gap:16px;background:#2a364e;color:var(--pk-text);padding:20px;border:1px solid #7183a3;border-radius:20px}
+#wp-parent-kids .pk-confirm p{line-height:1.5;font-size:14px}
+#wp-parent-kids .pk-danger{border:1px solid #b98b91;background:#75404c;color:#f7e1e5}
+#wp-parent-kids .pk-demo-note{font-size:13px;color:#c3cbda;line-height:1.5}
+@media(max-width:350px){#wp-parent-kids .pk-phone{padding:22px 16px}#wp-parent-kids h1{font-size:31px}#wp-parent-kids .pk-child{padding:16px 12px;gap:10px}#wp-parent-kids .pk-avatar{width:42px;height:42px;font-size:24px}#wp-parent-kids .pk-panel{padding:18px 14px}#wp-parent-kids .pk-colors{gap:6px}#wp-parent-kids .pk-colors button{width:36px;height:36px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-parent-kids');const options={width:'390'};
+ const children={sam:{name:'Sam',goal:100,prize:'IJsje',points:58,avatar:'🦊',color:'#4d6494',langs:['Frans']},noor:{name:'Noor',goal:100,prize:'Boek',points:32,avatar:'🐼',color:'#397363',langs:['Engels']}};
+ const fields={name:root.querySelector('#pk-name'),goal:root.querySelector('#pk-goal'),prize:root.querySelector('#pk-prize')};let editing='sam',draft={...children.sam},pending=null,adding=false;
+ function dirty(){root.querySelector('.pk-dirty').hidden=false;}
+ function identity(){const avatar=root.querySelector('.pk-preview-avatar');avatar.textContent=draft.avatar;avatar.style.borderColor=draft.color;root.querySelectorAll('[data-avatar]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.avatar===draft.avatar)));root.querySelectorAll('[data-color]').forEach(b=>{const active=b.dataset.color===draft.color;b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓':'';});}
+ function showOverview(){root.querySelector('.pk-overview').hidden=false;root.querySelector('.pk-editor').hidden=true;}
+ function openEditor(id){editing=id;adding=id==='new';draft=adding?{name:'',goal:100,prize:'',points:0,avatar:'🦊',color:'#4d6494',langs:['Frans']}:{...children[id],langs:[...children[id].langs]};root.querySelector('.pk-overview').hidden=true;root.querySelector('.pk-editor').hidden=false;root.querySelector('.pk-editor-top h1').textContent=adding?'Kind toevoegen':draft.name+' aanpassen';for(const k of Object.keys(fields))fields[k].value=draft[k];root.querySelector('.pk-current>b').textContent=draft.points+' punten';root.querySelectorAll('.pk-langs input').forEach(i=>i.checked=draft.langs.includes(i.value));root.querySelector('.pk-dirty').hidden=true;root.querySelector('.pk-confirm').hidden=true;root.querySelector('.pk-delete').hidden=adding;root.querySelectorAll('details').forEach(d=>d.open=false);root.querySelector('.pk-adjust-message').textContent='';identity();}
+ function confirmAction(type){pending=type;const box=root.querySelector('.pk-confirm');box.hidden=false;box.querySelector('p').textContent=type==='delete'?'Wil je '+(fields.name.value||draft.name)+' uit dit voorbeeld verwijderen?':'Wil je de punten in dit voorbeeld op nul zetten?';box.querySelector('[data-action="confirm"]').focus();}
+ root.addEventListener('input',e=>{if(e.target.closest('.pk-form'))dirty();});root.addEventListener('change',e=>{if(e.target.closest('.pk-form'))dirty();});
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit){openEditor(b.dataset.edit);return;}
+  if(b.dataset.color){draft.color=b.dataset.color;identity();dirty();}
+  if(b.dataset.avatar){draft.avatar=b.dataset.avatar;identity();dirty();}
+  if(b.dataset.adjust){draft.points=Math.max(0,draft.points+Number(b.dataset.adjust));root.querySelector('.pk-current>b').textContent=draft.points+' punten';root.querySelector('.pk-adjust-message').textContent='Voorbeeld: '+draft.points+' punten in de pot.';}
+  const a=b.dataset.action;if(a==='add')openEditor('new');if(a==='cancel'){showOverview();root.querySelector('.pk-confirm').hidden=true;}
+  if(a==='reset'||a==='delete')confirmAction(a);
+  if(a==='dismiss')root.querySelector('.pk-confirm').hidden=true;
+  if(a==='confirm'){root.querySelector('.pk-confirm').hidden=true;if(pending==='reset'){draft.points=0;root.querySelector('.pk-current>b').textContent='0 punten';root.querySelector('.pk-adjust-message').textContent='Voorbeeld: de pot is op nul gezet.';}else{root.querySelector('[data-edit="'+editing+'"]')?.remove();delete children[editing];showOverview();root.querySelector('.pk-saved').hidden=false;root.querySelector('.pk-saved').textContent='Kind uit dit voorbeeld verwijderd.';}root.querySelector('.pk-demo-note').hidden=false;pending=null;}
+ });
+ root.querySelector('.pk-form').addEventListener('submit',e=>{e.preventDefault();const id=adding?'child'+Date.now():editing;draft={...draft,name:fields.name.value.trim(),goal:Number(fields.goal.value),prize:fields.prize.value.trim(),langs:[...root.querySelectorAll('.pk-langs input:checked')].map(i=>i.value)};children[id]={...draft};let button=root.querySelector('[data-edit="'+id+'"]');if(!button){button=document.createElement('button');button.type='button';button.className='pk-child cursor-interaction';button.dataset.edit=id;button.innerHTML='<span class="pk-avatar" aria-hidden="true"></span><span class="pk-child-copy"><span class="pk-child-top"><b></b><span>Bewerken →</span></span><span class="pk-child-prize"></span><span class="pk-track"><span></span></span><span class="pk-child-points"></span></span>';root.querySelector('.pk-children').append(button);}button.querySelector('.pk-avatar').textContent=draft.avatar;button.querySelector('.pk-avatar').style.borderColor=draft.color;button.querySelector('.pk-child-top>b').textContent=draft.name;button.querySelector('.pk-child-prize').textContent=draft.prize?'Spaart voor '+draft.prize.toLowerCase():'Nog geen beloning gekozen';button.querySelector('.pk-track>span').style.width=Math.min(100,draft.points/draft.goal*100)+'%';button.querySelector('.pk-track>span').style.background=draft.color;button.querySelector('.pk-child-points').textContent=draft.points+' / '+draft.goal+' punten';showOverview();root.querySelector('.pk-saved').hidden=false;root.querySelector('.pk-saved').textContent='Voorbeeld van '+draft.name+' bijgewerkt.';root.querySelector('.pk-demo-note').hidden=false;if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{view:'overzicht'},privateContent:{width:options.width}}).catch(()=>{});});
+ function size(){root.querySelector('.pk-phone').style.width=options.width+'px';}function restore(s){if(['320','390'].includes(s?.privateContent?.width))options.width=s.privateContent.width;size();}size();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:size});tweak.addSelect(options,'width',{label:'Mobiele breedte',options:['320','390']});}
+})();
+</script>

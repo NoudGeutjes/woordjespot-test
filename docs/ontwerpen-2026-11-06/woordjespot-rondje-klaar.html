@@ -1,0 +1,81 @@
+<div id="wp-finish-proposal">
+ <div class="fn-stage viz-dotted-background">
+  <section class="fn-phone" aria-label="Eindscherm na een oefenrondje">
+   <header class="fn-header"><img src="../../icons/logo.png" alt="Woordjespot"><span>Frans · Kiezen</span></header>
+   <div class="fn-heading"><span class="fn-check" aria-hidden="true">✓</span><p>Rondje klaar!</p><h1>Goed gedaan,<br>Sam!</h1></div>
+   <section class="fn-score-card" aria-label="Punten van dit rondje"><p>Dit in de pot erbij gestopt</p><div class="fn-score"><strong>+48</strong><span>punten</span></div><p class="fn-score-note">Weer een stapje dichter bij je beloning.</p></section>
+   <section class="fn-results" aria-label="Je antwoorden"><div><span class="fn-number" data-first>8 van 10</span><span>Meteen goed</span></div><div><span class="fn-number" data-fixed>2 woorden</span><span>Bij de herhaling alsnog goed</span></div></section>
+   <section class="fn-goal" aria-label="Voortgang naar je beloning"><div class="fn-goal-copy"><p class="fn-label">Je spaart voor</p><h2>IJsje</h2><p class="fn-remaining">Nog <b>42 punten</b> te gaan!</p></div><div class="fn-jar" aria-hidden="true"><span class="fn-lid"></span><div class="fn-glass"><div class="fn-balls"><span>é</span><span>ñ</span><span>ç</span><span>ö</span><span>ß</span><span>à</span><span>é</span><span>ñ</span><span>ç</span><span>ö</span></div></div></div><div class="fn-goal-progress"><div class="fn-track" role="progressbar" aria-label="Je spaarpot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58"><span style="width:58%"></span></div><p>58 / 100 punten</p></div></section>
+   <p class="fn-full" hidden>🎉 Je pot is vol! Je beloning staat op je eigen scherm klaar.</p>
+   <details class="fn-details"><summary>Meer over dit rondje</summary><dl><div><dt>Langste reeks</dt><dd data-streak>4 goed op rij</dd></div><div><dt>Nu gekend</dt><dd data-mastered>2 woorden</dd></div></dl></details>
+   <div class="fn-actions"><button class="fn-primary cursor-interaction" data-action="again" type="button">Nog een rondje <span aria-hidden="true">→</span></button><button class="fn-secondary cursor-interaction" data-action="back" type="button">Terug naar mijn lijsten</button></div>
+   <p class="fn-action-message" aria-live="polite" hidden></p>
+  </section>
+ </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-finish-proposal{--fn-bg:#171c2d;--fn-blue:#4d6494;--fn-card:#d6d5d1;--fn-ink:#252838;--fn-text:#e4e7ed;--fn-muted:#555968;--fn-lime:#d6f45b;--fn-pattern:url('../../icons/taalpatroon.svg');font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-finish-proposal *{box-sizing:border-box}
+#wp-finish-proposal [hidden]{display:none!important}
+#wp-finish-proposal p,#wp-finish-proposal h1,#wp-finish-proposal h2{margin:0}
+#wp-finish-proposal .fn-stage{display:flex;justify-content:center;padding:18px 8px}
+#wp-finish-proposal .fn-phone{width:390px;max-width:100%;background:var(--fn-bg) var(--fn-pattern) center top / 840px 500px;color:var(--fn-text);padding:22px 20px;border-radius:26px;display:flex;flex-direction:column;gap:20px;box-shadow:0 14px 34px #0003}
+#wp-finish-proposal .fn-header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#wp-finish-proposal .fn-header img{width:130px;max-width:50%;height:auto}
+#wp-finish-proposal .fn-header>span{font-size:13px;color:#c3cbda;text-align:right}
+#wp-finish-proposal .fn-heading{display:grid;justify-items:center;gap:10px;text-align:center;margin:2px 0}
+#wp-finish-proposal .fn-check{display:grid;place-items:center;width:48px;height:48px;border-radius:17px;background:var(--fn-lime);color:var(--fn-bg);font-size:29px;font-weight:700;box-shadow:0 3px 0 #819b30}
+#wp-finish-proposal .fn-heading>p{font-size:14px;color:#c3cbda;margin-top:4px}
+#wp-finish-proposal h1,#wp-finish-proposal h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+#wp-finish-proposal h1{font-size:34px}
+#wp-finish-proposal .fn-score-card{display:grid;justify-items:center;gap:10px;text-align:center;background:var(--fn-blue);border:1px solid #94a4c2;border-radius:23px;padding:20px 16px;box-shadow:inset 0 1px 0 #d6dfea35,0 3px 0 #253550,0 8px 18px #080d2540}
+#wp-finish-proposal .fn-score-card>p:first-child{font-size:14px}
+#wp-finish-proposal .fn-score{display:flex;align-items:baseline;justify-content:center;gap:9px;flex-wrap:wrap;line-height:1}
+#wp-finish-proposal .fn-score strong{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:64px;letter-spacing:-.055em;color:var(--fn-lime)}
+#wp-finish-proposal .fn-score>span{font-size:22px;font-weight:700}
+#wp-finish-proposal .fn-score-note{font-size:13px;line-height:1.5;max-width:230px}
+#wp-finish-proposal .fn-results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:2px 4px}
+#wp-finish-proposal .fn-results>div{display:grid;gap:5px;align-content:start;min-width:0}
+#wp-finish-proposal .fn-number{font-family:'Bricolage Grotesque',sans-serif;font-size:23px;font-weight:800;line-height:1.1}
+#wp-finish-proposal .fn-results>div>span:last-child{font-size:13px;line-height:1.4;color:#c3cbda}
+#wp-finish-proposal .fn-goal{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:16px 12px;align-items:center;background:var(--fn-card);color:var(--fn-ink);padding:18px;border-radius:21px;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-finish-proposal .fn-goal-copy{display:grid;gap:7px}
+#wp-finish-proposal .fn-label{font-size:13px;color:var(--fn-muted)}
+#wp-finish-proposal h2{font-size:27px;overflow-wrap:anywhere}
+#wp-finish-proposal .fn-remaining{font-size:14px;line-height:1.5;color:var(--fn-muted)}
+#wp-finish-proposal .fn-remaining b{color:var(--fn-ink)}
+#wp-finish-proposal .fn-goal-progress{grid-column:1/-1;display:grid;gap:7px}
+#wp-finish-proposal .fn-track{height:10px;border-radius:99px;background:#b9bfcc;overflow:hidden}
+#wp-finish-proposal .fn-track>span{display:block;height:100%;border-radius:99px;background:var(--fn-blue)}
+#wp-finish-proposal .fn-goal-progress>p{font-size:13px;color:var(--fn-muted)}
+#wp-finish-proposal .fn-jar{position:relative;width:82px;height:104px;align-self:center}
+#wp-finish-proposal .fn-lid{position:absolute;top:0;left:14px;width:54px;height:17px;border:2px solid #a7b8d3;border-radius:7px;background:linear-gradient(#7187ac,var(--fn-blue));z-index:1}
+#wp-finish-proposal .fn-glass{position:absolute;inset:11px 0 0;overflow:hidden;border:2px solid #7188aa;border-radius:22px 22px 17px 17px;background:linear-gradient(110deg,#e4e7ed55,#4d64941a);box-shadow:inset 5px 0 5px #ffffff33,0 5px 8px #25283812}
+#wp-finish-proposal .fn-balls{position:absolute;inset:14px 7px 6px;display:flex;justify-content:center;align-content:flex-end;flex-wrap:wrap;gap:0}
+#wp-finish-proposal .fn-balls>span{display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:linear-gradient(135deg,#f0ffa3,var(--fn-lime));color:var(--fn-ink);font-size:13px;font-weight:700;margin-top:-2px;box-shadow:inset -1px -1px 0 #819b3055}
+#wp-finish-proposal .fn-full{font-size:14px;line-height:1.5;padding:14px 16px;background:#2c3d2e;color:#e3f4d9;border:1px solid #71865b;border-radius:16px}
+#wp-finish-proposal .fn-details{font-size:14px;color:#c3cbda}
+#wp-finish-proposal summary{min-height:44px;line-height:1.5;padding:11px 0}
+#wp-finish-proposal dl{display:grid;gap:10px;margin:8px 0 0;padding:14px;background:#253149;border-radius:14px}
+#wp-finish-proposal dl>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#wp-finish-proposal dd{margin:0;color:var(--fn-text);font-weight:700}
+#wp-finish-proposal .fn-actions{display:grid;gap:12px}
+#wp-finish-proposal button{font:inherit}
+#wp-finish-proposal .fn-primary,#wp-finish-proposal .fn-secondary{min-height:54px;padding:14px 16px;border-radius:17px;width:100%;display:flex;justify-content:center;align-items:center;gap:16px;font-size:17px;font-weight:700;border:0}
+#wp-finish-proposal .fn-primary{background:var(--fn-lime);color:var(--fn-bg);box-shadow:0 3px 0 #a9c62a}
+#wp-finish-proposal .fn-secondary{background:#2a364e;color:var(--fn-text);border:1px solid #7183a3}
+#wp-finish-proposal .fn-action-message{font-size:14px;line-height:1.5;color:var(--fn-text);background:#253149;padding:14px;border-radius:14px}
+@media(max-width:350px){#wp-finish-proposal .fn-phone{padding:20px 16px;gap:18px}#wp-finish-proposal h1{font-size:31px}#wp-finish-proposal .fn-score strong{font-size:58px}#wp-finish-proposal .fn-goal{padding:16px;grid-template-columns:minmax(0,1fr) 78px}#wp-finish-proposal .fn-jar{width:76px}#wp-finish-proposal .fn-lid{left:11px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-finish-proposal');const settings={width:'390',scenario:'Goed geoefend'};
+ const examples={'Goed geoefend':{title:'Goed gedaan,',points:48,first:8,fixed:2,total:58,best:4,mastered:2},'Pot vol':{title:'Goed gedaan,',points:48,first:8,fixed:2,total:106,best:4,mastered:2},'Nog aan het leren':{title:'Lekker geoefend,',points:12,first:4,fixed:3,total:22,best:2,mastered:0},'Foutloos':{title:'Foutloos,',points:50,first:10,fixed:0,total:60,best:10,mastered:3}};
+ function render(){const d=examples[settings.scenario];root.querySelector('.fn-phone').style.width=settings.width+'px';const title=root.querySelector('h1');title.replaceChildren(document.createTextNode(d.title),document.createElement('br'),document.createTextNode('Sam!'));root.querySelector('.fn-score strong').textContent='+'+d.points;root.querySelector('[data-first]').textContent=d.first+' van 10';root.querySelector('[data-fixed]').textContent=d.fixed+' '+(d.fixed===1?'woord':'woorden');root.querySelector('[data-fixed]').parentElement.hidden=d.fixed===0;root.querySelector('[data-streak]').textContent=d.best+' goed op rij';root.querySelector('[data-mastered]').textContent=d.mastered+' '+(d.mastered===1?'woord':'woorden');root.querySelector('[data-mastered]').parentElement.hidden=d.mastered===0;const remaining=Math.max(0,100-d.total);root.querySelector('.fn-remaining').textContent=remaining?'Nog '+remaining+' punten te gaan!':'Je pot is vol!';const pct=Math.min(100,d.total);root.querySelector('.fn-track>span').style.width=pct+'%';root.querySelector('.fn-track').setAttribute('aria-valuenow',String(pct));root.querySelector('.fn-goal-progress>p').textContent=d.total+' / 100 punten';root.querySelector('.fn-full').hidden=remaining>0;root.querySelector('[data-action="back"]').textContent=remaining?'Terug naar mijn lijsten':'Naar mijn beloning';const balls=root.querySelector('.fn-balls');balls.replaceChildren();const n=Math.round(pct/100*15);for(let i=0;i<n;i++){const ball=document.createElement('span');ball.textContent=['é','ñ','ç','ö','ß','à'][i%6];balls.append(ball);}root.querySelector('.fn-action-message').hidden=true;}
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const message=root.querySelector('.fn-action-message');message.hidden=false;message.textContent=b.dataset.action==='again'?'Hier start in de app een nieuw rondje met je gekozen lijsten.':'Hier ga je in de app terug naar jouw eigen scherm.';if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{scenario:settings.scenario,chosenAction:b.dataset.action},privateContent:{width:settings.width}}).catch(()=>{});});
+ function restore(s){if(examples[s?.modelContent?.scenario])settings.scenario=s.modelContent.scenario;if(['320','390'].includes(s?.privateContent?.width))settings.width=s.privateContent.width;render();}
+ render();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+ if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:()=>{render();if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{scenario:settings.scenario},privateContent:{width:settings.width}}).catch(()=>{});}});tweak.addSelect(settings,'scenario',{label:'Einde van het rondje',options:['Goed geoefend','Pot vol','Nog aan het leren','Foutloos']});tweak.addSelect(settings,'width',{label:'Mobiele breedte',options:['320','390']});}
+})();
+</script>

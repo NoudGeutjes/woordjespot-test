@@ -1,0 +1,128 @@
+<div id="wp-support-states">
+ <div class="viz-carousel viz-dotted-background" aria-label="Uitleg en bijzondere schermen" data-previous-label="Vorig scherm" data-next-label="Volgend scherm">
+  <section data-variant="Uitleg" aria-label="Uitleg op mobiel">
+   <div class="su-phone su-help-phone"><header class="su-brand"><img src="../../icons/logo.png" alt="Woordjespot"></header>
+    <section class="su-help" aria-label="Uitleg voor kinderen"><div class="su-help-top"><span>Uitleg voor kinderen · <b>1/8</b></span><button type="button" class="su-close cursor-interaction" aria-label="Uitleg sluiten">×</button></div><div class="su-help-body"><h1>Jouw woordjes.<br>Jouw volle pot.</h1><p>Oefen de woordjes van school en spaar punten voor jouw beloning. Elk rondje helpt je verder.</p><div class="su-example"><span class="su-example-label">Je spaart voor</span><strong>Een ijsje</strong><div class="su-example-bar"><span style="width:58%"></span></div><span>58 / 100 punten</span></div></div><div class="su-help-footer"><div class="su-steps" aria-label="Uitlegstappen"></div><div class="su-help-actions"><button class="su-help-prev cursor-interaction" type="button" disabled>← Vorige</button><button class="su-help-next cursor-interaction" type="button">Volgende →</button></div></div></section>
+    <div class="su-help-closed" hidden><span class="su-symbol" aria-hidden="true">✓</span><h1>Klaar voor een rondje?</h1><p>Je vindt de uitleg altijd terug via het vraagteken.</p><button class="su-primary cursor-interaction" type="button" data-action="reopen">Uitleg opnieuw bekijken</button></div>
+   </div>
+  </section>
+  <section data-variant="Laden" aria-label="Laadscherm" hidden>
+   <div class="su-phone"><header class="su-brand"><img src="../../icons/logo.png" alt="Woordjespot"></header><div class="su-loading-content" role="status"><div class="su-loading-mark" aria-hidden="true"><span>é</span><span>ñ</span><span>ç</span></div><h1>Even laden…</h1><p>We halen je woordenlijsten en je spaarpot op.</p></div><div class="su-skeletons" aria-hidden="true"><div><span></span><span></span><span></span></div><div><span></span><span></span></div><div><span></span><span></span></div></div><p class="su-under-note">Een momentje, we zijn ermee bezig.</p></div>
+  </section>
+  <section data-variant="Nog geen woordjes" aria-label="Lege woordenlijstweergave" hidden>
+   <div class="su-phone su-empty-phone"><header class="su-brand"><img src="../../icons/logo.png" alt="Woordjespot"><span>Frans</span></header><div class="su-page-heading"><h1>Mijn woordenlijsten</h1><p>Hier staan jouw woordjes klaar.</p></div><section class="su-message-panel"><span class="su-symbol" aria-hidden="true"><i data-lucide="book-open"></i></span><h2>Nog geen woordjes</h2><p>Er staat nog geen woordenlijst voor Frans klaar. Vraag je ouder om er een toe te voegen.</p><div class="su-empty-example" aria-hidden="true"><span>de hond</span><span>→</span><b>le chien</b></div></section><button class="su-primary" disabled type="button">Start rondje</button><p class="su-disabled-note">Starten kan zodra er een woordenlijst klaarstaat.</p></div>
+  </section>
+  <section data-variant="Er gaat iets mis" aria-label="Foutmelding en opnieuw proberen" hidden>
+   <div class="su-phone su-error-phone"><header class="su-brand"><img src="../../icons/logo.png" alt="Woordjespot"></header><section class="su-message-panel su-error-content"><span class="su-symbol su-error-symbol" aria-hidden="true">!</span><h1>Dat lukt even niet.</h1><p>We kunnen je woordjes nu niet ophalen. Controleer je verbinding en probeer het nog eens.</p><button class="su-primary cursor-interaction" type="button" data-action="retry">Opnieuw proberen</button><p class="su-retry-status" aria-live="polite" hidden></p></section><div class="su-error-detail"><span aria-hidden="true">?</span><p>Blijft het misgaan? Vraag een ouder om even mee te kijken.</p></div></div>
+  </section>
+ </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-support-states{--su-bg:#171c2d;--su-blue:#4d6494;--su-card:#d6d5d1;--su-ink:#252838;--su-text:#e4e7ed;--su-muted:#555968;--su-lime:#d6f45b;--su-pattern:url('../../icons/taalpatroon.svg');font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-support-states *{box-sizing:border-box}
+#wp-support-states [hidden]{display:none!important}
+#wp-support-states [data-variant]{padding:18px 8px;min-height:830px}
+#wp-support-states .su-phone{width:390px;max-width:100%;min-height:760px;margin:auto;padding:22px 18px;background:var(--su-bg) var(--su-pattern) center top / 840px 500px;color:var(--su-text);border-radius:26px;display:flex;flex-direction:column;gap:24px;box-shadow:0 14px 34px #0003}
+#wp-support-states .su-brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#wp-support-states .su-brand img{width:140px;max-width:60%;height:auto}
+#wp-support-states .su-brand>span{font-size:14px;color:#c3cbda}
+#wp-support-states h1,#wp-support-states h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0}
+#wp-support-states h1{font-size:30px}
+#wp-support-states h2{font-size:26px}
+#wp-support-states p{margin:0;font-size:16px;line-height:1.5}
+#wp-support-states button{font:inherit}
+#wp-support-states .su-help{display:flex;flex-direction:column;background:var(--su-card);color:var(--su-ink);border-radius:22px;overflow:hidden;block-size:590px;min-height:0;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-support-states .su-help-top{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid #b2b9c5;flex:none}
+#wp-support-states .su-help-top>span{font-size:12px;color:var(--su-muted);line-height:1.5}
+#wp-support-states .su-help-top b{font-weight:700;color:var(--su-ink)}
+#wp-support-states .su-close{flex:none;width:44px;height:44px;padding:0;border:1px solid #929bad;border-radius:13px;background:#c2c8d3;color:var(--su-ink);font-size:24px}
+#wp-support-states .su-help-body{display:flex;flex-direction:column;gap:16px;padding:22px 18px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#wp-support-states .su-help-body>*{flex:none}
+#wp-support-states .su-help-body p{color:var(--su-muted);font-size:16px;line-height:1.55}
+#wp-support-states .su-help-footer{flex:none;display:grid;gap:10px;border-top:1px solid #b2b9c5;padding:10px 12px 14px;background:var(--su-card)}
+#wp-support-states .su-steps{display:flex;align-items:center;justify-content:center;gap:2px}
+#wp-support-states .su-steps button{display:grid;place-items:center;width:27px;height:27px;min-width:0;padding:0;border:0;border-radius:8px;background:transparent}
+#wp-support-states .su-steps button>span{display:block;width:7px;height:7px;background:#929bad;border-radius:50%}
+#wp-support-states .su-steps button[aria-current="step"]>span{width:17px;border-radius:99px;background:var(--su-blue)}
+#wp-support-states .su-help-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+#wp-support-states .su-help-actions button{min-height:48px;padding:11px 6px;font-size:14px;font-weight:700;border-radius:13px}
+#wp-support-states .su-help-prev{background:transparent;color:#3e4963;border:1px solid #929bad}
+#wp-support-states .su-help-prev:disabled{opacity:.45;cursor:default}
+#wp-support-states .su-help-next{background:var(--su-blue);color:var(--su-text);border:1px solid #7187ab}
+#wp-support-states .su-example{display:grid;gap:10px;padding:16px;background:var(--su-blue);color:var(--su-text);border-radius:17px;font-size:14px;line-height:1.4;box-shadow:inset 0 1px 0 #d6dfea35,0 3px 0 #253550}
+#wp-support-states .su-example strong{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;line-height:1.1}
+#wp-support-states .su-example-label{font-size:12px}
+#wp-support-states .su-example-bar{background:#e4e7ed35;border-radius:99px;height:9px;overflow:hidden}
+#wp-support-states .su-example-bar>span{display:block;height:100%;background:var(--su-lime);border-radius:99px}
+#wp-support-states .su-example-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 12px;border-radius:12px;background:#e4e7ed;color:var(--su-ink)}
+#wp-support-states .su-example-row.active{background:var(--su-blue);color:var(--su-text);box-shadow:inset 0 1px 0 #d6dfea35}
+#wp-support-states .su-example-stack{display:grid;gap:8px}
+#wp-support-states .su-example-row b{font-weight:700;font-size:15px}
+#wp-support-states .su-example-row>span{font-size:13px;white-space:nowrap}
+#wp-support-states .su-help-closed{display:grid;justify-items:center;text-align:center;gap:20px;padding:44px 6px}
+#wp-support-states .su-help-closed p{color:#c3cbda}
+#wp-support-states .su-symbol{display:grid;place-items:center;width:62px;height:62px;background:var(--su-blue);color:var(--su-text);border-radius:20px;font-size:32px;font-weight:700}
+#wp-support-states .su-symbol svg{width:30px;height:30px}
+#wp-support-states .su-primary{display:flex;justify-content:center;align-items:center;min-height:54px;padding:14px 16px;width:100%;border:0;border-radius:17px;background:var(--su-lime);color:var(--su-bg);box-shadow:0 3px 0 #a9c62a;font-size:17px;font-weight:700}
+#wp-support-states .su-primary:disabled{background:#a8b475;color:#343e2b;box-shadow:none;cursor:default}
+#wp-support-states .su-loading-content{display:grid;justify-items:center;gap:18px;text-align:center;margin:38px 0 8px}
+#wp-support-states .su-loading-content p{max-width:260px;color:#c3cbda}
+#wp-support-states .su-loading-mark{display:flex;gap:7px;margin-bottom:6px}
+#wp-support-states .su-loading-mark>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--su-lime);color:var(--su-bg);font-size:22px;font-weight:700}
+#wp-support-states .su-loading-mark>span:nth-child(2){transform:translateY(-9px)}
+#wp-support-states .su-skeletons{display:grid;gap:12px}
+#wp-support-states .su-skeletons>div{display:grid;gap:11px;background:#2b354b;border:1px solid #4a5b79;border-radius:18px;padding:20px}
+#wp-support-states .su-skeletons>div>span{height:10px;background:#53627c;border-radius:6px;width:58%}
+#wp-support-states .su-skeletons>div>span:first-child{height:15px;width:73%;background:#6b7b98}
+#wp-support-states .su-skeletons>div>span:last-child{width:40%}
+#wp-support-states .su-under-note{font-size:13px;color:#c3cbda;text-align:center;line-height:1.5}
+#wp-support-states .su-page-heading{display:grid;gap:12px}
+#wp-support-states .su-page-heading h1{font-size:27px}
+#wp-support-states .su-page-heading>p{color:#c3cbda;font-size:15px}
+#wp-support-states .su-message-panel{display:grid;justify-items:center;text-align:center;gap:18px;padding:30px 22px;background:var(--su-card);color:var(--su-ink);border-radius:23px;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-support-states .su-message-panel>p{font-size:16px;color:var(--su-muted);line-height:1.55}
+#wp-support-states .su-empty-example{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;border-radius:13px;background:#c2c8d3;font-size:14px;line-height:1.5;color:#374966;width:100%;margin-top:4px}
+#wp-support-states .su-disabled-note{font-size:14px;color:#c3cbda;text-align:center}
+#wp-support-states .su-error-content{margin-top:40px}
+#wp-support-states .su-error-symbol{background:#d3bb9c;color:#66461f;border:1px solid #b89c7b}
+#wp-support-states .su-error-detail{display:flex;gap:12px;align-items:flex-start;padding:4px 8px;color:#c3cbda}
+#wp-support-states .su-error-detail>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #72819f;flex:none;font-size:14px}
+#wp-support-states .su-error-detail p{font-size:14px;line-height:1.5}
+#wp-support-states .su-retry-status{font-size:13px!important}
+@media(max-width:350px){#wp-support-states .su-phone{padding:20px 14px;gap:22px}#wp-support-states .su-help-body{padding:20px 14px}#wp-support-states .su-help-top{padding:10px 12px}#wp-support-states .su-help-actions{gap:7px}#wp-support-states .su-message-panel{padding:26px 18px}#wp-support-states h1{font-size:28px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-support-states');const settings={width:'390',audience:'Kind'};let step=0;
+ const children=[
+  {title:'Jouw woordjes.\nJouw volle pot.',text:'Oefen de woordjes van school en spaar punten voor jouw beloning. Elk rondje helpt je verder.',type:'pot'},
+  {title:'Kies je woorden.',text:'Tik op de lijsten die je wilt oefenen. Gekozen lijsten kleuren helemaal blauw en krijgen een vinkje. Je mag er meer tegelijk kiezen. Tik nogmaals om een lijst uit te zetten.',type:'lists'},
+  {title:'Oefenen op jouw manier.',text:'Flitsen is om op te warmen: 2 punten als je het wist. Bij Kiezen kies je uit 4 antwoorden: goed is 5 punten, fout kost 1 punt. Bij Typen krijg je 10 punten voor goed en 6 voor bijna goed; fout kost 2 punten. Je punten gaan nooit onder nul.',type:'modes'},
+  {title:'Welke kant op?',text:'Oefen van Nederlands naar de vreemde taal, andersom of door elkaar. Voor een toets kun je Typen kiezen met Nederlands naar de vreemde taal.',type:'direction'},
+  {title:'Een vraag tegelijk.',text:'Groen en een vinkje betekenen goed. Bij een fout zie je het juiste antwoord. Woorden die nog lastig zijn, komen aan het eind opnieuw terug om te oefenen.',type:'answer'},
+  {title:'Bijna goed telt ook.',text:'Hoofdletters maken niet uit. Een vergeten accent of lidwoord is bijna goed. Met de letterknopjes typ je bijvoorbeeld é of ç. Een hint geeft je de eerste letters; een goed antwoord telt daarna als bijna goed.',type:'typing'},
+  {title:'Een beetje extra!',text:'Bij Kiezen en Typen krijg je vanaf 5 goed op rij dubbele punten, zolang de reeks doorgaat. Een woord eerst fout en daarna 3 keer goed? Dat geeft 15 bonuspunten. Na 3 keer achter elkaar goed is een woord gekend. Een gekend woord levert daarna de helft van de punten op.',type:'bonus'},
+  {title:'Is je pot vol?',text:'Dan staat je beloning klaar op je eigen scherm. Je ouder bevestigt de prijs. Daarna kun je verder sparen voor iets leuks. De uitleg vind je altijd terug via het vraagteken.',type:'prize'}
+ ];
+ const parents=[
+  {title:'Samen klaar voor een rondje.',text:'Als ouder zet je de kinderen, beloningen en woordenlijsten klaar. De kinderen oefenen daarna op hun eigen plek.',type:'pot'},
+  {title:'Kinderen en beloningen.',text:'Vul per kind een naam, puntendoel, beloning en de vakken in. Kies een kleur en een plaatje en sla de gegevens op.',type:'child'},
+  {title:'De juiste woordenlijst.',text:'Maak een lijst per vak. Kies voor welk kind de lijst is, of maak hem beschikbaar voor alle kinderen.',type:'lists'},
+  {title:'Plakken of zelf typen.',text:'Plak één woordpaar per regel, bijvoorbeeld de hond = le chien. Je kunt ook de woordjes-scanner gebruiken en de uitkomst daarna nakijken. Sla de lijst op.',type:'typing'},
+  {title:'Zo komt een toestel erbij.',text:'Geef de gezinscode uit Instellingen aan je kinderen. Op hun telefoon kiezen ze Ik heb een code. Daarna kiezen ze hun eigen naam om te oefenen.',type:'family'},
+  {title:'Punten en oefenafspraken.',text:'Flitsen geeft 2 punten, Kiezen 5 en Typen 10. De bestaande bonussen en nakijkregels blijven gelden. In Instellingen kun je het dagmaximum en de samen-pot regelen.',type:'modes'},
+  {title:'Een beloning geven.',text:'Is de pot vol? Bevestig de prijs op het eigen scherm van je kind. Op een kindertelefoon gebruik je de ouderpincode. Gegeven prijzen blijven terug te vinden bij het kind.',type:'prize'},
+  {title:'Alleen oefenen wat nu telt.',text:'Verberg oude lijsten na een toets. Zo blijven ze bewaard en zien kinderen alleen de lijsten die nu belangrijk zijn. Deze uitleg staat altijd onder het vraagteken.',type:'lists'}
+ ];
+ function example(type){const stack=document.createElement('div');stack.className='su-example-stack';const row=(a,b,active=false)=>{const r=document.createElement('div');r.className='su-example-row'+(active?' active':'');const title=document.createElement('b');title.textContent=a;const small=document.createElement('span');small.textContent=b;r.append(title,small);stack.append(r);};if(type==='pot'||type==='prize'){const card=document.createElement('div');card.className='su-example';card.innerHTML='<span class="su-example-label">Je spaart voor</span><strong>Een ijsje</strong><div class="su-example-bar"><span></span></div><span></span>';const full=type==='prize';card.querySelector('.su-example-bar>span').style.width=full?'100%':'58%';card.lastElementChild.textContent=full?'100 / 100 punten · pot vol!':'58 / 100 punten';stack.append(card);}else if(type==='modes'){row('Flitsen','2 pt');row('Kiezen','5 pt',true);row('Typen','10 pt');}else if(type==='lists'){row('Frans H1','✓',true);row('Frans H2','✓',true);}else if(type==='direction'){row('NL → FR','✓',true);row('FR → NL','');row('Door elkaar','');}else if(type==='answer'){row('de hond','');row('le chien','✓',true);}else if(type==='typing'){row('de hond','le chien',true);row('Speciale letters','é · ç · ß');}else if(type==='bonus'){row('5 goed op rij','dubbel',true);row('Fout → 3× goed','+15');}else if(type==='family'){row('Gezinscode','TEST27',true);}else{row('Sam','🦊',true);row('Doel en prijs','100 pt · IJsje');}return stack;}
+ function renderHelp(){const pages=settings.audience==='Kind'?children:parents;step=Math.min(step,pages.length-1);const page=pages[step];const panel=root.querySelector('.su-help');panel.setAttribute('aria-label','Uitleg voor '+(settings.audience==='Kind'?'kinderen':'ouders'));panel.querySelector('.su-help-top>span').replaceChildren(document.createTextNode('Uitleg voor '+(settings.audience==='Kind'?'kinderen':'ouders')+' · '));const number=document.createElement('b');number.textContent=(step+1)+'/'+pages.length;panel.querySelector('.su-help-top>span').append(number);const body=panel.querySelector('.su-help-body');body.replaceChildren();const title=document.createElement('h1');const lines=page.title.split('\n');lines.forEach((line,i)=>{if(i)title.append(document.createElement('br'));title.append(document.createTextNode(line));});const text=document.createElement('p');text.textContent=page.text;body.append(title,text,example(page.type));body.scrollTop=0;const dots=panel.querySelector('.su-steps');dots.replaceChildren();pages.forEach((p,i)=>{const button=document.createElement('button');button.type='button';button.className='cursor-interaction';button.setAttribute('aria-label','Stap '+(i+1)+': '+p.title.replace('\n',' '));button.setAttribute('aria-current',i===step?'step':'false');button.append(document.createElement('span'));button.addEventListener('click',()=>{step=i;renderHelp();save();});dots.append(button);});panel.querySelector('.su-help-prev').disabled=step===0;panel.querySelector('.su-help-next').textContent=step===pages.length-1?'Klaar ✓':'Volgende →';}
+ function save(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{helpAudience:settings.audience,helpStep:step+1},privateContent:{width:settings.width}}).catch(()=>{});}
+ function close(){root.querySelector('.su-help').hidden=true;root.querySelector('.su-help-closed').hidden=false;}
+ root.querySelector('.su-close').addEventListener('click',close);root.querySelector('.su-help-prev').addEventListener('click',()=>{step=Math.max(0,step-1);renderHelp();save();});root.querySelector('.su-help-next').addEventListener('click',()=>{if(step===7)close();else{step++;renderHelp();}save();});root.querySelector('[data-action="reopen"]').addEventListener('click',()=>{step=0;root.querySelector('.su-help').hidden=false;root.querySelector('.su-help-closed').hidden=true;renderHelp();});root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.querySelector('.su-help').hidden)close();});
+ let recovered=false;root.querySelector('[data-action="retry"]').addEventListener('click',e=>{recovered=!recovered;root.querySelector('.su-error-content h1').textContent=recovered?'Je kunt weer verder.':'Dat lukt even niet.';root.querySelector('.su-error-content>p').textContent=recovered?'In dit voorbeeld is de verbinding weer terug. Je gaat verder naar je eigen woordenlijsten.':'We kunnen je woordjes nu niet ophalen. Controleer je verbinding en probeer het nog eens.';root.querySelector('.su-error-symbol').textContent=recovered?'✓':'!';e.currentTarget.textContent=recovered?'Terug naar mijn woordjes':'Opnieuw proberen';});
+ function render(){root.querySelectorAll('.su-phone').forEach(p=>p.style.width=settings.width+'px');renderHelp();}
+ function restore(s){if(['320','390'].includes(s?.privateContent?.width))settings.width=s.privateContent.width;if(['Kind','Ouder'].includes(s?.modelContent?.helpAudience))settings.audience=s.modelContent.helpAudience;if(Number.isInteger(s?.modelContent?.helpStep)&&s.modelContent.helpStep>=1&&s.modelContent.helpStep<=8)step=s.modelContent.helpStep-1;render();}
+ render();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:render});tweak.addSelect(settings,'audience',{label:'Uitleg voor',options:['Kind','Ouder']});tweak.addSelect(settings,'width',{label:'Mobiele breedte',options:['320','390']});}
+})();
+</script>

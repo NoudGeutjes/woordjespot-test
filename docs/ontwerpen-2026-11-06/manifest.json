@@ -1,0 +1,86 @@
+[
+  {
+    "file": "woordjespot-beheerportaal.html",
+    "sourceSHA256": "4b3ee17a1f1120d43a534ea5f49b0c0e8ae6bc730b9962c91fb152ce43fe3d48",
+    "packagedSHA256": "9864415df57220f405e6361b8fecb1dcdfacc79ab82d9639004284bcd4a08b9b",
+    "bytes": 24766,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-help-en-meldingen.html",
+    "sourceSHA256": "f0c86de5473abff3ed249cf7f1e853b9227ff2d7d8523cabbc512128460b4a10",
+    "packagedSHA256": "5bf80869409996bb02403d4911cc61cba4050273e5cb73548d328621da33421d",
+    "bytes": 21472,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-instellingen.html",
+    "sourceSHA256": "6e0c0620f5b7e6f52adccb80da38d7ffe1cb2423cc9939cc843e11fbf7e722fe",
+    "packagedSHA256": "0c4aa37bafc3b99db5dfada6a875a19114a969e4fdaf89cc589d27f33d424e58",
+    "bytes": 19247,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-kinderen-beloningen.html",
+    "sourceSHA256": "6343d77220a953d29a111dbc074bc402d981501537c86eb4f6a57d921429a326",
+    "packagedSHA256": "3ec5bf155753612e82ec891e2d1ed41635d481cae79202a4f094207d47603ccd",
+    "bytes": 21039,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-lijsten-beheren.html",
+    "sourceSHA256": "08f5cb4e73b4bf8b93ea566cc9c5c42d96534b5cdd228dc4263c1fcd53eeca1a",
+    "packagedSHA256": "6e39c95974b1a4210e8e30b2bc9ffefa8c1e6ea10afc71128828865f5b084fc8",
+    "bytes": 21087,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-lijstkeuze.html",
+    "sourceSHA256": "e6df42e9031793eae87650af1955eeb86bef7814b904c9df0762c78ceb962ddf",
+    "packagedSHA256": "9df0359ebb058a8305346ef8bad00a1cc15408a6a774694f92a5fe8e1c4ccf00",
+    "bytes": 5103,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-moodboard.html",
+    "sourceSHA256": "f7088df85532a5f718a0c8f597d2dbd96dbbef46e670707bb76746f8059dd129",
+    "packagedSHA256": "42bc56f54a22bee30729b0210706288dde7e546d47229840cfaff14632c13c74",
+    "bytes": 9772,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-oefenen.html",
+    "sourceSHA256": "68537c3d8c7d00a4ac1cb5c85dc12e21c38fcf104ac78cec9a7869c140d6ff29",
+    "packagedSHA256": "23326f9211ab795ff6f1b4a0822e7676319b73da9cb639b6b46e49f29c76efd8",
+    "bytes": 23522,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-rondje-klaar.html",
+    "sourceSHA256": "ee50b1568a2a27628fb661df7ebcfb6c516cd8c04eb7251d6cd87de680107504",
+    "packagedSHA256": "c45ab0f89047a6007ec3fa2cb27f0b53f3643c1ae8014715ed0f33f43f854940",
+    "bytes": 12278,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-toegang.html",
+    "sourceSHA256": "2f3c6d5e6dede65d6245ed4f91d81f5aa24557c7a6abd82b4007c87ac676b999",
+    "packagedSHA256": "b5554f738d944cf8e9441dc853b75bad0c665cce3377e83c6c53f28212ea7082",
+    "bytes": 20454,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-wie-oefent.html",
+    "sourceSHA256": "3c3fddb8d8e139382d3f901a727600885db2049f96acc96333712c7fd87eadc8",
+    "packagedSHA256": "bbe25a944ea62ab5a0638dd813256660448d0ef95652f28f7f67455fc51b30a9",
+    "bytes": 10202,
+    "scripts": 1
+  },
+  {
+    "file": "woordjespot-zachtere-kleuren.html",
+    "sourceSHA256": "8f2de37ab2bb3f3508733ab9395f257c53a6fbfcdf438d42fb0cc09df44282b9",
+    "packagedSHA256": "aef1a0911d06cbcfa4e62faf634c65da175490cfd495a845af0e1d1a23d951b8",
+    "bytes": 8052,
+    "scripts": 1
+  }
+]

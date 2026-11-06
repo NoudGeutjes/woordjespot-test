@@ -1,0 +1,82 @@
+<div id="wp-who-proposal">
+ <div class="wh-stage viz-dotted-background">
+  <section class="wh-phone" aria-label="Wie gaat er oefenen?">
+   <header class="wh-top"><img src="../../icons/logo.png" alt="Woordjespot"><button class="wh-help cursor-interaction" type="button" aria-label="Uitleg over de kindkeuze" aria-expanded="false">?</button></header>
+   <div class="wh-heading"><p class="wh-eyebrow">Klaar voor een rondje?</p><h1>Wie gaat er<br>oefenen?</h1><p>Tik op je eigen naam.</p></div>
+   <p class="wh-help-text" hidden>Op je eigen plek vind je jouw woordenlijsten en de beloning waarvoor je spaart.</p>
+   <div class="wh-kids" role="group" aria-label="Kies je naam">
+    <button class="wh-kid cursor-interaction" data-name="Sam" aria-pressed="false"><span class="wh-avatar" aria-hidden="true">🦊</span><span class="wh-kid-body"><span class="wh-name-row"><b>Sam</b><span aria-hidden="true">→</span></span><span class="wh-points"><strong>58</strong> / 100 punten</span><span class="wh-bar" aria-hidden="true"><span style="width:58%"></span></span><span class="wh-prize"><span>Je spaart voor een ijsje</span><span class="wh-tag">FR</span></span></span></button>
+    <button class="wh-kid cursor-interaction" data-name="Noor" aria-pressed="false"><span class="wh-avatar wh-avatar-noor" aria-hidden="true">🐼</span><span class="wh-kid-body"><span class="wh-name-row"><b>Noor</b><span aria-hidden="true">→</span></span><span class="wh-points"><strong>32</strong> / 100 punten</span><span class="wh-bar wh-noor-bar" aria-hidden="true"><span style="width:32%"></span></span><span class="wh-prize"><span>Je spaart voor een boek</span><span class="wh-tag">EN</span></span></span></button>
+   </div>
+   <p class="wh-selection" aria-live="polite" hidden></p>
+   <section class="wh-team" aria-label="Samen-pot"><div class="wh-team-top"><span class="wh-team-icon" aria-hidden="true">🎁</span><div><p class="wh-team-eyebrow">Samen sparen</p><h2>Naar de bioscoop</h2></div></div><div class="wh-bar wh-team-bar" aria-hidden="true"><span style="width:45%"></span></div><p class="wh-team-points">450 / 1.000 punten</p><p class="wh-team-note">Elk geoefend punt helpt jullie samen-pot.</p></section>
+   <footer><span>Ons testgezin</span><span class="wh-footer-dot" aria-hidden="true">·</span><button class="wh-signout cursor-interaction" type="button">Afmelden</button></footer>
+   <p class="wh-footer-message" aria-live="polite" hidden>Dit is een ontwerpvoorbeeld. Er is geen account afgemeld.</p>
+  </section>
+ </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-who-proposal{--wh-bg:#171c2d;--wh-blue:#4d6494;--wh-card:#d6d5d1;--wh-ink:#252838;--wh-text:#e4e7ed;--wh-muted:#555968;--wh-lime:#d6f45b;--wh-pattern:url('../../icons/taalpatroon.svg');font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-who-proposal *{box-sizing:border-box}
+#wp-who-proposal [hidden]{display:none!important}
+#wp-who-proposal .wh-stage{display:flex;justify-content:center;padding:18px 8px}
+#wp-who-proposal .wh-phone{width:390px;max-width:100%;padding:24px 20px 18px;border-radius:26px;background:var(--wh-bg) var(--wh-pattern) center top / 840px 500px;color:var(--wh-text);display:flex;flex-direction:column;gap:24px;box-shadow:0 14px 34px #0003}
+#wp-who-proposal h1,#wp-who-proposal h2,#wp-who-proposal p{margin:0}
+#wp-who-proposal button{font:inherit}
+#wp-who-proposal .wh-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+#wp-who-proposal .wh-top img{width:164px;max-width:65%;height:auto}
+#wp-who-proposal .wh-help{height:48px;width:48px;flex:none;border-radius:15px;border:1px solid #72819f;background:#242e44;color:var(--wh-text);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px}
+#wp-who-proposal .wh-heading{display:grid;gap:12px}
+#wp-who-proposal .wh-eyebrow{color:var(--wh-lime);font-size:14px;font-weight:700}
+#wp-who-proposal h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;font-size:36px;line-height:1.06}
+#wp-who-proposal .wh-heading>p:last-child{font-size:16px;color:#c3cbda;line-height:1.5}
+#wp-who-proposal .wh-help-text,#wp-who-proposal .wh-selection,#wp-who-proposal .wh-footer-message{font-size:14px;line-height:1.5;color:var(--wh-text);background:#27344c;padding:14px 16px;border-radius:14px}
+#wp-who-proposal .wh-kids{display:grid;gap:14px}
+#wp-who-proposal .wh-kid{display:flex;align-items:flex-start;gap:14px;background:var(--wh-card);color:var(--wh-ink);border:1px solid #9ca6b7;border-radius:21px;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540;min-width:0;width:100%;padding:18px 16px;text-align:left;transition:transform .18s ease}
+#wp-who-proposal .wh-kid[aria-pressed="true"]{background:var(--wh-blue);color:var(--wh-text);border-color:#94a4c2}
+#wp-who-proposal .wh-avatar{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#c3cbd9;border:2px solid #7185aa;font-size:29px;margin-top:2px}
+#wp-who-proposal .wh-avatar-noor{background:#bdd0ca;border-color:#528477}
+#wp-who-proposal .wh-kid-body{min-width:0;flex:1;display:grid;gap:9px}
+#wp-who-proposal .wh-name-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#wp-who-proposal .wh-name-row>b{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;overflow-wrap:anywhere;line-height:1.1}
+#wp-who-proposal .wh-name-row>span{font-size:23px;color:var(--wh-blue)}
+#wp-who-proposal .wh-points{font-size:14px;color:var(--wh-muted)}
+#wp-who-proposal .wh-points strong{font-weight:700;color:var(--wh-ink)}
+#wp-who-proposal .wh-bar{display:block;width:100%;height:8px;border-radius:99px;background:#b9bfcc;overflow:hidden}
+#wp-who-proposal .wh-bar>span{display:block;height:100%;border-radius:99px;background:var(--wh-blue)}
+#wp-who-proposal .wh-noor-bar>span{background:#397363}
+#wp-who-proposal .wh-prize{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--wh-muted);line-height:1.4}
+#wp-who-proposal .wh-prize>span:first-child{min-width:0;overflow-wrap:anywhere}
+#wp-who-proposal .wh-tag{font-size:11px;font-weight:700;background:#2528380d;border-radius:7px;padding:3px 6px;flex:none;color:#3e4963}
+#wp-who-proposal .wh-kid[aria-pressed="true"] .wh-name-row>span,#wp-who-proposal .wh-kid[aria-pressed="true"] .wh-points,#wp-who-proposal .wh-kid[aria-pressed="true"] .wh-points strong,#wp-who-proposal .wh-kid[aria-pressed="true"] .wh-prize,#wp-who-proposal .wh-kid[aria-pressed="true"] .wh-tag{color:var(--wh-text)}
+#wp-who-proposal .wh-kid[aria-pressed="true"] .wh-bar{background:#e4e7ed35}
+#wp-who-proposal .wh-kid[aria-pressed="true"] .wh-bar>span{background:var(--wh-lime)}
+#wp-who-proposal .wh-team{display:grid;gap:12px;background:#253149;border:1px solid #657b9e;border-radius:21px;padding:18px 16px;box-shadow:inset 0 1px 0 #d6dfea25,0 8px 18px #080d2540}
+#wp-who-proposal .wh-team-top{display:flex;align-items:center;gap:12px}
+#wp-who-proposal .wh-team-icon{width:38px;flex:none;font-size:29px}
+#wp-who-proposal .wh-team-eyebrow{font-size:13px;color:var(--wh-lime);margin-bottom:4px}
+#wp-who-proposal h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:21px;line-height:1.15;overflow-wrap:anywhere}
+#wp-who-proposal .wh-team-bar{background:#e4e7ed20}
+#wp-who-proposal .wh-team-bar>span{background:var(--wh-lime)}
+#wp-who-proposal .wh-team-points{font-size:14px;color:var(--wh-text)}
+#wp-who-proposal .wh-team-note{font-size:13px;line-height:1.5;color:#c3cbda}
+#wp-who-proposal footer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;color:#c3cbda;font-size:13px}
+#wp-who-proposal .wh-signout{min-height:44px;background:none;border:0;color:#c3cbda;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;font-size:13px}
+@media(max-width:350px){#wp-who-proposal .wh-phone{padding:22px 16px;gap:22px}#wp-who-proposal h1{font-size:32px}#wp-who-proposal .wh-kid{padding:16px 12px;gap:12px}#wp-who-proposal .wh-avatar{width:44px;height:44px;font-size:25px}#wp-who-proposal .wh-name-row>b{font-size:24px}}
+@media(hover:hover) and (pointer:fine){#wp-who-proposal .wh-kid:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){#wp-who-proposal .wh-kid{transition:none;transform:none!important}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-who-proposal');const settings={width:'390',team:true};const kids=[...root.querySelectorAll('[data-name]')];
+ function render(){root.querySelector('.wh-phone').style.width=settings.width+'px';root.querySelector('.wh-team').hidden=!settings.team;}
+ function choose(name,save=true){kids.forEach(k=>k.setAttribute('aria-pressed',String(k.dataset.name===name)));const text=root.querySelector('.wh-selection');text.hidden=false;text.textContent=name+' gaat oefenen.';if(save&&window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{selectedChild:name},privateContent:{width:settings.width,team:settings.team}}).catch(()=>{});}
+ kids.forEach(k=>k.addEventListener('click',()=>choose(k.dataset.name)));
+ root.querySelector('.wh-help').addEventListener('click',e=>{const text=root.querySelector('.wh-help-text');text.hidden=!text.hidden;e.currentTarget.setAttribute('aria-expanded',String(!text.hidden));});
+ root.querySelector('.wh-signout').addEventListener('click',()=>{root.querySelector('.wh-footer-message').hidden=false;});
+ function restore(s){if(['320','390'].includes(s?.privateContent?.width))settings.width=s.privateContent.width;if(typeof s?.privateContent?.team==='boolean')settings.team=s.privateContent.team;if(['Sam','Noor'].includes(s?.modelContent?.selectedChild))choose(s.modelContent.selectedChild,false);render();}
+ render();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+ if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:render});tweak.addSelect(settings,'width',{label:'Mobiele breedte',options:['320','390']});tweak.addToggle(settings,'team',{label:'Samen-pot als die is ingesteld'});}
+})();
+</script>

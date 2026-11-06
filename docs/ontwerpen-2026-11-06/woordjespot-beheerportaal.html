@@ -1,0 +1,135 @@
+<div id="wp-admin-proposal">
+ <main class="ad-app" aria-label="Woordjespot beheerportaal">
+  <header class="ad-top"><img src="../../icons/logo.png" alt="Woordjespot"><div class="ad-top-right"><span class="ad-label">Beheer</span><span class="ad-test">Testomgeving</span><button class="ad-small cursor-interaction" type="button" data-action="refresh">Vernieuwen</button><button class="ad-small cursor-interaction" type="button" data-action="logout">Uitloggen</button></div></header>
+  <section class="ad-main-view">
+   <div class="ad-heading"><h1>Alles overzichtelijk<br>in beeld.</h1><p>Gezinnen, ouderaccounts en mailmeldingen.</p></div>
+   <section class="ad-stats" aria-label="Overzicht"><div><b>3</b><span>Gezinnen</span></div><div><b data-account-count>4</b><span>Ouderaccounts</span></div><div><b>3</b><span>Actief deze week</span></div><div><b data-unconfirmed>1</b><span>Niet bevestigd</span></div><div><b>2 u 18</b><span>Geoefend · 7 dagen</span></div></section>
+   <div class="ad-nav" role="group" aria-label="Onderdelen van het beheerportaal"><button type="button" class="cursor-interaction" data-section="families" aria-pressed="true">Gezinnen</button><button type="button" class="cursor-interaction" data-section="accounts" aria-pressed="false">Ouderaccounts</button><button type="button" class="cursor-interaction" data-section="mail" aria-pressed="false">Mailmeldingen</button></div>
+   <p class="ad-message" aria-live="polite" hidden></p>
+   <section class="ad-section" data-panel="families"><div class="ad-section-heading"><h2>Gezinnen</h2><span>Nieuwste eerst</span></div><p class="ad-muted ad-disabled-summary">1 gezin staat uit.</p><div class="ad-families"></div></section>
+   <section class="ad-section" data-panel="accounts" hidden><div class="ad-section-heading"><h2>Ouderaccounts</h2><span data-account-title-count>4 accounts</span></div><p class="ad-muted">Een aanmelding zonder gezin kun je verwijderen. Een gezin kun je uitzetten; de gegevens blijven dan bewaard.</p><div class="ad-accounts"></div></section>
+   <section class="ad-section" data-panel="mail" hidden><div class="ad-section-heading"><h2>Mailmeldingen</h2><span class="ad-chip ad-chip-on" data-mail-state>Aan</span></div><div class="ad-mail-grid"><section class="ad-panel"><h3>Een seintje bij een aanmelding</h3><p class="ad-muted">Ontvang een mail als een ouderaccount of een gezin wordt aangemaakt.</p><form class="ad-mail-form"><label for="ad-mail-to">Stuur meldingen naar</label><input id="ad-mail-to" type="email" value="beheer@example.com" required><label for="ad-mail-from">Afzender</label><input id="ad-mail-from" value="Woordjespot &lt;melding@example.com&gt;"><label for="ad-mail-key">Resend API-sleutel</label><input id="ad-mail-key" type="password" placeholder="Ingesteld · leeg laten om te behouden" readonly autocomplete="off"><span class="ad-key-status">✓ Sleutel ingesteld</span><label class="ad-switch"><input id="ad-mail-enabled" type="checkbox" checked><span>Meldingen sturen</span></label><div class="ad-form-actions"><button type="submit" class="ad-primary cursor-interaction">Opslaan</button><button type="button" class="ad-blue cursor-interaction" data-action="test-mail">Testmail sturen</button></div></form><details class="ad-help"><summary>Zo stel je mail in</summary><ol><li>Maak bij Resend een verzendsleutel aan.</li><li>Stel het ontvangstadres en een geldige afzender in.</li><li>Sla de instellingen op en stuur een testmail.</li></ol></details></section><section class="ad-panel"><h3>Laatste mails</h3><div class="ad-mail-log"><article><div><b>Nieuw gezin aangemaakt</b><span>Vandaag · 14:10</span></div><span class="ad-chip ad-chip-on">Verstuurd</span></article><article><div><b>Nieuw ouderaccount</b><span>Vandaag · 13:42</span></div><span class="ad-chip ad-chip-on">Verstuurd</span></article><article><div><b>Nieuw ouderaccount</b><span>Gisteren · 16:08</span></div><span class="ad-chip ad-chip-warn">Niet bezorgd</span></article></div><p class="ad-muted ad-log-note">Voorbeeldmeldingen; er worden geen echte mails verstuurd.</p></section></div></section>
+  </section>
+  <section class="ad-login-view" hidden><div class="ad-access"><h1>Beheerder inloggen</h1><p>Log in met je Woordjespot-ouderaccount. Dit portaal is alleen voor de beheerder.</p><form class="ad-login-form"><label for="ad-email">E-mailadres</label><input id="ad-email" type="email" value="beheer@example.com" readonly><label for="ad-password">Wachtwoord</label><input id="ad-password" type="password" value="voorbeeld" readonly><button type="submit" class="ad-primary cursor-interaction">Inloggen</button></form></div></section>
+  <section class="ad-noaccess-view" hidden><div class="ad-access"><span class="ad-access-icon" aria-hidden="true">!</span><h1>Geen toegang</h1><p>Je bent ingelogd, maar dit portaal is alleen toegankelijk voor de beheerder van Woordjespot.</p><button class="ad-primary cursor-interaction" type="button" data-action="other-account">Ander account gebruiken</button></div></section>
+ </main>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+#wp-admin-proposal{--ad-bg:#171c2d;--ad-blue:#4d6494;--ad-card:#d6d5d1;--ad-ink:#252838;--ad-text:#e4e7ed;--ad-muted:#555968;--ad-lime:#d6f45b;--ad-pattern:url('../../icons/taalpatroon.svg');font-family:'Atkinson Hyperlegible',sans-serif}
+#wp-admin-proposal *{box-sizing:border-box}
+#wp-admin-proposal [hidden]{display:none!important}
+#wp-admin-proposal h1,#wp-admin-proposal h2,#wp-admin-proposal h3,#wp-admin-proposal p{margin:0}
+#wp-admin-proposal button,#wp-admin-proposal input{font:inherit}
+#wp-admin-proposal .ad-app{width:100%;background:var(--ad-bg) var(--ad-pattern) center top / 840px 500px;color:var(--ad-text);padding:28px;min-width:0}
+#wp-admin-proposal .ad-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+#wp-admin-proposal .ad-top>img{width:165px;max-width:55%;height:auto}
+#wp-admin-proposal .ad-top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#wp-admin-proposal .ad-label{color:var(--ad-lime);font-size:15px;font-weight:700}
+#wp-admin-proposal .ad-test{font-size:11px;color:#c3cbda;background:#27344c;border:1px solid #566b8e;border-radius:7px;padding:5px 7px}
+#wp-admin-proposal .ad-small{font-size:13px;min-height:40px;padding:9px 11px;border:1px solid #7183a3;border-radius:11px;background:#2a364e;color:var(--ad-text);font-weight:700}
+#wp-admin-proposal .ad-main-view{display:grid;gap:24px}
+#wp-admin-proposal h1,#wp-admin-proposal h2,#wp-admin-proposal h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;font-weight:800;line-height:1.1}
+#wp-admin-proposal h1{font-size:36px}
+#wp-admin-proposal h2{font-size:26px}
+#wp-admin-proposal h3{font-size:21px;overflow-wrap:anywhere}
+#wp-admin-proposal .ad-heading{display:grid;gap:12px}
+#wp-admin-proposal .ad-heading p{font-size:15px;line-height:1.5;color:#c3cbda}
+#wp-admin-proposal .ad-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#wp-admin-proposal .ad-stats>div{display:grid;align-content:start;gap:7px;background:var(--ad-card);color:var(--ad-ink);border-radius:16px;padding:15px;min-width:0;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540}
+#wp-admin-proposal .ad-stats b{font-family:'Bricolage Grotesque',sans-serif;font-size:27px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+#wp-admin-proposal .ad-stats span{font-size:12px;line-height:1.4;color:var(--ad-muted)}
+#wp-admin-proposal .ad-nav{display:flex;gap:8px;flex-wrap:wrap}
+#wp-admin-proposal .ad-nav button{min-height:44px;padding:11px 16px;background:#29354b;color:#c3cbda;border:1px solid #536687;border-radius:12px;font-size:14px;font-weight:700}
+#wp-admin-proposal .ad-nav button[aria-pressed="true"]{background:var(--ad-blue);color:var(--ad-text);border-color:#94a4c2}
+#wp-admin-proposal .ad-section{display:grid;gap:14px;min-width:0}
+#wp-admin-proposal .ad-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#wp-admin-proposal .ad-section-heading>span:not(.ad-chip){font-size:13px;color:#c3cbda}
+#wp-admin-proposal .ad-muted{font-size:13px;line-height:1.5;color:#c3cbda}
+#wp-admin-proposal .ad-families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#wp-admin-proposal .ad-family,#wp-admin-proposal .ad-panel,#wp-admin-proposal .ad-account{background:var(--ad-card);color:var(--ad-ink);border:1px solid #9ca6b7;border-radius:20px;padding:18px;box-shadow:inset 0 1px 0 #e4e7ed66,0 3px 0 #101522,0 8px 18px #080d2540;min-width:0}
+#wp-admin-proposal .ad-family{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+#wp-admin-proposal .ad-family .ad-muted,#wp-admin-proposal .ad-panel .ad-muted{color:var(--ad-muted)}
+#wp-admin-proposal .ad-family-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#wp-admin-proposal .ad-chip{display:inline-block;font-size:11px;font-weight:700;line-height:1.4;border-radius:7px;padding:4px 7px;white-space:nowrap;align-self:flex-start}
+#wp-admin-proposal .ad-chip-on{background:#bed0c4;color:#315b49}
+#wp-admin-proposal .ad-chip-off{background:#d5bfc3;color:#6a3441}
+#wp-admin-proposal .ad-chip-warn{background:#d9cfaa;color:#5e4b17}
+#wp-admin-proposal .ad-chip-plain{background:#bbc4d4;color:#344866}
+#wp-admin-proposal .ad-family-mail{font-size:13px;overflow-wrap:anywhere;line-height:1.5;color:#414a61}
+#wp-admin-proposal .ad-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#wp-admin-proposal .ad-facts>div{display:grid;gap:3px}
+#wp-admin-proposal .ad-facts b{font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:800;line-height:1.1}
+#wp-admin-proposal .ad-facts span{font-size:12px;color:var(--ad-muted)}
+#wp-admin-proposal .ad-family details{font-size:12px;color:var(--ad-muted);line-height:1.5}
+#wp-admin-proposal .ad-family summary{min-height:34px;padding:8px 0;font-weight:700}
+#wp-admin-proposal .ad-family details p{margin-top:7px}
+#wp-admin-proposal .ad-family-actions{margin-top:auto;padding-top:6px;display:grid;gap:8px}
+#wp-admin-proposal .ad-family-actions>span{font-size:12px;color:var(--ad-muted)}
+#wp-admin-proposal .ad-toggle-family{min-height:44px;border:1px solid #8995aa;background:#c5cad4;color:#354158;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+#wp-admin-proposal .ad-toggle-family.ad-enable{background:var(--ad-blue);color:var(--ad-text);border-color:var(--ad-blue)}
+#wp-admin-proposal .ad-confirm{display:grid;gap:12px;background:#2a364e;color:var(--ad-text);padding:15px;border-radius:14px;border:1px solid #7183a3}
+#wp-admin-proposal .ad-confirm p{font-size:13px;line-height:1.5}
+#wp-admin-proposal .ad-confirm-actions{display:flex;gap:8px;flex-wrap:wrap}
+#wp-admin-proposal .ad-confirm button{font-size:13px;font-weight:700;min-height:44px;border-radius:10px;padding:10px 12px;border:1px solid #a3b1c9;background:#d6d5d1;color:#252838}
+#wp-admin-proposal .ad-confirm .ad-confirm-yes{background:#75404c;color:#f7e1e5;border-color:#b98b91}
+#wp-admin-proposal .ad-accounts{display:grid;gap:12px}
+#wp-admin-proposal .ad-account{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#wp-admin-proposal .ad-account-info{display:grid;gap:7px;min-width:0}
+#wp-admin-proposal .ad-account-info b{font-size:15px;overflow-wrap:anywhere}
+#wp-admin-proposal .ad-account-info p{font-size:13px;line-height:1.5;color:var(--ad-muted)}
+#wp-admin-proposal .ad-account-actions{display:grid;gap:10px;justify-items:end;flex:none}
+#wp-admin-proposal .ad-account-actions button{min-height:44px;font-size:13px;font-weight:700;padding:10px 12px;border:1px solid #929bad;border-radius:11px;background:transparent;color:#4f3b4a}
+#wp-admin-proposal .ad-account:has(.ad-confirm){flex-wrap:wrap}
+#wp-admin-proposal .ad-account>.ad-confirm{flex-basis:100%}
+#wp-admin-proposal .ad-mail-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+#wp-admin-proposal .ad-panel{display:grid;gap:16px}
+#wp-admin-proposal .ad-mail-form,#wp-admin-proposal .ad-login-form{display:grid;gap:10px}
+#wp-admin-proposal label:not(.ad-switch){font-size:14px;font-weight:700}
+#wp-admin-proposal input:not([type="checkbox"]){width:100%;min-width:0;min-height:48px;padding:11px 12px;border:1px solid #929bad;border-radius:12px;background:#e4e7ed;color:var(--ad-ink);font-size:16px}
+#wp-admin-proposal .ad-key-status{font-size:12px;color:#315b49}
+#wp-admin-proposal .ad-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+#wp-admin-proposal .ad-switch input{width:22px;height:22px;margin:0;accent-color:var(--ad-blue)}
+#wp-admin-proposal .ad-form-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}
+#wp-admin-proposal .ad-primary,#wp-admin-proposal .ad-blue{min-height:48px;width:100%;padding:12px 14px;border:0;border-radius:14px;font-size:15px;font-weight:700}
+#wp-admin-proposal .ad-primary{background:var(--ad-lime);color:var(--ad-bg);box-shadow:0 3px 0 #a9c62a}
+#wp-admin-proposal .ad-blue{background:var(--ad-blue);color:var(--ad-text)}
+#wp-admin-proposal .ad-help{font-size:13px;line-height:1.5}
+#wp-admin-proposal .ad-help summary{min-height:38px;padding:8px 0;font-weight:700}
+#wp-admin-proposal .ad-help ol{padding-left:20px;margin:8px 0 0}
+#wp-admin-proposal .ad-help li+li{margin-top:6px}
+#wp-admin-proposal .ad-mail-log{display:grid}
+#wp-admin-proposal .ad-mail-log article{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #b7bdc8}
+#wp-admin-proposal .ad-mail-log article:first-child{padding-top:0}
+#wp-admin-proposal .ad-mail-log article>div{display:grid;gap:7px;min-width:0}
+#wp-admin-proposal .ad-mail-log b{font-size:14px;overflow-wrap:anywhere}
+#wp-admin-proposal .ad-mail-log article>div>span{font-size:12px;color:var(--ad-muted)}
+#wp-admin-proposal .ad-message{font-size:14px;line-height:1.5;padding:14px 16px;background:#2b4136;color:#dbf0df;border-radius:14px}
+#wp-admin-proposal .ad-access{max-width:420px;margin:20px auto 40px;display:grid;gap:18px;background:var(--ad-card);color:var(--ad-ink);padding:26px;border-radius:22px;box-shadow:inset 0 1px 0 #e4e7ed66,0 8px 18px #080d2540}
+#wp-admin-proposal .ad-access h1{font-size:29px}
+#wp-admin-proposal .ad-access p{font-size:14px;line-height:1.5;color:var(--ad-muted)}
+#wp-admin-proposal .ad-access-icon{display:grid;place-items:center;width:42px;height:42px;background:#d9cfaa;color:#5e4b17;font-size:25px;font-weight:700;border-radius:14px}
+#wp-admin-proposal .ad-login-form button{margin-top:10px}
+@media(max-width:850px){#wp-admin-proposal .ad-families{grid-template-columns:repeat(2,minmax(0,1fr))}#wp-admin-proposal .ad-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){#wp-admin-proposal .ad-app{padding:22px 16px}#wp-admin-proposal .ad-top{gap:18px;margin-bottom:26px}#wp-admin-proposal .ad-top>img{width:140px}#wp-admin-proposal .ad-top-right{gap:8px;justify-content:flex-start;flex-basis:100%}#wp-admin-proposal h1{font-size:31px}#wp-admin-proposal .ad-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#wp-admin-proposal .ad-stats>div:last-child{grid-column:1/-1}#wp-admin-proposal .ad-families,#wp-admin-proposal .ad-mail-grid{grid-template-columns:minmax(0,1fr)}#wp-admin-proposal .ad-nav button{padding:10px 12px;font-size:13px}#wp-admin-proposal .ad-account{flex-direction:column;align-items:stretch}#wp-admin-proposal .ad-account-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}#wp-admin-proposal .ad-panel{padding:18px 14px}#wp-admin-proposal .ad-form-actions{grid-template-columns:minmax(0,1fr)}#wp-admin-proposal .ad-access{padding:22px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wp-admin-proposal');const settings={screen:'Overzicht'};let currentSection='families';
+ const families=[{id:'a',name:'Testgezin A',email:'ouder.a@example.com',kids:2,lists:4,words:80,phones:2,points:1250,time7:'1 uur',time:'3 uur',active:'Vandaag',off:false},{id:'b',name:'Testgezin B',email:'ouder.b@example.com',kids:2,lists:4,words:60,phones:3,points:820,time7:'48 min',time:'2 u 3 min',active:'Gisteren',off:false},{id:'c',name:'Testgezin C',email:'ouder.c@example.com',kids:1,lists:2,words:40,phones:1,points:430,time7:'30 min',time:'1 u 15 min',active:'3 dagen geleden',off:true}];
+ const accounts=[{id:'aa',email:'ouder.a@example.com',family:'a',confirmed:true,admin:true},{id:'bb',email:'ouder.b@example.com',family:'b',confirmed:true},{id:'cc',email:'ouder.c@example.com',family:'c',confirmed:true},{id:'dd',email:'aanmelding@example.com',family:null,confirmed:false}];
+ function report(text){const box=root.querySelector('.ad-message');box.textContent=text;box.hidden=false;}
+ function section(name,save=true){currentSection=name;root.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.section===name)));root.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==name);root.querySelector('.ad-message').hidden=true;if(save&&window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{section:name},privateContent:{screen:settings.screen}}).catch(()=>{});}
+ function renderFamilies(){const grid=root.querySelector('.ad-families');grid.replaceChildren();for(const f of families){const card=document.createElement('article');card.className='ad-family';card.innerHTML='<div class="ad-family-top"><h3></h3><span class="ad-chip"></span></div><p class="ad-muted">Sinds 1 nov 2026</p><p class="ad-family-mail"></p><div class="ad-facts"></div><details><summary>Activiteit &amp; punten</summary><div class="ad-family-detail"></div></details><div class="ad-family-actions"><span></span><button type="button" class="ad-toggle-family cursor-interaction"></button></div>';card.querySelector('h3').textContent=f.name;const badge=card.querySelector('.ad-chip');badge.textContent=f.off?'Uitgezet':'Actief';badge.classList.add(f.off?'ad-chip-off':'ad-chip-on');card.querySelector('.ad-family-mail').textContent=f.email;for(const [value,label]of [[f.kids,'kinderen'],[f.lists,'lijsten'],[f.words,'woordjes'],[f.phones,'telefoons']]){const fact=document.createElement('div');const b=document.createElement('b');b.textContent=value;const span=document.createElement('span');span.textContent=label;fact.append(b,span);card.querySelector('.ad-facts').append(fact);}const detail=card.querySelector('.ad-family-detail');for(const text of ['Laatst actief: '+f.active,f.points.toLocaleString('nl-NL')+' punten verdiend','Geoefend, 7 dagen: '+f.time7,'Geoefend in totaal: '+f.time]){const p=document.createElement('p');p.textContent=text;detail.append(p);}card.querySelector('.ad-family-actions>span').textContent=f.off?'Toegang staat uit':'Ouder en kindertelefoons';const toggle=card.querySelector('.ad-toggle-family');toggle.textContent=f.off?'Weer aanzetten':'Uitzetten';toggle.classList.toggle('ad-enable',f.off);toggle.dataset.family=f.id;grid.append(card);}const n=families.filter(f=>f.off).length;root.querySelector('.ad-disabled-summary').textContent=n?(n+' '+(n===1?'gezin staat':'gezinnen staan')+' uit.'):'Alle gezinnen staan aan.';}
+ function renderAccounts(){const list=root.querySelector('.ad-accounts');list.replaceChildren();for(const a of accounts){const fam=families.find(f=>f.id===a.family);const row=document.createElement('article');row.className='ad-account';row.innerHTML='<div class="ad-account-info"><b></b><p></p></div><div class="ad-account-actions"><span class="ad-chip"></span></div>';row.querySelector('b').textContent=a.email;row.querySelector('p').textContent=(fam?fam.name+' · ':'Geen gezin · ')+'aangemaakt 1 nov 2026';const badge=row.querySelector('.ad-chip');const status=a.admin?'Beheerder':fam?.off?'Uitgezet':!a.confirmed?'Niet bevestigd':!fam?'Geen gezin':'Ouder';badge.textContent=status;badge.classList.add(a.admin?'ad-chip-plain':fam?.off?'ad-chip-off':!a.confirmed?'ad-chip-warn':'ad-chip-on');if(!a.admin){const b=document.createElement('button');b.type='button';b.className='cursor-interaction';if(fam){b.dataset.family=fam.id;b.textContent=fam.off?'Weer aanzetten':'Gezin uitzetten';}else{b.dataset.delete=a.id;b.textContent='Aanmelding verwijderen';}row.querySelector('.ad-account-actions').append(b);}list.append(row);}root.querySelector('[data-account-count]').textContent=accounts.length;root.querySelector('[data-account-title-count]').textContent=accounts.length+' accounts';root.querySelector('[data-unconfirmed]').textContent=accounts.filter(a=>!a.confirmed).length;}
+ function confirm(button,kind,id){root.querySelectorAll('.ad-confirm').forEach(c=>c.remove());const box=document.createElement('section');box.className='ad-confirm';box.setAttribute('role','dialog');box.setAttribute('aria-label','Bevestiging');const text=document.createElement('p');const family=families.find(f=>f.id===id);text.textContent=kind==='delete'?'Deze aanmelding zonder gezin uit het voorbeeld verwijderen?':family.off?family.name+' weer toegang geven?':family.name+' uitzetten? Ouder en kindertelefoons kunnen dan niet meer oefenen. De gegevens blijven bewaard.';box.append(text);const actions=document.createElement('div');actions.className='ad-confirm-actions';const yes=document.createElement('button');yes.type='button';yes.className='ad-confirm-yes cursor-interaction';yes.textContent=kind==='delete'?'Verwijderen':family.off?'Aanzetten':'Uitzetten';const cancel=document.createElement('button');cancel.type='button';cancel.className='cursor-interaction';cancel.textContent='Annuleren';actions.append(yes,cancel);box.append(actions);button.closest('.ad-family,.ad-account').append(box);cancel.addEventListener('click',()=>{box.remove();button.focus();});yes.addEventListener('click',()=>{if(kind==='delete'){const i=accounts.findIndex(a=>a.id===id);if(i>=0)accounts.splice(i,1);}else family.off=!family.off;renderFamilies();renderAccounts();report('Alleen het ontwerpvoorbeeld is bijgewerkt; er is niets aan echte accounts of gezinnen veranderd.');});yes.focus();}
+ function screen(){const main=settings.screen==='Overzicht';root.querySelector('.ad-main-view').hidden=!main;root.querySelector('.ad-login-view').hidden=settings.screen!=='Inloggen';root.querySelector('.ad-noaccess-view').hidden=settings.screen!=='Geen toegang';root.querySelectorAll('.ad-top-right button').forEach(b=>b.hidden=!main);}
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.section){section(b.dataset.section);return;}if(b.dataset.family){confirm(b,'family',b.dataset.family);return;}if(b.dataset.delete){confirm(b,'delete',b.dataset.delete);return;}const a=b.dataset.action;if(a==='refresh')report('Voorbeeld vernieuwd; er is geen verbinding met echte beheerdata.');if(a==='logout'||a==='other-account'){settings.screen='Inloggen';screen();}if(a==='test-mail'){report('Testmail nagebootst. Er is geen echte mail verstuurd.');const article=document.createElement('article');const text=document.createElement('div');const bold=document.createElement('b');bold.textContent='Testmail · ontwerpvoorbeeld';const span=document.createElement('span');span.textContent='Zojuist · niet werkelijk verstuurd';text.append(bold,span);article.append(text);root.querySelector('.ad-mail-log').prepend(article);}});
+ root.querySelector('.ad-login-form').addEventListener('submit',e=>{e.preventDefault();settings.screen='Overzicht';screen();report('Voorbeeld van het beheerportaal; je bent niet echt ingelogd.');});
+ root.querySelector('.ad-mail-form').addEventListener('submit',e=>{e.preventDefault();report('Voorbeeldinstellingen opgeslagen. Echte mailinstellingen zijn niet aangepast.');});
+ root.querySelector('#ad-mail-enabled').addEventListener('change',e=>{const badge=root.querySelector('[data-mail-state]');badge.textContent=e.target.checked?'Aan':'Uit';badge.classList.toggle('ad-chip-on',e.target.checked);badge.classList.toggle('ad-chip-plain',!e.target.checked);});
+ function restore(s){if(['families','accounts','mail'].includes(s?.modelContent?.section))section(s.modelContent.section,false);if(['Overzicht','Inloggen','Geen toegang'].includes(s?.privateContent?.screen))settings.screen=s.privateContent.screen;screen();}
+ renderFamilies();renderAccounts();screen();restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+ if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:screen});tweak.addSelect(settings,'screen',{label:'Toegang tot het portaal',options:['Overzicht','Inloggen','Geen toegang']});}
+})();
+</script>
