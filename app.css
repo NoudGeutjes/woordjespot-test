@@ -336,7 +336,7 @@ details summary{cursor:pointer;font-weight:700}
 body:has(.wrap > .kid-playful){background:#17172B}
 .kid-playful{
  --bg:#17172B;--card:#fff;--ink:#17172B;--muted:#62657a;
- --kid:#4263FF!important;--on-kid:#fff;--brand-blue:#4263FF;
+ --on-kid:#fff;--brand-blue:#4263FF;
  --hero:#17172B;--hero-muted:#c3caef;--soft:#e9edff;--line:#dce2f4;
  color:#fff;color-scheme:light;
 }
@@ -365,8 +365,8 @@ body:has(.wrap > .kid-playful){background:#17172B}
 .kid-playful section>h3{font-size:1.4rem}
 .kid-playful .card,.kid-playful details{color:#17172B}
 .kid-playful .listpick label{background:#fff;color:#17172B;border:2px solid transparent;border-radius:20px;padding:16px;min-height:72px}
-.kid-playful .listpick label:has(input:checked){background:#fff;border-color:#4263FF;box-shadow:0 0 0 3px #4263ff40}
-.kid-playful .listpick input{accent-color:#4263FF}
+.kid-playful .listpick label:has(input:checked){background:#fff;border-color:var(--kid);box-shadow:0 0 0 3px #4263ff40}
+.kid-playful .listpick input{accent-color:var(--kid)}
 .kid-playful .listpick .meta{color:#525a7b}
 .kid-playful .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kid-playful .mode{background:#fff;color:#17172B;border:2px solid transparent;border-radius:22px;padding:18px;min-height:156px}
@@ -386,4 +386,19 @@ body:has(.wrap > .kid-playful){background:#17172B}
 .kid-playful .others,.kid-playful .prize-ready{color:#17172B}
 .kid-playful section>.label{color:#c3caef}
 @media(min-width:760px){.wrap:has(> .kid-playful){max-width:760px;padding-top:28px}.kid-playful .bigpts{font-size:5rem}.playful-jar{max-height:280px}.kid-playful .mode{min-height:150px}}
-@media(max-width:360px){.kid-playful .playful-hero{padding:16px 12px;grid-template-columns:minmax(0,1fr) 36%;gap:8px}.kid-playful .mode{padding:14px}.kid-playful .listpick label{flex-wrap:wrap}.kid-playful .listpick .meta{margin-left:32px}}
+@media(max-width:360px){.kid-playful .playful-hero{padding:16px 12px;grid-template-columns:minmax(0,1fr) 36%;gap:8px}.kid-playful .mode{padding:14px}.kid-playful .listpick label{flex-wrap:wrap;align-items:flex-start}.kid-playful .listpick input{margin-top:2px}.kid-playful .listpick .lp-title{flex:1;min-width:0}.kid-playful .listpick .meta{margin-left:32px;width:calc(100% - 32px)}}
+
+/* Review PR #3: persoonlijke kindkleur blijft zichtbaar zonder de Playful Tech-basis te verliezen. */
+.kid-playful .playful-hero .avatar{box-shadow:0 0 0 3px var(--kid),0 0 0 6px #ffffff24}
+.kid-playful .playful-hero{border-top:3px solid var(--kid)}
+.kid-playful .listpick label:has(input:checked){box-shadow:0 0 0 3px color-mix(in srgb,var(--kid) 28%,transparent)}
+.kid-playful .listpick label{min-width:0}
+.kid-playful .listpick .lp-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.kid-playful .listpick .meta{flex:none}
+.kid-playful .goal-unset{color:#e3e8ff;font-weight:700}
+@media(max-width:360px){.kid-playful .listpick label{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px;row-gap:6px;align-items:start}.kid-playful .listpick .meta{grid-column:2;margin:0;width:auto}}
+
+/* PR #4 review: vaste leesbare beloningskaart en kindkleuren bij donkere systeemmodus. */
+.kid-playful .prize-ready{background:#f4fbd2;border-color:#b8d63a;color:#17172B}
+.kid-playful .prize-ready p,.kid-playful .prize-ready h3{color:#17172B}
+@media (prefers-color-scheme: dark){.kid-playful{--c0:#3b5bff;--c1:#7445f0;--c2:#d0246a;--c3:#0e7f52;--c4:#c2410c;--c5:#0b7489}}
