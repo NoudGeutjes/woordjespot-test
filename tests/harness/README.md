@@ -37,3 +37,6 @@ su postgres -c "psql -q -d wp -f tests/kidcode.sql"   # oude functies kid_unlock
 - Schakel de service worker uit in tests (`setBypassServiceWorker`), anders komt de echte `vendor/supabase.js` uit de cache.
 - `S` is een `const`: gebruik `typeof S !== "undefined"`, niet `window.S`.
 - Zwevende startknop: venster zo hoog maken als de pagina vóór een screenshot (gebeurt in `shot()`).
+
+## Vak van een woordenlijst (sinds v40)
+`node vak.mjs <poort> <uitmap>`: een Duitse lijst onder Frans opslaan geeft de vraag "Klopt het vak?"; "Opslaan als Duits" bewaart de lijst als Duits en zet Duits bij de vakken van het kind (oefenen toont dan NL → DE en "Vertaal naar het Duits"); Annuleer laat het vak staan en vraagt niet nog eens; een Franse lijst onder Frans geeft geen vraag.
