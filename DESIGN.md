@@ -69,3 +69,6 @@ Behoud functionaliteit en gegevens. Ontwerpwijzigingen die functionele logica ra
 
 ## Mobiele ontwerpcontrole kindscherm en help — 6 november 2026
 Concrete specificatie, bestandsvrijgave, controles en technische opdracht voor automatisch inloggen: [mobiele-review-kindscherm-v32.md](docs/mobiele-review-kindscherm-v32.md). Noud gaf in de huidige Codex-chat akkoord om de besproken visuele correcties te bouwen. Status: visuele implementatie op visual/mobiel-kindscherm-help-v32; nieuwe browsercontrole en technische codeflow nog open. Geen resultaat- of productieakkoord.
+
+## Vaste taalachtergrond en neon-diepte — v33
+Op verzoek van Noud op test: vast donkerblauw woordpatroon en subtiele kaartdiepte, met behoud van de bestaande indeling. Specificatie, autorisatie, controles en vrijgave: [taalachtergrond-v33.md](docs/taalachtergrond-v33.md).

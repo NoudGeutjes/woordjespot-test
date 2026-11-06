@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500">
+<!-- Decorative language pattern; no interactive or meaningful page content. -->
+<g fill="#8190b0" fill-opacity=".22" font-family="Georgia, 'Times New Roman', serif">
+<text x="40" y="50" font-size="23" transform="rotate(-10 40 50)">bonjour</text>
+<text x="225" y="73" font-size="19" transform="rotate(-10 225 73)">school</text>
+<text x="345" y="54" font-size="22" transform="rotate(-8 345 54)">hallo</text>
+<text x="725" y="52" font-size="23" transform="rotate(-8 725 52)">ciao</text>
+<text x="65" y="94" font-size="17" transform="rotate(-7 65 94)">maison</text>
+<text x="575" y="94" font-size="20" transform="rotate(-9 575 94)">boek</text>
+<text x="620" y="121" font-size="20" transform="rotate(-12 620 121)">lernen</text>
+<text x="763" y="130" font-size="23" transform="rotate(-9 763 130)">hola</text>
+<text x="88" y="142" font-size="22" transform="rotate(-3 88 142)">salut</text>
+<text x="272" y="140" font-size="24" transform="rotate(-10 272 140)">hello</text>
+<text x="465" y="145" font-size="22" transform="rotate(-8 465 145)">merci</text>
+<text x="620" y="183" font-size="23" transform="rotate(-10 620 183)">yes</text>
+<text x="38" y="232" font-size="23" transform="rotate(-10 38 232)">amigo</text>
+<text x="203" y="203" font-size="19" transform="rotate(-12 203 203)">vriend</text>
+<text x="190" y="267" font-size="22" transform="rotate(-10 190 267)">learn</text>
+<text x="510" y="261" font-size="19" transform="rotate(-12 510 261)">maison</text>
+<text x="703" y="250" font-size="23" transform="rotate(-9 703 250)">woord</text>
+<text x="120" y="299" font-size="18" transform="rotate(-8 120 299)">boek</text>
+<text x="774" y="279" font-size="19" transform="rotate(-10 774 279)">school</text>
+<text x="275" y="323" font-size="22" transform="rotate(-9 275 323)">hola</text>
+<text x="466" y="330" font-size="20" transform="rotate(-10 466 330)">hallo</text>
+<text x="628" y="343" font-size="23" transform="rotate(-10 628 343)">taal</text>
+<text x="152" y="358" font-size="18" transform="rotate(-10 152 358)">lernen</text>
+<text x="65" y="410" font-size="21" transform="rotate(-9 65 410)">hello</text>
+<text x="254" y="399" font-size="21" transform="rotate(-8 254 399)">ciao</text>
+<text x="369" y="425" font-size="21" transform="rotate(-10 369 425)">amigo</text>
+<text x="596" y="415" font-size="20" transform="rotate(-7 596 415)">salut</text>
+<text x="709" y="458" font-size="20" transform="rotate(-10 709 458)">merci</text>
+<text x="20" y="462" font-size="19" transform="rotate(-10 20 462)">maison</text>
+<text x="155" y="465" font-size="19" transform="rotate(-9 155 465)">school</text>
+<text x="507" y="459" font-size="20" transform="rotate(-8 507 459)">taal</text>
+<text x="760" y="469" font-size="20" transform="rotate(-7 760 469)">bonjour</text>
+<text x="540" y="64" font-size="25" transform="rotate(0 540 64)">é</text>
+<text x="402" y="112" font-size="20" transform="rotate(0 402 112)">ß</text>
+<text x="52" y="173" font-size="19" transform="rotate(0 52 173)">ü</text>
+<text x="223" y="159" font-size="22" transform="rotate(0 223 159)">ñ</text>
+<text x="399" y="238" font-size="21" transform="rotate(0 399 238)">é</text>
+<text x="101" y="355" font-size="23" transform="rotate(-8 101 355)">ñ</text>
+<text x="184" y="398" font-size="20" transform="rotate(0 184 398)">ç</text>
+<text x="435" y="378" font-size="20" transform="rotate(0 435 378)">ü</text>
+<text x="759" y="396" font-size="24" transform="rotate(0 759 396)">ë</text>
+<text x="260" y="451" font-size="24" transform="rotate(0 260 451)">ß</text>
+<text x="427" y="31" font-size="20" transform="rotate(8 427 31)">ç</text>
+</g>
+<g fill="none" stroke="#8190b0" stroke-opacity=".26" stroke-width=".8">
+<circle cx="23" cy="18" r="3"/>
+<path d="M157 101h6m-3 -3v6"/>
+<path d="M295 187l4 -6"/>
+<circle cx="434" cy="267" r="2"/>
+<path d="M568 350h6m-3 -3v6"/>
+<path d="M706 436l4 -6"/>
+<circle cx="48" cy="52" r="3"/>
+<path d="M182 135h6m-3 -3v6"/>
+<path d="M320 221l4 -6"/>
+<circle cx="459" cy="301" r="2"/>
+<path d="M593 384h6m-3 -3v6"/>
+<path d="M731 470l4 -6"/>
+<circle cx="73" cy="86" r="3"/>
+<path d="M207 169h6m-3 -3v6"/>
+<path d="M345 255l4 -6"/>
+<circle cx="484" cy="335" r="2"/>
+<path d="M618 418h6m-3 -3v6"/>
+<path d="M756 40l4 -6"/>
+<circle cx="98" cy="120" r="3"/>
+<path d="M232 203h6m-3 -3v6"/>
+<path d="M370 289l4 -6"/>
+<circle cx="509" cy="369" r="2"/>
+<path d="M643 452h6m-3 -3v6"/>
+<path d="M781 74l4 -6"/>
+<circle cx="123" cy="154" r="3"/>
+<path d="M257 237h6m-3 -3v6"/>
+<path d="M395 323l4 -6"/>
+<circle cx="534" cy="403" r="2"/>
+<path d="M668 22h6m-3 -3v6"/>
+<path d="M806 108l4 -6"/>
+<circle cx="148" cy="188" r="3"/>
+<path d="M282 271h6m-3 -3v6"/>
+<path d="M420 357l4 -6"/>
+<circle cx="559" cy="437" r="2"/>
+<path d="M693 56h6m-3 -3v6"/>
+<path d="M34 142l4 -6"/>
+<circle cx="173" cy="222" r="3"/>
+<path d="M307 305h6m-3 -3v6"/>
+<path d="M445 391l4 -6"/>
+<circle cx="584" cy="471" r="2"/>
+<path d="M718 90h6m-3 -3v6"/>
+<path d="M59 176l4 -6"/>
+<circle cx="198" cy="256" r="3"/>
+<path d="M332 339h6m-3 -3v6"/>
+<path d="M470 425l4 -6"/>
+<circle cx="609" cy="41" r="2"/>
+<path d="M743 124h6m-3 -3v6"/>
+<path d="M84 210l4 -6"/>
+<circle cx="223" cy="290" r="3"/>
+<path d="M357 373h6m-3 -3v6"/>
+<path d="M495 459l4 -6"/>
+<circle cx="634" cy="75" r="2"/>
+<path d="M768 158h6m-3 -3v6"/>
+<path d="M109 244l4 -6"/>
+<circle cx="248" cy="324" r="3"/>
+<path d="M382 407h6m-3 -3v6"/>
+<path d="M520 29l4 -6"/>
+<circle cx="659" cy="109" r="2"/>
+<path d="M793 192h6m-3 -3v6"/>
+<path d="M134 278l4 -6"/>
+</g>
+</svg>
