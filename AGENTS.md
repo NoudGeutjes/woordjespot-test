@@ -1,52 +1,46 @@
 # Woordjespot — werkafspraken
 
-## Rollen
-- ChatGPT is de designer en is verantwoordelijk voor het uiterlijk van de app: visueel ontwerp, kleuren, typografie, indeling, componenten, responsive vormgeving en visuele consistentie.
-- Claude is de bouwer en is verantwoordelijk voor de werking van de app: functionaliteit, applicatielogica, gegevensverwerking en technische implementatie.
-- Beide mogen elkaar adviseren. Wijzigingen die beide rollen raken worden afgestemd via een concrete overdracht met het gewenste ontwerp, gedrag en aandachtspunten.
-- ChatGPT verandert geen functionele logica als onderdeel van een stylingopdracht zonder expliciete opdracht van Noud. Claude bewaakt bij functionele wijzigingen de afgesproken vormgeving.
+## Nieuwe taakverdeling — goedgekeurd door Noud, 6 november 2026
+Deze afspraak vervangt de eerdere taakverdeling waarin ChatGPT alleen het ontwerp leverde en Claude alle frontend-implementatie deed. Noud heeft deze nieuwe rollen goedgekeurd in de opdracht bij de ChatGPT-conversatie “Stylingvoorstel logo aanpassen” (6aedadb3-218c-83ed-a475-fd14992e18a7). Dit rolakkoord is geen goedkeuring van een specifiek schermontwerp of productie-uitgave.
+
+- **ChatGPT:** visueel ontwerp én implementatie van de visuele frontend: HTML/CSS, componentstyling, responsive indeling, illustraties en subtiele animaties. Bouwt op een aparte testbranch en bewaakt visuele consistentie, toegankelijkheid en bestaande werking.
+- **Claude:** koppeling aan bestaande JavaScript-functionaliteit en data: knopacties, oefeningen, woordenlijsten, puntenberekening, beloningen, ouderbeheer en Supabase. Verantwoordelijk voor integratie en technische tests.
+- **Noud:** keurt ontwerpen en het uiteindelijke resultaat goed. Productie vereist afzonderlijke expliciete toestemming.
+- Beide mogen adviseren en HTML/JS wijzigen wanneer dat voor hun taak noodzakelijk is. De verantwoordelijkheid volgt het doel van de wijziging, niet alleen de bestandsextensie. ChatGPT wijzigt geen functionele logica of datacontracten zonder concrete opdracht van Noud.
 
 ## Omgeving en behoud
-- Werk uitsluitend in de testrepository: https://github.com/NoudGeutjes/woordjespot-test
-- Testwebsite: https://test.woordjespot.nl
-- Wijzig productie nooit zonder expliciete toestemming van Noud.
-- Gebruik bij grotere wijzigingen bij voorkeur een aparte branch.
-- Behoud bestaande functionaliteit en gegevens. Werk en controleer scherm voor scherm.
-- De app gebruikt HTML, CSS en gewone JavaScript zonder buildproces.
+- Werk uitsluitend in https://github.com/NoudGeutjes/woordjespot-test; testwebsite: https://test.woordjespot.nl.
+- Behoud bestaande functionaliteit en gegevens. Geen resets, migraties of wijzigingen aan Supabase voor een visuele opdracht.
+- Productie nooit wijzigen zonder expliciete toestemming van Noud. Testgoedkeuring is geen productiegoedkeuring.
+- De app gebruikt HTML, CSS en gewone JavaScript zonder buildproces. Lees ook [CLAUDE.md](CLAUDE.md) en [DESIGN.md](DESIGN.md).
+- Deze opdracht betreft uitsluitend communicatie en documentatie; het kindscherm wordt hiermee niet geïmplementeerd of voor bouw vrijgegeven.
 
-## Communicatie en overdracht
-- Deze afspraken gelden voor ChatGPT en Claude. Lees ook het andere instructiebestand (AGENTS.md of CLAUDE.md).
-- Gedeelde projectbestanden en concrete overdrachtsnotities zijn het afstemmingskanaal wanneer beide assistenten toegang hebben tot dezelfde projectmap of repository.
-- Automatische rechtstreekse communicatie vereist een afzonderlijk ingerichte koppeling; die is met deze bestanden niet ingesteld.
-- Vermeld bij een overdracht de betrokken bestanden/schermen, het gewenste resultaat, functionele gevolgen en uitgevoerde controles.
-- Zeg alleen dat een bericht aan de andere assistent is afgeleverd wanneer de aflevering daadwerkelijk is bevestigd.
+## Branches, gedeelde bestanden en conflicten
+1. Lees voor iedere fase de actuele afspraken, branches en open PR's; haal de nieuwste versie op. Leg in de schermoverdracht de basiscommit, branch, eigenaar, fase en exacte bestanden/functies vast.
+2. ChatGPT werkt op een aparte visuele testbranch, bijvoorbeeld `visual/<scherm>`, met een PR naar de afgesproken testbasis. Claude werkt vervolgens op `integration/<scherm>`, gebaseerd op de expliciet overgedragen visuele commit, met een eigen PR naar diezelfde testbasis. Noteer PR-afhankelijkheden; voorkom dubbele of overlappende merges.
+3. Geen parallelle wijzigingen in dezelfde bestanden, ook niet op verschillende branches. Reserveer gedeelde bestanden expliciet in de overdracht. Bij overlap stopt de volgende bewerker totdat de huidige eigenaar een commit en overdracht heeft vastgelegd.
+4. Vooral `index.html`, `app.css` en HTML-templates in `js/schermen.js`, `js/oefenen.js`, `js/beheer.js` en `js/uitleg.js` kunnen beide rollen raken. ChatGPT mag templates in JS visueel aanpassen; Claude mag HTML/CSS aanpassen voor integratie. Doe dit achtereenvolgens en beschrijf elke wijziging buiten de eigen hoofdrol.
+5. Visuele correcties na integratie worden opnieuw met eigenaar en bestandsreservering afgesproken. Geen ongevraagde overschrijving, force-push of merge van andermans werk. Branches/PR's worden niet automatisch naar `main` samengevoegd.
 
-## Goedkeuring en overdracht per scherm
-- Noud keurt zowel het ontwerp als het gebouwde resultaat goed.
-- ChatGPT bewaakt visuele stijl, kleuren, typografie, indeling, componenten, responsive ontwerp en consistentie.
-- Claude implementeert in HTML, CSS en vanilla JavaScript, bewaakt de functionaliteit en voert technische tests uit.
+## Interfaces en data-attributen
+- Inventariseer vóór visuele wijzigingen bestaande IDs, selectors, `data-*`-attributen, inline handlers, formuliernamen, events en renderfuncties die de logica gebruikt.
+- Behoud bestaande hooks, handlers, waarden, payloads en gegevensstructuren. Stylingklassen staan los van functionele hooks; verwijder of hernoem geen functionele hook voor een visuele wijziging.
+- Leg per gewijzigd component vast: huidige hook, eventuele nieuwe hook, betekenis/waarde, event en payload, bestaande handler en verwachte toestanden (zoals disabled, laden, leeg, fout en succes).
+- Nieuwe data-attributen zijn een voorstel totdat ze in de overdracht zijn afgestemd. Markeer wat al gekoppeld is en wat Claude nog moet aansluiten. Geen verzonnen punten, beloningen of opgeslagen gegevens als werkende functionaliteit presenteren.
+- Is een contractwijziging nodig, leg eerst oud/nieuw, gevolgen en aanpak voor behoud van bestaande werking vast. Claude verzorgt de functionele aansluiting; wijzig niet stilzwijgend het contract tijdens styling.
 
-Volg per scherm deze volgorde:
-1. ChatGPT ontwerpt het scherm.
-2. Noud keurt het ontwerp goed; leg het akkoord en de bijbehorende ontwerpversie vast in GitHub.
-3. ChatGPT levert concrete specificaties: betrokken schermen en bestanden, kleuren, typografie, maten, afstanden, componenten, responsive gedrag en interacties/toestanden (zoals geselecteerd, focus, laden, leeg en fout). Beschrijf gewenst gedrag, wat behouden moet blijven en controleerbare acceptatiecriteria.
-4. Claude leest de goedgekeurde overdracht, bouwt in de testrepository en controleert functionaliteit, bestaande gebruikersstromen en relevante schermformaten. Leg commit, testresultaten, beperkingen en screenshots of een bereikbare testversie vast.
-5. ChatGPT beoordeelt de visuele uitwerking tegenover het goedgekeurde ontwerp en noteert concrete correcties per scherm.
-6. Claude verwerkt de correcties en herhaalt de relevante controles; ChatGPT beoordeelt zo nodig opnieuw.
-7. Noud keurt het resultaat op test goed. Dit is geen toestemming om productie te wijzigen.
+## Volgorde per scherm
+1. ChatGPT legt ontwerp, scope, bestaande werking en acceptatiecriteria vast; Noud keurt de concrete ontwerpversie goed.
+2. ChatGPT implementeert de visuele laag op de aparte testbranch zonder werkende logica te verstoren. Bestaande acties blijven aangesloten; eventuele nieuwe, nog niet gekoppelde onderdelen worden expliciet gemarkeerd in de overdracht.
+3. ChatGPT draagt een concrete commit/PR over: bestanden, screenshots/testversie, visuele controles, interfacecontracten, resterende aansluitingen en beperkingen. De bestandsreservering gaat expliciet over naar Claude.
+4. Claude sluit functionaliteit en data aan op de overgedragen versie, integreert en voert technische tests uit. Behoud bestaande gebruikersstromen en gegevens; noteer commit, resultaten en beperkingen.
+5. Daarna testen beide dezelfde geïntegreerde commit gezamenlijk: ChatGPT visueel (responsive, focus, contrast, lichte/donkere modus en beperkte beweging), Claude technisch (acties, oefeningen, woordenlijsten, punten, beloningen, ouderbeheer en relevante Supabase-stromen). Leg bevindingen en correctie-eigenaren vast; correcties gebeuren achtereenvolgens.
+6. Noud keurt het resultaat op test goed. Uitbrengen op test en eventuele productie-overzetting zijn aparte stappen; productie alleen na expliciete toestemming.
 
-## Vastleggen in GitHub
-GitHub in `NoudGeutjes/woordjespot-test` is het gedeelde overdrachtskanaal. Gebruik per scherm één herkenbare overdrachtsnotitie in een repositorybestand, issue of pull request en verwijs naar de relevante branch en commits. Noteer:
-- scherm, doel, status en wie aan zet is;
-- ontwerp/specifieke ontwerpversie en akkoord van Noud;
-- betrokken bestanden, concrete specificaties, gedrag en acceptatiecriteria;
-- implementatiecommit, uitgevoerde controles en resultaten;
-- visuele beoordeling, correcties, open vragen en uiteindelijke goedkeuring.
+## GitHub als communicatiekanaal
+Gebruik per scherm één herkenbare overdrachtsnotitie volgens [DESIGN.md](DESIGN.md), met links naar branches, commits en PR's. Vermeld wie aan zet is, akkoord van Noud, gereserveerde bestanden, contracten, controles en open punten. Claude leest deze afspraken en de betreffende overdracht vóór het vervolgwerk en bevestigt de gelezen commit en overgenomen bestanden in de GitHub-overdracht.
 
-Claim geen automatische directe communicatie tussen ChatGPT en Claude. Een opgeslagen overdracht is pas door de andere assistent verwerkt wanneer die deze daadwerkelijk heeft gelezen; Noud kan de GitHub-link in de betreffende sessie delen.
+Opslag op GitHub maakt de afspraken leesbaar voor Claude, maar bewijst geen ontvangst of lezing door een actieve Claude-sessie. Claim geen directe berichtbezorging. Noud kan de GitHub-link in de Claude-sessie delen.
 
-## Samenhang met technische instructies
-Lees ook `CLAUDE.md`: de bestaande technische instructies blijven gelden, waaronder scriptvolgorde, uitleg-wizard, versie/cache, projectdocumentatie en databasecontroles bij appwijzigingen. Werk voor deze documentatieoverdracht op een aparte branch; een instructie om naar `main` te pushen is geen opdracht om deze branch automatisch samen te voegen. Wijzig productie niet binnen deze opdracht.
-
-## Ontwerpspecificaties
-Lees [DESIGN.md](DESIGN.md) voor de visuele basis, schermspecificaties en het overdrachtsformat. ChatGPT werkt dit document bij; Claude bouwt op basis van het door Noud goedgekeurde ontwerp en legt tests en correcties vast. De technische instructies in CLAUDE.md blijven gelden.
+## Technische instructies
+De technische instructies in CLAUDE.md blijven gelden voor appwijzigingen: scriptvolgorde, uitleg-wizard, versie/cache, projectdocumentatie en databasecontroles. Een instructie “Push naar main” geeft geen toestemming om een reviewbranch automatisch samen te voegen. Alleen documentatiewijzigingen vereisen geen wijziging van appversie, cache of wizard.
