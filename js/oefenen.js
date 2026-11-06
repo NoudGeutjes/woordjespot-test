@@ -174,15 +174,16 @@ function viewPractice() {
     const keys = q.dir === "nl2vt" ? L.keys : [];
     body = `<div class="qword">${esc(prompt)}</div>
       <form data-form="type" class="stack" autocomplete="off">
-        <input id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Typ in het ${esc(toLang)}" ${P.state === "answered" ? "disabled" : ""} value="${esc(P.fb?.given || "")}">
+        <input id="ans" aria-label="Jouw vertaling" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Typ in het ${esc(toLang)}" ${P.state === "answered" ? "disabled" : ""} value="${esc(P.fb?.given || "")}">
         ${keys.length && P.state === "ask" ? `<div class="keys">${keys.map(c => `<button type="button" data-act="key" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
         ${P.state === "ask" ? `<div class="hintrow"><button type="button" class="btn-ghost" data-act="hint" ${P.hint ? "disabled" : ""}>${P.hint ? `Hint: ${esc(hintText(ans))}` : "Hint"}</button><button class="btn-primary" type="submit">Check</button></div>` : ""}
       </form>`;
   }
-  const fb = P.fb ? `<div class="fb ${P.fb.kind} pop">${esc(P.fb.msg)} <span class="pts-pop">${P.fb.delta > 0 ? "+" + P.fb.delta : P.fb.delta < 0 ? P.fb.delta : ""}</span>
+  const fb = P.fb ? `<div class="fb ${P.fb.kind} pop" role="status">${esc(P.fb.msg)} <span class="pts-pop">${P.fb.delta > 0 ? "+" + P.fb.delta : P.fb.delta < 0 ? P.fb.delta : ""}</span>
       ${P.fb.kind !== "ok" ? `<span class="ans">Het juiste antwoord: <b>${esc(ans)}</b></span>` : ""}
       ${P.fb.notes.map(n => `<span class="ans">${esc(n)}</span>`).join("")}</div>` : "";
-  return `<div ${kidStyle(k)} class="stack-lg">
+  return `<div ${kidStyle(k)} class="stack-lg practice-screen">
+    <div class="practice-heading"><span class="label">${P.mode === "flash" ? "Flitsen" : P.mode === "mc" ? "Kiezen" : "Typen"}</span><p>Een woordje dichter bij je beloning.</p></div>
     <div class="ptop"><button class="btn-ghost btn-sm" data-act="quit" aria-label="Stoppen">✕</button><div class="bar"><i style="width:${pct(P.i + (P.state === "answered" ? 1 : 0), P.queue.length)}%"></i></div><span class="num small">${P.i + 1}/${P.queue.length}</span>${P.streak >= 2 ? `<span class="streak">🔥${P.streak}</span>` : ""}<span class="num pts-chip">${P.pts > 0 ? "+" : ""}${P.pts}</span></div>
     <div class="qcard">
       ${q.again ? `<div class="again small">🔁 Nog een keer: deze ging net fout</div>` : ""}
@@ -196,14 +197,13 @@ function viewDone() {
   const P = S.practice, k = kidById(S.kidId), p = prog(k.id);
   const remaining = Math.max(0, k.goal - p.points), score = P.firstGood / P.n;
   const title = score === 1 ? "Foutloos!" : score >= .7 ? "Goed gedaan!" : "Lekker geoefend!";
-  return `<div ${kidStyle(k)} class="stack-lg">${topBar("", "kid")}
-    <div class="card stack done-card">
-      <h1>${title}</h1>
-      <div><span class="num bigpts done-pts">${P.pts > 0 ? "+" : ""}${P.pts}</span> <span class="muted">punten</span></div>
-      <p>${P.firstGood} van de ${P.n} goed${P.fixed ? ` · ${P.fixed} ${P.fixed === 1 ? "fout woord" : "foute woorden"} bij de herhaling alsnog goed` : ""}${P.best >= 3 ? ` · langste reeks ${P.best}` : ""}${P.mastered ? ` · ${P.mastered} ${P.mastered === 1 ? "woord" : "woorden"} nu gekend` : ""}</p>
-      <div class="bar"><i style="width:${pct(p.points, k.goal)}%"></i></div>
-      <p class="small">${remaining ? `Nog ${remaining} punten tot ${esc(k.prize)}` : "Je pot is vol! Claim je prijs."}</p>
+  return `<div ${kidStyle(k)} class="stack-lg done-screen">${visualTopBar("", "kid")}
+    <div class="done-heading"><span class="done-star" aria-hidden="true">✦</span><h1>${title}</h1><p>Weer een rondje voor je pot.</p></div>
+    <div class="card stack done-card"><p class="label">Dit in de pot erbij gestopt</p><div><span class="num bigpts done-pts">${P.pts > 0 ? "+" : ""}${P.pts}</span> <span class="muted">punten</span></div>
+      <div class="done-stats"><div><b class="num">${P.firstGood}/${P.n}</b><span>meteen goed</span></div><div><b class="num">${P.fixed}</b><span>bij herhaling goed</span></div></div>
+      ${P.best >= 3 ? `<p class="small">🔥 Langste reeks: ${P.best} goed op rij</p>` : ""}${P.mastered ? `<p class="small">${P.mastered} ${P.mastered === 1 ? "woord" : "woorden"} nu gekend</p>` : ""}
     </div>
-    <div class="grid2"><button class="btn-ghost" data-act="kid">Terug</button><button class="btn-primary" data-act="start">Nog een rondje</button></div>
+    <section class="card done-pot"><div aria-hidden="true">${playfulJar(k.goal > 0 ? p.points/k.goal : 0)}</div><div class="stack"><span class="label">Jouw pot</span><h2>${p.points} punten</h2>${k.goal > 0 ? `<div class="bar"><i style="width:${pct(p.points,k.goal)}%"></i></div><p class="small">${remaining ? `Nog ${remaining} punten tot ${esc(k.prize || "je beloning")}` : "Je pot is vol! Claim je prijs."}</p>` : '<p class="small">Je ouder kan een spaardoel instellen.</p>'}</div></section>
+    <div class="stack"><button class="btn-primary btn-block btn-lg" data-act="start">Nog een rondje <span aria-hidden="true">→</span></button><button class="btn-ghost btn-block" data-act="kid">Terug naar mijn pot</button></div>
   </div>`;
 }

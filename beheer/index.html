@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Woordjespot beheer</title>
-<meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#171c2d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171c2d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<link rel="stylesheet" href="../app.css?v=30">
+<link rel="stylesheet" href="../app.css?v=39">
 <style>
   .wrap{max-width:880px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -47,7 +47,7 @@
   code{background:var(--soft);padding:1px 5px;border-radius:6px;font-size:.85em;overflow-wrap:anywhere}
 </style>
 </head>
-<body>
+<body class="admin-portal">
 <div class="wrap" id="app"><noscript>Zet JavaScript aan.</noscript></div>
 <script src="../vendor/supabase.js"></script>
 <script>
@@ -90,7 +90,7 @@ function toast(t) {
   const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el);
   setTimeout(() => el.remove(), 2600);
 }
-const brand = `<div class="brand"><div class="logo"><img src="../icons/logo-klein.png" alt="Woordjespot" width="96" height="48"></div><h1 class="top-title">Beheer</h1></div>`;
+const brand = `<div class="brand"><div class="logo"><img src="../icons/logo-klein.png" alt="Woordjespot" width="96" height="48"></div></div><span class="beheer-link">Beheer</span>`;
 
 function viewLogin() {
   return `<div class="top">${brand}</div>
@@ -127,7 +127,7 @@ function viewMain() {
   const unconf = accs.filter(a => !a.confirmed).length, off = fams.filter(f => f.disabled).length;
   return `<div class="top">${brand}<div class="row" style="flex-wrap:nowrap"><button class="btn-ghost btn-sm" data-act="refresh">Vernieuwen</button><button class="btn-ghost btn-sm" data-act="logout">Uitloggen</button></div></div>
   <div class="stack-lg">
-    <div class="stats">
+    <div class="page-heading"><h1>Alles in één overzicht.</h1><p class="muted">Gezinnen, accounts en meldingen van Woordjespot.</p></div><div class="stats">
       <div class="stat"><span class="num">${fams.length}</span><span class="small muted">gezinnen</span></div>
       <div class="stat"><span class="num">${accs.length}</span><span class="small muted">ouderaccounts</span></div>
       <div class="stat"><span class="num">${active}</span><span class="small muted">actief deze week</span></div>

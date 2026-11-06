@@ -72,3 +72,6 @@ Concrete specificatie, bestandsvrijgave, controles en technische opdracht voor a
 
 ## Vaste taalachtergrond en neon-diepte — v33
 Op verzoek van Noud op test: vast donkerblauw woordpatroon en subtiele kaartdiepte, met behoud van de bestaande indeling. Specificatie, autorisatie, controles en vrijgave: [taalachtergrond-v33.md](docs/taalachtergrond-v33.md).
+
+## Goedgekeurde schermen gebouwd — v39
+Appimplementatie, bestandsvrijgave, controles en open tests: [visuele-schermen-v39.md](docs/visuele-schermen-v39.md). Ontwerpbronnen en akkoorden staan in PR #14. Visuele implementatie gereed voor opeenvolgende integratie/technische controle door Claude; mobiele browsercontrole en resultaatakkoord nog open. Geen merge of productie-uitrol.
