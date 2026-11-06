@@ -233,3 +233,6 @@ details summary{cursor:pointer;font-weight:700}
 
 /* balk bovenaan op de testsite (test.woordjespot.nl) */
 .testbanner { position: sticky; top: 0; z-index: 1000; background: #f59e0b; color: #111; text-align: center; font: 700 13px/1.2 system-ui, sans-serif; padding: 6px 10px; }
+
+/* herhaling van een fout woord in het rondje (sinds versie 28) */
+.again { color: var(--kid); font-weight: 700; margin-bottom: 4px; }

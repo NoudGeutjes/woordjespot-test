@@ -40,7 +40,7 @@ function startPractice() {
   if (!queue.length) { toast("Deze lijst heeft nog geen woorden"); return; }
   let mode = S.sel.mode;
   if (mode === "mc" && all.length < 4) { mode = "type"; toast("Te weinig woorden om te kiezen, we gaan typen"); }
-  S.practice = { lang: S.sel.lang, mode, all, queue, i: 0, pts: 0, good: 0, bad: 0, streak: 0, best: 0, mastered: 0, state: "ask", fb: null, flipped: false, hint: false, capped: false, last: Date.now() };
+  S.practice = { lang: S.sel.lang, mode, all, queue, n: queue.length, retry: [], firstGood: 0, fixed: 0, i: 0, pts: 0, good: 0, bad: 0, streak: 0, best: 0, mastered: 0, state: "ask", fb: null, flipped: false, hint: false, capped: false, last: Date.now() };
   prepQ(); S.view = "practice"; render(); scrollTo(0, 0); focusAnswer();
 }
 function cur() { const P = S.practice, q = P.queue[P.i]; return { q, prompt: q.dir === "nl2vt" ? q.w.nl : q.w.vt, answer: q.dir === "nl2vt" ? q.w.vt : q.w.nl }; }
@@ -124,14 +124,28 @@ function answer(result, given) {
   else if (result === "good") msg = pick(L.good.concat(["Goed zo!", "Knap!"]));
   else msg = pick(["Helaas", "Net niet", "Oeps"]);
   const r = award(kind === "near" ? "near" : kind === "good" ? "good" : "bad");
+  noteRetry(kind !== "bad");
   P.state = "answered"; P.fb = { kind: kind === "good" ? "ok" : kind === "near" ? "near" : "no", msg, delta: r.delta, notes: r.notes, given };
   render();
   if (kind === "good" && !r.notes.length && P.mode === "mc") { clearTimeout(P.t); P.t = setTimeout(() => { if (S.practice === P && P.state === "answered") next(); }, 1100); }
   else document.querySelector('[data-act="next"]')?.focus();
 }
+/* Foute woorden herhalen (sinds versie 28): een woord dat fout gaat (of "Wist ik nog niet" bij Flitsen)
+   komt aan het eind van het rondje nog een keer terug, in dezelfde richting. Gaat het dan weer fout,
+   dan nog één keer: hooguit RETRY_MAX keer extra per woord, zodat een rondje nooit eindeloos doorgaat.
+   Bijna goed telt als goed. Het eindscherm telt alleen de eerste poging (firstGood van n). */
+const RETRY_MAX = 2;
+function noteRetry(ok) {
+  const P = S.practice, q = P.queue[P.i];
+  if (!q.again && ok) P.firstGood++;
+  if (q.again && ok) P.fixed++;
+  if (!ok && (q.again || 0) < RETRY_MAX) P.retry.push({ w: q.w, dir: q.dir, again: (q.again || 0) + 1 });
+}
+const retryNext = P => P.i + 1 >= P.queue.length && P.retry.length > 0;
 function next() {
   const P = S.practice; clearTimeout(P.t);
-  if (P.i + 1 >= P.queue.length) { S.view = "done"; render(); celebrate(P.good >= P.queue.length * 0.7 ? 140 : 60); return; }
+  if (retryNext(P)) { P.queue.push(...shuffle(P.retry)); P.retry = []; }
+  if (P.i + 1 >= P.queue.length) { S.view = "done"; render(); celebrate(P.firstGood >= P.n * 0.7 ? 140 : 60); return; }
   P.i++; prepQ(); render(); focusAnswer();
 }
 function hintText(ans) {
@@ -171,21 +185,22 @@ function viewPractice() {
   return `<div ${kidStyle(k)} class="stack-lg">
     <div class="ptop"><button class="btn-ghost btn-sm" data-act="quit" aria-label="Stoppen">✕</button><div class="bar"><i style="width:${pct(P.i + (P.state === "answered" ? 1 : 0), P.queue.length)}%"></i></div><span class="num small">${P.i + 1}/${P.queue.length}</span>${P.streak >= 2 ? `<span class="streak">🔥${P.streak}</span>` : ""}<span class="num pts-chip">${P.pts > 0 ? "+" : ""}${P.pts}</span></div>
     <div class="qcard">
+      ${q.again ? `<div class="again small">🔁 Nog een keer: deze ging net fout</div>` : ""}
       <div class="label">${P.mode === "flash" ? "Weet je het?" : `Vertaal naar het ${esc(toLang)}`}</div>
       ${body}${fb}
-      ${P.state === "answered" ? `<button class="btn-primary btn-block" data-act="next">${P.i + 1 >= P.queue.length ? "Klaar!" : "Volgende"}</button>` : ""}
+      ${P.state === "answered" ? `<button class="btn-primary btn-block" data-act="next">${retryNext(P) ? "Nog even de foute woorden" : P.i + 1 >= P.queue.length ? "Klaar!" : "Volgende"}</button>` : ""}
     </div>
   </div>`;
 }
 function viewDone() {
   const P = S.practice, k = kidById(S.kidId), p = prog(k.id);
-  const remaining = Math.max(0, k.goal - p.points), score = P.good / P.queue.length;
+  const remaining = Math.max(0, k.goal - p.points), score = P.firstGood / P.n;
   const title = score === 1 ? "Foutloos!" : score >= .7 ? "Goed gedaan!" : "Lekker geoefend!";
   return `<div ${kidStyle(k)} class="stack-lg">${topBar("", "kid")}
     <div class="card stack" style="text-align:center">
       <h1>${title}</h1>
       <div><span class="num bigpts" style="color:var(--kid)">${P.pts > 0 ? "+" : ""}${P.pts}</span> <span class="muted">punten</span></div>
-      <p>${P.good} van de ${P.queue.length} goed${P.best >= 3 ? ` · langste reeks ${P.best}` : ""}${P.mastered ? ` · ${P.mastered} ${P.mastered === 1 ? "woord" : "woorden"} nu gekend` : ""}</p>
+      <p>${P.firstGood} van de ${P.n} goed${P.fixed ? ` · ${P.fixed} ${P.fixed === 1 ? "fout woord" : "foute woorden"} bij de herhaling alsnog goed` : ""}${P.best >= 3 ? ` · langste reeks ${P.best}` : ""}${P.mastered ? ` · ${P.mastered} ${P.mastered === 1 ? "woord" : "woorden"} nu gekend` : ""}</p>
       <div class="bar"><i style="width:${pct(p.points, k.goal)}%"></i></div>
       <p class="small">${remaining ? `Nog ${remaining} punten tot ${esc(k.prize)}` : "Je pot is vol! Claim je prijs."}</p>
     </div>
