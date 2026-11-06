@@ -1,3 +1,24 @@
+# Woordjespot — instructies voor Claude
+
+Lees en volg AGENTS.md in deze projectmap. Daarin staan de gezamenlijke werkafspraken.
+
+## Overdracht van Noud aan Claude — 6 november 2026
+Noud heeft de volgende rolverdeling afgesproken:
+- ChatGPT is de designer en gaat over het uiterlijk van de app.
+- Claude is de bouwer en past de werking van de app aan.
+- Beide assistenten mogen elkaar adviseren.
+
+Bewaar bij functionele wijzigingen het afgesproken ontwerp. Geef ontwerpvragen en voorstellen voor visuele wijzigingen mee in een concrete overdracht aan ChatGPT. Werk uitsluitend in de testrepository; productie vereist expliciete toestemming van Noud.
+
+Deze notitie legt de afspraak vast voor je volgende sessie in deze projectmap. Zij betekent niet dat een actieve Claude-sessie automatisch een bericht heeft ontvangen.
+
+## Toepassing van de gezamenlijke afspraken
+Noud keurt ontwerpen en resultaten goed. Volg voor ieder scherm de volledige overdracht in [AGENTS.md](AGENTS.md): ChatGPT ontwerpt, Noud keurt goed, ChatGPT specificeert bestanden en gedrag, Claude bouwt en test op test, ChatGPT beoordeelt de visuele uitwerking en Claude verwerkt correcties. Bouw in HTML/CSS/vanilla JS en behoud functionaliteit en gegevens. Leg overdracht, controles en correcties vast in GitHub; deze bestanden sturen geen automatisch bericht naar een andere assistent.
+
+De bestaande technische instructies hieronder zijn ongewijzigd behouden. De stap “Push naar main” geldt bij het uitbrengen op test, niet als toestemming om een afzonderlijke reviewbranch automatisch samen te voegen. Deze documentatiewijziging blijft op een aparte branch. Productie blijft buiten deze opdracht.
+
+---
+
 # Werkafspraken voor Woordjespot
 
 ## Bij elke aanpassing aan de app
