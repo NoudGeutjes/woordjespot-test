@@ -331,3 +331,59 @@ details summary{cursor:pointer;font-weight:700}
 
 /* balk bovenaan op de testsite (test.woordjespot.nl) */
 .testbanner{position:sticky;top:0;z-index:1000;background:#f59e0b;color:#111;text-align:center;font:700 13px/1.2 system-ui,sans-serif;padding:6px 10px}
+
+/* Playful Tech kindscherm v31 — geïsoleerd van beheer en oefenschermen. */
+body:has(.wrap > .kid-playful){background:#17172B}
+.kid-playful{
+ --bg:#17172B;--card:#fff;--ink:#17172B;--muted:#62657a;
+ --kid:#4263FF!important;--on-kid:#fff;--brand-blue:#4263FF;
+ --hero:#17172B;--hero-muted:#c3caef;--soft:#e9edff;--line:#dce2f4;
+ color:#fff;color-scheme:light;
+}
+.kid-playful .top{color:#fff}
+.kid-playful .top .btn-ghost,.kid-playful .footer .linkbtn{color:#fff;border-color:#6874b5}
+.kid-playful>.stack-lg{gap:24px}
+.kid-playful .playful-hero{
+ grid-template-columns:minmax(0,1fr) 42%;gap:12px;
+ padding:22px 18px;background:linear-gradient(135deg,#262e70,#17172B 75%);
+ border:1px solid #5365c5;box-shadow:inset 0 0 24px #4263ff24,0 12px 30px #08081755;
+ border-radius:28px;
+}
+.playful-jar{width:100%;height:auto;grid-column:2;grid-row:1;filter:drop-shadow(0 0 12px #4263ff66)}
+.playful-hero>.stack-sm{grid-column:1;grid-row:1;min-width:0}
+.kid-playful .hero h2{font-size:1.1rem}
+.playful-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;line-height:1}
+.kid-playful .bigpts{font-size:clamp(2.8rem,10vw,4.5rem);letter-spacing:-.05em;overflow-wrap:anywhere}
+.score-unit{color:#D6F45B;font-family:var(--font-display);font-size:1.35rem;font-weight:800}
+.kid-playful .hero .bar{height:15px;border:1px solid #8b9aff;margin-top:8px}
+.kid-playful .hero .bar>i{background:#D6F45B}
+.kid-playful .hero .between{flex-wrap:wrap;gap:4px}
+.kid-playful .hero .between b{color:#D6F45B}
+.kid-playful .hero-goal{grid-column:1/-1;border-top:1px solid #6576c477;padding-top:14px;display:grid;gap:2px;overflow-wrap:anywhere}
+.kid-playful .hero-goal span{color:#c3caef;font-size:.875rem}
+.kid-playful .hero-goal b{color:#fff;font-family:var(--font-display);font-size:1.4rem}
+.kid-playful section>h3{font-size:1.4rem}
+.kid-playful .card,.kid-playful details{color:#17172B}
+.kid-playful .listpick label{background:#fff;color:#17172B;border:2px solid transparent;border-radius:20px;padding:16px;min-height:72px}
+.kid-playful .listpick label:has(input:checked){background:#fff;border-color:#4263FF;box-shadow:0 0 0 3px #4263ff40}
+.kid-playful .listpick input{accent-color:#4263FF}
+.kid-playful .listpick .meta{color:#525a7b}
+.kid-playful .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kid-playful .mode{background:#fff;color:#17172B;border:2px solid transparent;border-radius:22px;padding:18px;min-height:156px}
+.kid-playful .mode-symbol{font-size:2rem;line-height:1.1;color:#4263FF;font-weight:800}
+.kid-playful .mode em{color:#233fc6;background:#eef1ff}
+.kid-playful .mode[aria-pressed="true"]{background:#4263FF;color:#fff;border-color:#a8d7ff;box-shadow:0 0 0 3px #4263ff44}
+.kid-playful .mode[aria-pressed="true"] span{color:#fff}
+.kid-playful .mode[aria-pressed="true"]::after{top:10px;right:10px;background:#fff;color:#4263FF;border:0}
+.kid-playful .seg{flex-wrap:wrap;color:#17172B}
+.kid-playful .seg button{color:#404a73;min-height:48px}
+.kid-playful .seg button[aria-pressed="true"]{background:#4263FF;color:#fff}
+.kid-playful .sticky-start .btn-primary{background:#D6F45B;color:#17172B;border:2px solid #ecff9d;border-radius:99px;box-shadow:0 5px 24px #d6f45b26;font-size:1.2rem}
+.kid-playful .sticky-start .btn-primary:disabled{opacity:.55}
+.kid-playful :focus-visible{outline:3px solid #4263FF;outline-offset:4px}
+.kid-playful .mode:focus-visible,.kid-playful .top :focus-visible,.kid-playful .sticky-start :focus-visible{outline-color:#D6F45B}
+.kid-playful .listpick label:focus-within{outline:3px solid #D6F45B;outline-offset:3px}
+.kid-playful .others{color:#17172B}
+.kid-playful section>.label{color:#c3caef}
+@media(min-width:760px){.wrap:has(> .kid-playful){max-width:760px;padding-top:28px}.kid-playful .bigpts{font-size:5rem}.playful-jar{max-height:280px}.kid-playful .mode{min-height:150px}}
+@media(max-width:360px){.kid-playful .playful-hero{padding:16px 12px;grid-template-columns:minmax(0,1fr) 36%;gap:8px}.kid-playful .mode{padding:14px}.kid-playful .listpick label{flex-wrap:wrap}.kid-playful .listpick .meta{margin-left:32px}}

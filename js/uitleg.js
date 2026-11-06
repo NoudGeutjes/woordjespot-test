@@ -11,15 +11,15 @@ function tourKid() {
   const k = kidById(S.kidId);
   return k ? { ...k } : { id: "demo", name: "Jij", color: 0, avatar: "🦊", goal: 500, prize: "Een bioscoopkaartje", langs: ["fr"] };
 }
-const demo = (inner, k) => `<div class="tour-demo" aria-hidden="true" ${k ? kidStyle(k) : ""}>${inner}</div>`;
+const demo = (inner, k) => `<div class="tour-demo${S.tour?.track === "kid" ? " kid-playful" : ""}" aria-hidden="true" ${k ? kidStyle(k) : ""}>${inner}</div>`;
 function tourSteps(track) {
   const st = settings(), cap = st.dailyCap, k = tourKid(), L = LANGS[(k.langs || [])[0]] || LANGS.fr;
   const lk = L === LANGS.de ? "de" : L === LANGS.en ? "en" : "fr";
   const ex = { fr: ["de hond", "le chien", "la chatte", "le cheval"], de: ["de hond", "der Hund", "die Katze", "das Pferd"], en: ["de hond", "the dog", "the cat", "the horse"] }[lk];
   const ty = { fr: ["fille", "la fille"], de: ["Mädchen", "das Mädchen"], en: ["girl", "the girl"] }[lk];
   if (track === "kid") return [
-    { t: `Welkom${k.id !== "demo" ? ", " + k.name : ""}!`, d: `Met Woordjespot oefen je je woordjes en spaar je punten. Elke punt valt als pepernoot in jouw spaarpot. Is de pot vol, dan krijg je je prijs.`,
-      v: demo(`<div class="hero">${jarSVG(k, .62)}<div class="stack-sm"><div><span class="num bigpts">310</span> <span class="muted">/ ${k.goal || 500} punten</span></div><div class="bar"><i style="width:62%"></i></div><p class="small">Nog <b>${Math.max(0, (k.goal || 500) - 310)}</b> tot 🎁 <b>${esc(k.prize || "je prijs")}</b></p></div></div>`, k) },
+    { t: `Welkom${k.id !== "demo" ? ", " + k.name : ""}!`, d: `Met Woordjespot oefen je je woordjes en spaar je punten. Je punten vullen jouw glazen Woordjespot met lime letterbolletjes. Bovenaan zie je je echte puntentotaal, je voortgang en de beloning waarvoor je spaart. Is de pot vol, dan krijg je je prijs.`,
+      v: demo(`<div class="hero playful-hero">${playfulJar(.62)}<div class="stack-sm"><div><span class="num bigpts">310</span> <span class="muted">/ ${k.goal || 500} punten</span></div><div class="bar"><i style="width:62%"></i></div><p class="small">Nog <b>${Math.max(0, (k.goal || 500) - 310)}</b> tot 🎁 <b>${esc(k.prize || "je prijs")}</b></p></div></div>`, k) },
     { t: "1. Kies je woorden", d: `Vink aan welke lijsten je wilt oefenen; je mag er ook meer tegelijk kiezen. Het balkje erachter laat zien hoeveel woorden je al <b>kent</b>: een woord ken je als je het 3× achter elkaar goed hebt bij Kiezen of Typen.`,
       v: demo(`<div class="listpick"><label class="tour-hl"><input type="checkbox" checked tabindex="-1"><span>${esc(L.name)} H2 woordenlijst A</span><span class="meta"><span class="minibar"><i style="width:70%"></i></span>14/20</span></label><label><input type="checkbox" tabindex="-1"><span>${esc(L.name)} H1 woordenlijst B</span><span class="meta"><span class="minibar"><i style="width:100%"></i></span>18/18</span></label></div>`, k) },
     { t: "2. Kies hoe je oefent", d: `<b>Flitsen</b> (2 pt): je ziet het woord, bedenkt het antwoord en draait de kaart om. Eerlijk zeggen of je het wist! Flitsen is om op te warmen: het telt niet mee voor bonussen en gekende woorden.<br><b>Kiezen</b> (5 pt): kies uit 4 antwoorden. Fout kost 1 punt.<br><b>Typen</b> (10 pt): typ het woord zelf. Bijna goed geeft 6, fout kost 2. Je punten gaan nooit onder nul.`,
