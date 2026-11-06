@@ -1,7 +1,7 @@
 /* Woordjespot service worker: app werkt als 'echte' app op het beginscherm.
    Altijd eerst het netwerk (zodat updates direct binnenkomen), cache alleen als reserve. */
-const CACHE = "woordjespot-v31";
-const SHELL = ["./", "index.html", "app.css?v=31", "js/basis.js?v=31", "js/uitleg.js?v=31", "js/schermen.js?v=31", "js/oefenen.js?v=31", "js/beheer.js?v=31", "js/acties.js?v=31", "app.js?v=31", "vendor/supabase.js", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.png", "icons/logo-klein.png"];
+const CACHE = "woordjespot-v32";
+const SHELL = ["./", "index.html", "app.css?v=32", "js/basis.js?v=32", "js/uitleg.js?v=32", "js/schermen.js?v=32", "js/oefenen.js?v=32", "js/beheer.js?v=32", "js/acties.js?v=32", "app.js?v=32", "vendor/supabase.js", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.png", "icons/logo-klein.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

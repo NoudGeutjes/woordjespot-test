@@ -14,16 +14,17 @@ function tourKid() {
 const demo = (inner, k) => `<div class="tour-demo${S.tour?.track === "kid" ? " kid-playful" : ""}" aria-hidden="true" ${k ? kidStyle(k) : ""}>${inner}</div>`;
 function tourSteps(track) {
   const st = settings(), cap = st.dailyCap, k = tourKid(), L = LANGS[(k.langs || [])[0]] || LANGS.fr;
+  const demoGoal = k.goal > 0 ? k.goal : 500, demoPoints = Math.round(demoGoal * .62);
   const lk = L === LANGS.de ? "de" : L === LANGS.en ? "en" : "fr";
   const ex = { fr: ["de hond", "le chien", "la chatte", "le cheval"], de: ["de hond", "der Hund", "die Katze", "das Pferd"], en: ["de hond", "the dog", "the cat", "the horse"] }[lk];
   const ty = { fr: ["fille", "la fille"], de: ["Mädchen", "das Mädchen"], en: ["girl", "the girl"] }[lk];
   if (track === "kid") return [
     { t: `Welkom${k.id !== "demo" ? ", " + k.name : ""}!`, d: `Met Woordjespot oefen je je woordjes en spaar je punten. Je punten vullen jouw glazen Woordjespot met lime letterbolletjes. Bovenaan zie je je echte puntentotaal, je voortgang en de beloning waarvoor je spaart. Is de pot vol, dan krijg je je prijs.`,
-      v: demo(`<div class="hero playful-hero">${playfulJar(.62)}<div class="stack-sm"><div class="playful-score"><span class="num bigpts">310</span> <span class="score-unit">punten</span></div><p class="small muted">Nog ${Math.max(0, (k.goal || 500) - 310)} punten tot je beloning!</p><div class="bar"><i style="width:62%"></i></div><div class="row between small muted"><span>310 / ${k.goal || 500} punten</span><b>62% gevuld</b></div></div><p class="hero-goal"><span>Je spaart voor</span><b>${esc(k.prize || "je prijs")}</b></p></div>`, k) },
-    { t: "1. Kies je woorden", d: `Vink aan welke lijsten je wilt oefenen; je mag er ook meer tegelijk kiezen. Het balkje erachter laat zien hoeveel woorden je al <b>kent</b>: een woord ken je als je het 3× achter elkaar goed hebt bij Kiezen of Typen.`,
-      v: demo(`<div class="listpick"><label class="tour-hl"><input type="checkbox" checked tabindex="-1"><span>${esc(L.name)} H2 woordenlijst A</span><span class="meta"><span class="minibar"><i style="width:70%"></i></span>14/20</span></label><label><input type="checkbox" tabindex="-1"><span>${esc(L.name)} H1 woordenlijst B</span><span class="meta"><span class="minibar"><i style="width:100%"></i></span>18/18</span></label></div>`, k) },
+      v: demo(`<div class="hero playful-hero">${playfulJar(.62)}<div class="stack-sm"><div class="playful-score"><span class="num bigpts">${demoPoints}</span> <span class="score-unit">punten</span></div><p class="small muted">Nog ${demoGoal - demoPoints} punten tot je beloning!</p><div class="bar"><i style="width:62%"></i></div><div class="row between small muted"><span>${demoPoints} / ${demoGoal} punten</span><b>62% gevuld</b></div></div><p class="hero-goal"><span>Je spaart voor</span><b>${esc(k.prize || "je prijs")}</b></p></div>`, k) },
+    { t: "1. Kies je woorden", d: `Vink aan welke lijsten je wilt oefenen; je mag er ook meer tegelijk kiezen. Onder de lijstnaam zie je hoeveel woorden je al <b>kent</b>: een woord ken je als je het 3× achter elkaar goed hebt bij Kiezen of Typen.`,
+      v: demo(`<div class="listpick"><label class="tour-hl"><input type="checkbox" checked tabindex="-1"><span class="lp-title">${esc(L.name)} H2 woordenlijst A</span><span class="meta"><span class="minibar"><i style="width:70%"></i></span>14 van 20 gekend</span></label><label><input type="checkbox" tabindex="-1"><span class="lp-title">${esc(L.name)} H1 woordenlijst B</span><span class="meta"><span class="minibar"><i style="width:100%"></i></span>18 van 18 gekend</span></label></div>`, k) },
     { t: "2. Kies hoe je oefent", d: `<b>Flitsen</b> (2 pt): je ziet het woord, bedenkt het antwoord en draait de kaart om. Eerlijk zeggen of je het wist! Flitsen is om op te warmen: het telt niet mee voor bonussen en gekende woorden.<br><b>Kiezen</b> (5 pt): kies uit 4 antwoorden. Fout kost 1 punt.<br><b>Typen</b> (10 pt): typ het woord zelf. Bijna goed geeft 6, fout kost 2. Je punten gaan nooit onder nul.`,
-      v: demo(`<div class="modes"><div class="mode"><em>2 pt</em><b>Flitsen</b><span>opwarmen</span></div><div class="mode"><em>5 pt</em><b>Kiezen</b><span>4 opties</span></div><div class="mode tour-hl" aria-pressed="true"><em>10 pt</em><b>Typen</b><span>echt kennen</span></div></div>`, k) },
+      v: demo(`<div class="modes"><div class="mode"><span class="mode-symbol">▱ A</span><span class="mode-copy"><b>Flitsen</b><span>opwarmen</span></span><em>2 pt</em></div><div class="mode"><span class="mode-symbol">☷</span><span class="mode-copy"><b>Kiezen</b><span>4 opties</span></span><em>5 pt</em></div><div class="mode tour-hl" aria-pressed="true"><span class="mode-symbol">⌨</span><span class="mode-copy"><b>Typen</b><span>echt kennen</span></span><em>10 pt</em></div></div>`, k) },
     { t: "3. Kies de richting", d: `Vertaal je van het Nederlands naar het ${esc(L.name)}, andersom, of door elkaar? Voor een toets is <b>NL → ${esc(L.code)}</b> met Typen het beste: dat is het moeilijkst en levert de meeste punten op.`,
       v: demo(`<div class="seg"><button tabindex="-1" class="tour-hl" aria-pressed="true">NL → ${esc(L.code)}</button><button tabindex="-1">${esc(L.code)} → NL</button><button tabindex="-1">Door elkaar</button></div>`, k) },
     { t: "4. Een vraag beantwoorden", d: `Bovenaan zie je hoe ver je bent, je reeks 🔥 en je punten van dit rondje. Bij Kiezen tik je op een antwoord; groen is goed, rood is fout en dan zie je meteen het juiste antwoord. 🔁 Had je een woord <b>fout</b> (of tikte je bij Flitsen "Wist ik nog niet")? Dan komt het aan het eind van het rondje <b>nog een keer terug</b>, zodat je het meteen nog eens oefent.`,
@@ -78,12 +79,16 @@ function tourHtml() {
   const steps = tourSteps(T.track), s = steps[T.i], last = T.i === steps.length - 1;
   const other = T.track === "parent" ? "kid" : isParent() || !S.member ? "parent" : null;
   return `<div class="overlay" data-act="tour-bg"><div class="modal tour pop" role="dialog" aria-modal="true" aria-labelledby="tour-t">
-    <div class="row between"><span class="label">${T.track === "kid" ? "Uitleg voor kinderen" : "Uitleg voor ouders"} · ${T.i + 1}/${steps.length}</span><button class="btn-ghost btn-sm" data-act="tour-close" aria-label="Uitleg sluiten">✕</button></div>
-    <div class="tour-stage">${s.v}</div>
-    <h2 id="tour-t">${esc(s.t)}</h2>
-    <p class="tour-text">${s.d}</p>
+    <div class="tour-header row between"><span class="label">${T.track === "kid" ? "Uitleg voor kinderen" : "Uitleg voor ouders"} · ${T.i + 1}/${steps.length}</span><button class="btn-ghost btn-sm" data-act="tour-close" aria-label="Uitleg sluiten">✕</button></div>
+    <div class="tour-body" tabindex="0" role="region" aria-labelledby="tour-t">
+      <h2 id="tour-t">${esc(s.t)}</h2>
+      <p class="tour-text">${s.d}</p>
+      <div class="tour-stage">${s.v}</div>
+    </div>
+    <div class="tour-footer">
     <div class="tour-dots" aria-label="Stappen">${steps.map((_, i) => `<button data-act="tour-go" data-i="${i}" aria-label="Stap ${i + 1}" aria-current="${i === T.i}"></button>`).join("")}</div>
     <div class="grid2 tour-nav"><button class="btn-ghost" data-act="tour-prev" ${T.i === 0 ? "disabled" : ""}>← Vorige</button><button class="btn-primary" data-act="tour-next">${last ? "Klaar" : "Volgende →"}</button></div>
     ${last && other ? `<button class="linkbtn" data-act="tour-open" data-v="${other}">${other === "kid" ? "Bekijk ook de uitleg voor kinderen" : "Bekijk de uitleg voor ouders"}</button>` : ""}
+    </div>
   </div></div>`;
 }
