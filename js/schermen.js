@@ -11,6 +11,21 @@ function visualTopBar(title, back) {
   return `<header class="top visual-top">${back ? `<button class="btn-ghost btn-sm" data-act="${back}">← Terug</button>` : ''}<div class="brand">${brandMark(false, "div")}</div><div class="top-actions">${help}${isParent() && (S.view === "home" || parentView) ? '<button class="beheer-link" data-act="open-parent">Beheer</button>' : ''}</div></header>${title && title !== "Beheer" ? `<h1 class="page-title">${esc(title)}</h1>` : ''}`;
 }
 
+
+/* Decoratieve vlag; gebruikt LANGS.flag en laat tekst/keuzewaarden intact. */
+function vakVlag(code) {
+  const flag = code === "nl" ? "🇳🇱" : LANGS[code]?.flag;
+  const shapes = {
+    "🇫🇷": '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002654" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/>',
+    "🇩🇪": '<path fill="#ffce00" d="M0 0h30v20H0z"/><path fill="#000" d="M0 0h30v6.67H0z"/><path fill="#d00" d="M0 6.67h30v6.66H0z"/>',
+    "🇬🇧": '<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',
+    "🇪🇸": '<path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/>',
+    "🇳🇱": '<path fill="#21468b" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 0h30v13.33H0z"/><path fill="#ae1c28" d="M0 0h30v6.67H0z"/>',
+    "🏛️": '<path fill="#e4e7ed" d="M0 0h30v20H0z"/><path fill="#33466c" d="m15 2 12 5v2H3V7zM4 16h22v2H4zM6 10h3v5H6zm7.5 0h3v5h-3zm7.5 0h3v5h-3z"/>'
+  };
+  return shapes[flag] ? `<svg class="vak-vlag" viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" focusable="false">${shapes[flag]}</svg>` : "";
+}
+
 /* ---------- schermen: welkom, inloggen, aansluiten ---------- */
 function viewWelcome() {
   return `<section class="access-welcome stack-lg">
@@ -64,7 +79,7 @@ function viewHome() {
       <div class="kc-body">
         <div class="row between"><h2>${esc(k.name)}</h2><span class="small kc-pts"><span class="num">${p.points}</span><span class="muted"> / ${k.goal}</span></span></div>
         <div class="bar"><i style="width:${pct(p.points, k.goal)}%"></i></div>
-        <div class="row between small"><span class="muted kc-prize">🎁 ${esc(k.prize || "nog niet gekozen")}</span><span class="tags">${(k.langs || []).map(l => `<span class="tag">${esc(LANGS[l]?.code || l)}</span>`).join("")}</span></div>
+        <div class="row between small"><span class="muted kc-prize">🎁 ${esc(k.prize || "nog niet gekozen")}</span><span class="tags">${(k.langs || []).map(l => `<span class="tag">${vakVlag(l)}${esc(LANGS[l]?.code || l)}</span>`).join("")}</span></div>
       </div>${locked ? "" : `<span class="kc-go" aria-hidden="true">›</span>`}
     </${locked ? "div" : "button"}>`;
   }).join("");
@@ -125,7 +140,7 @@ function viewKid() {
     const total = l.words?.length || 0, mastered = (l.words || []).filter(w => p.words[wkey(w, l.lang)]?.m).length;
     return `<label><input type="checkbox" id="l-${l.id}" data-act="toggle-list" data-id="${l.id}" ${S.sel.lists.includes(l.id) ? "checked" : ""}><span class="lp-title">${esc(l.title)}</span><span class="meta" aria-label="${mastered} van ${total} gekend"><span class="minibar"><i style="width:${pct(mastered, total)}%"></i></span>${mastered} van ${total} gekend</span><span class="list-check" aria-hidden="true">✓</span></label>`;
   }).join("") : `<div class="card small muted">Er staan nog geen woordjes voor ${esc(L.name)} klaar. Vraag je ouder om je woordenlijst toe te voegen.</div>`;
-  const dirs = [["nl2vt", `NL → ${L.code}`], ["vt2nl", `${L.code} → NL`], ["mix", "Door elkaar"]];
+  const dirs = [["nl2vt", `${vakVlag("nl")} NL → ${vakVlag(S.sel.lang)} ${esc(L.code)}`], ["vt2nl", `${vakVlag(S.sel.lang)} ${esc(L.code)} → ${vakVlag("nl")} NL`], ["mix", "Door elkaar"]];
   const modes = [["flash", "Flitsen", "opwarmen", 2], ["mc", "Kiezen", "4 opties", 5], ["type", "Typen", "echt kennen", 10]];
   const back = !myKid() ? "home" : "";
   const others = S.kids.filter(o => o.id !== k.id);
@@ -147,7 +162,7 @@ function viewKid() {
     ${isParent() ? `<div class="card small">Je bekijkt dit scherm als <b>ouder</b>. Oefen je hier, dan tellen de punten en woorden voor ${esc(k.name)}.</div>` : ""}
     ${ready ? `<div class="prize-ready stack"><h3>Gefeliciteerd, je hebt genoeg punten!</h3><p>${isParent() ? "Geef de prijs:" : "Laat je ouder de pincode invullen, dan krijg je:"} <b>${esc(k.prize)}</b></p><button class="btn-reward" data-act="claim-kid">Prijs claimen</button></div>` : ""}
     ${capLeft === 0 && !ready ? `<div class="card small"><b>Je hebt vandaag al ${settings().dailyCap} punten verdiend, het maximum!</b> Oefenen mag nog steeds. Raak je punten kwijt door een fout antwoord, dan kun je die vandaag weer terugverdienen.</div>` : ""}
-    ${langs.length > 1 ? `<div class="seg">${langs.map(l => `<button data-act="set-lang" data-v="${l}" aria-pressed="${S.sel.lang === l}">${esc(LANGS[l]?.name || l)}</button>`).join("")}</div>` : ""}
+    ${langs.length > 1 ? `<div class="seg">${langs.map(l => `<button data-act="set-lang" data-v="${l}" aria-pressed="${S.sel.lang === l}">${vakVlag(l)}<span>${esc(LANGS[l]?.name || l)}</span></button>`).join("")}</div>` : ""}
     <section class="stack"><h3>Mijn woordenlijsten</h3><div class="listpick">${listHtml}</div></section>
     <section class="stack"><h3>Kies je oefenvorm</h3>
       <div class="modes">${modes.map(([m, t, s, pt]) => `<button class="mode" data-act="set-mode" data-v="${m}" aria-pressed="${S.sel.mode === m}"><span class="mode-symbol" aria-hidden="true">${m === "flash" ? "▱ A" : m === "mc" ? "☷" : "⌨"}</span><span class="mode-copy"><b>${t}</b><span>${s}</span></span><em>${pt} pt</em></button>`).join("")}</div>

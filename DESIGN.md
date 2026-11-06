@@ -75,3 +75,6 @@ Op verzoek van Noud op test: vast donkerblauw woordpatroon en subtiele kaartdiep
 
 ## Goedgekeurde schermen gebouwd — v39
 Appimplementatie, bestandsvrijgave, controles en open tests: [visuele-schermen-v39.md](docs/visuele-schermen-v39.md). Ontwerpbronnen en akkoorden staan in PR #14. Visuele implementatie gereed voor opeenvolgende integratie/technische controle door Claude; mobiele browsercontrole en resultaatakkoord nog open. Geen merge of productie-uitrol.
+
+## Vlaggetje bij vakkeuze — v42 / issue #19
+Visuele implementatie, bestaande hooks en overdracht: [vlaggetjes-vakkeuze-v42.md](docs/vlaggetjes-vakkeuze-v42.md). Opdracht Noud in de huidige chat. SVG-vlaggen naast vaknamen, richting, vaktags, ouderbeheer en oefenlabels; uitleg bijgewerkt. Klaar voor opeenvolgende review door Claude; browsercontrole en resultaatakkoord nog open.

@@ -187,7 +187,7 @@ function viewPractice() {
     <div class="ptop"><button class="btn-ghost btn-sm" data-act="quit" aria-label="Stoppen">✕</button><div class="bar"><i style="width:${pct(P.i + (P.state === "answered" ? 1 : 0), P.queue.length)}%"></i></div><span class="num small">${P.i + 1}/${P.queue.length}</span>${P.streak >= 2 ? `<span class="streak">🔥${P.streak}</span>` : ""}<span class="num pts-chip">${P.pts > 0 ? "+" : ""}${P.pts}</span></div>
     <div class="qcard">
       ${q.again ? `<div class="again small">🔁 Nog een keer: deze ging net fout</div>` : ""}
-      <div class="label">${P.mode === "flash" ? "Weet je het?" : `Vertaal naar het ${esc(toLang)}`}</div>
+      <div class="label">${vakVlag(q.dir === "nl2vt" ? P.lang : "nl")} ${P.mode === "flash" ? "Weet je het?" : `Vertaal naar het ${esc(toLang)}`}</div>
       ${body}${fb}
       ${P.state === "answered" ? `<button class="btn-primary btn-block" data-act="next">${retryNext(P) ? "Nog even de foute woorden" : P.i + 1 >= P.queue.length ? "Klaar!" : "Volgende"}</button>` : ""}
     </div>
