@@ -95,26 +95,10 @@ input[type="checkbox"]{min-height:0}
 .err{color:var(--bad);font-weight:700;font-size:.9rem}
 .err::before{content:"⚠︎ "}
 
-/* ---------- woordmerk ---------- */
-.wordmark{--wm-ol:var(--brand-bg);position:relative;display:inline-flex;align-items:baseline;font-family:var(--font-display);font-weight:800;font-size:1.45rem;line-height:1;letter-spacing:-.03em;color:var(--ink);margin:0;white-space:nowrap}
-.wm-pot{color:var(--brand-lime);margin-left:.02em;
-  text-shadow:.05em 0 0 var(--wm-ol),-.05em 0 0 var(--wm-ol),0 .05em 0 var(--wm-ol),0 -.05em 0 var(--wm-ol),.036em .036em 0 var(--wm-ol),-.036em .036em 0 var(--wm-ol),.036em -.036em 0 var(--wm-ol),-.036em -.036em 0 var(--wm-ol),0 .1em 0 var(--wm-ol)}
-.wm-tile{position:absolute;display:grid;place-items:center;width:1.05em;height:1.05em;border-radius:.26em;font-size:.62em;font-style:normal;font-weight:800;letter-spacing:0;color:#fff;background:var(--brand-blue);box-shadow:0 .09em 0 var(--brand-bg);line-height:1}
-.wm-tile.p{background:var(--brand-purple)}
-@media (prefers-color-scheme: dark){.wordmark{--wm-ol:transparent}.wm-tile{background:#3b5bff;box-shadow:none}}
-.wordmark .wm-tile.t-mini{right:-.78em;top:-.5em;transform:rotate(10deg);font-size:.5em}
-.wordmark:has(.t-mini){margin-right:.5em}
-.wm-sparks{position:absolute;pointer-events:none}
-/* groot: twee regels, letterblokjes en streepjes eromheen */
-.wordmark.wm-lg{flex-direction:column;align-items:center;font-size:3.1rem;line-height:.92;padding:.5em .85em .45em}
-.wm-lg .wm-pot{font-size:1.18em;margin:0;transform:rotate(-3deg)}
-.wm-lg .wm-tile{font-size:.42em;width:1.15em;height:1.15em}
-.wm-lg .t1{left:.25em;top:.28em;transform:rotate(-12deg)}
-.wm-lg .t2{right:.2em;top:.12em;transform:rotate(10deg)}
-.wm-lg .t3{left:.55em;bottom:.42em;transform:rotate(-8deg)}
-.wm-lg .t4{right:.5em;bottom:.5em;transform:rotate(12deg)}
-.wm-lg .wm-sparks{inset:0;width:100%;height:100%}
-.wm-swoosh{display:block;width:2.1em;height:.3em;margin-top:.08em}
+/* ---------- logo (afbeelding, sinds versie 30) ---------- */
+.logo{margin:0;line-height:0;display:block}
+.logo img{display:block;height:48px;width:auto}
+.logo-lg img{height:auto;width:min(340px,86vw)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 
 /* ---------- bovenbalk ---------- */

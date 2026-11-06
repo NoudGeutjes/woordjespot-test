@@ -15,6 +15,11 @@
 5. **Documenteer de aanpassing** in het projectdocument `woordjespot-context.md` van het Claude-project Woordjespot (standaard, in ieder gesprek): beschrijving bijwerken, een regel in het Wijzigingslog (datum, versie, wat er veranderd is, wizard, database) en het huidige versienummer.
 6. Databasewijzigingen: aanpassen in `supabase/schema.sql` (herhaald te draaien, in één transactie). Bij een push naar `main` voert de GitHub Action `database-bijwerken.yml` het bestand uit op Supabase (geheim `SUPABASE_DB_URL`); controleer daarna of de run gelukt is. Werkt die Action niet, voer het dan door via de Supabase-koppeling (goedkeuren lukt alleen vanaf de computer) of geef de SQL om in Supabase → SQL Editor te plakken.
 
+## Samenwerking met ChatGPT (sinds 6 november 2026)
+- ChatGPT is ook aan GitHub gekoppeld en doet vooral het **design** (vormgeving, `app.css`, logo, beelden). Claude doet vooral het **bouwen** van de app (functies, logica, database, testen, uitrollen).
+- Haal daarom altijd eerst de nieuwste versie op (`git pull` / `git fetch`) voordat je begint, en kijk wat er sinds je laatste werk is veranderd. Overschrijf geen designwijzigingen van ChatGPT; past een functie niet bij het design, overleg dan met Noud.
+- Ook voor ChatGPT geldt: eerst `woordjespot-test`, naar `Woordjespot` pas na akkoord van Noud, versienummer ophogen en wijzigingen documenteren.
+
 ## Beheer en mails
 - `beheer/index.html` (woordjespot.nl/beheer): overzicht van alle gezinnen en ouderaccounts, alleen voor accounts in tabel `app_admins` (functie `admin_overview`). Mailinstellingen via `admin_set_mail`, testmail via `admin_test_mail`.
 - Gezin uit-/aanzetten via `admin_set_family_active` (kolom `families.disabled_at`; dan geven `my_family()`, `is_parent()` en `my_kid()` niets terug, dus ouder en kindertelefoons kunnen niets en zien via `my_status()` de melding "Woordjespot staat uit"). Aanmelding zonder gezin verwijderen via `admin_delete_account`.

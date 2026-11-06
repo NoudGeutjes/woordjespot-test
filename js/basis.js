@@ -370,10 +370,10 @@ function jarSVG(k, fill) {
     <path d="M24 56 v70" stroke="var(--card)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
   </svg>`;
 }
-/* Woordmerk (sinds versie 29): "Woordjes" + lime "pot", met letterblokjes. Klein in de bovenbalk, groot op het welkomstscherm. */
+/* Logo (sinds versie 30): de eigen logo-afbeelding van Noud (icons/logo.png). Klein in de bovenbalk, groot op het welkomstscherm. */
 const brandMark = (big, tag = "div") => big
-  ? `<${tag} class="wordmark wm-lg"><span class="wm-w">Woordjes</span><span class="wm-pot">pot</span><svg class="wm-swoosh" viewBox="0 0 100 14" aria-hidden="true"><path d="M5 10 Q50 1 95 8" fill="none" stroke="var(--brand-purple)" stroke-width="5" stroke-linecap="round"/></svg><i class="wm-tile t1" aria-hidden="true">ç</i><i class="wm-tile p t2" aria-hidden="true">é</i><i class="wm-tile p t3" aria-hidden="true">ñ</i><i class="wm-tile t4" aria-hidden="true">ß</i><svg class="wm-sparks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="var(--brand-lime)" stroke-width="4.5" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"><path vector-effect="non-scaling-stroke" d="M44 4 L47 11"/><path vector-effect="non-scaling-stroke" d="M51 2 L51 10"/><path vector-effect="non-scaling-stroke" d="M58 4 L55 11"/><path vector-effect="non-scaling-stroke" d="M4 58 L11 60"/><path vector-effect="non-scaling-stroke" d="M5 68 L11 66"/><path vector-effect="non-scaling-stroke" d="M96 56 L89 59"/><path vector-effect="non-scaling-stroke" d="M95 66 L89 64"/></g></svg></${tag}>`
-  : `<${tag} class="wordmark"><span class="wm-w">Woordjes</span><span class="wm-pot">pot</span><i class="wm-tile p t-mini" aria-hidden="true">é</i></${tag}>`;
+  ? `<${tag} class="logo logo-lg"><img src="icons/logo.png" alt="Woordjespot" width="360" height="182"></${tag}>`
+  : `<${tag} class="logo"><img src="icons/logo-klein.png" alt="Woordjespot" width="96" height="48"></${tag}>`;
 function topBar(title, back) {
   const help = ["home", "kid", "parent"].includes(S.view) ? `<button class="btn-ghost btn-sm help-btn" data-act="help" aria-label="Uitleg: hoe werkt Woordjespot?">?</button>` : "";
   const right = S.view === "home" && isParent() ? `<div class="top-actions">${help}<button class="btn-ghost btn-sm" data-act="open-parent">Beheer</button></div>` : help || `<span class="top-spacer"></span>`;
