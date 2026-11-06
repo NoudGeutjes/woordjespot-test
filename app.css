@@ -469,3 +469,52 @@ body:has(.tour){overflow:hidden}
 @media(max-width:360px){.kid-playful .playful-hero{grid-template-columns:minmax(0,1fr) 38%}.playful-jar text{font-weight:800}.tour-body{padding:12px}.tour-header{padding:8px 12px}.tour-footer{padding:6px 12px 10px}.tour-stage{padding:8px}}
 
 .tour-body>*{flex:none}
+
+/* v33: vaste taalachtergrond en ingetogen neon-diepte, alleen op het kindscherm.
+   Een vaste decoratieve laag werkt ook op mobiele browsers zonder background-attachment.
+   Geen DOM, events, maatvoering of indeling gewijzigd. */
+body:has(.wrap > .kid-playful){
+  background:#171c2d;
+  isolation:isolate;
+}
+body:has(.wrap > .kid-playful)::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:#171c2d url("icons/taalpatroon.svg") repeat center top / 840px 500px;
+}
+.kid-playful .mode,.kid-playful .listpick label{
+  background:linear-gradient(145deg,#f9fbff,#eaf0ff);
+  border-color:#bdcbed;
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #141b36,0 8px 18px #080d2559,0 0 12px #799aff12;
+  transition:transform 220ms ease,box-shadow 220ms ease,border-color 220ms ease;
+}
+.kid-playful .mode[aria-pressed="true"]{
+  background:linear-gradient(145deg,#496bff,#304bd1);
+  border-color:#a8d7ff;
+  box-shadow:inset 0 1px 0 #c4d9ff99,0 3px 0 #16256e,0 8px 20px #080d2566,0 0 14px #4263ff33;
+}
+.kid-playful .listpick label:has(input:checked){
+  background:linear-gradient(145deg,#fff,#edf2ff);
+  border-color:var(--kid);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #141b36,0 8px 18px #080d2559,0 0 12px #799aff22;
+}
+.kid-playful .card,.kid-playful details{
+  box-shadow:inset 0 1px 0 #ffffff80,0 3px 0 #141b36,0 8px 18px #080d254d;
+}
+@media(hover:hover) and (pointer:fine){
+  .kid-playful .mode:not(:disabled):hover,
+  .kid-playful .listpick label:not(:has(input:disabled)):hover{
+    transform:translateY(-2px);
+    box-shadow:inset 0 1px 0 #ffffffaa,0 5px 0 #141b36,0 12px 24px #080d2566,0 0 16px #799aff33;
+  }
+}
+.kid-playful .mode:not(:disabled):active,
+.kid-playful .listpick label:not(:has(input:disabled)):active{
+  transform:translateY(1px);
+}
+@media(prefers-reduced-motion:reduce){
+  .kid-playful .mode,.kid-playful .listpick label{transition:none;transform:none!important}
+}
