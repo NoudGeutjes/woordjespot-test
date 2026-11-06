@@ -397,3 +397,8 @@ body:has(.wrap > .kid-playful){background:#17172B}
 .kid-playful .listpick .meta{flex:none}
 .kid-playful .goal-unset{color:#e3e8ff;font-weight:700}
 @media(max-width:360px){.kid-playful .listpick label{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px;row-gap:6px;align-items:start}.kid-playful .listpick .meta{grid-column:2;margin:0;width:auto}}
+
+/* PR #4 review: vaste leesbare beloningskaart en kindkleuren bij donkere systeemmodus. */
+.kid-playful .prize-ready{background:#f4fbd2;border-color:#b8d63a;color:#17172B}
+.kid-playful .prize-ready p,.kid-playful .prize-ready h3{color:#17172B}
+@media (prefers-color-scheme: dark){.kid-playful{--c0:#3b5bff;--c1:#7445f0;--c2:#d0246a;--c3:#0e7f52;--c4:#c2410c;--c5:#0b7489}}
