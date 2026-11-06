@@ -69,7 +69,7 @@ function viewHome() {
   }).join("");
   const empty = !S.kids.length ? `<div class="card stack">${isParent()
     ? `<h3>Voeg je kinderen toe</h3><p class="muted">Begin met de kinderen die gaan oefenen. Daarna maak je hun woordenlijsten.</p><button class="btn-primary" data-act="open-parent">Naar Beheer</button>`
-    : `<p class="muted">Er zijn nog geen kinderen toegevoegd. Vraag papa of mama om dat te doen.</p>`}</div>` : "";
+    : `<p class="muted">Er zijn nog geen kinderen toegevoegd. Vraag je ouder om dat te doen.</p>`}</div>` : "";
   const t = st.team, pot = teamPot();
   const team = t.enabled && S.kids.length > 1 ? `<div class="card stack team-card">
       <div class="row between"><div><div class="label">Samen-pot</div><h3>${esc(t.prize)}</h3></div><span class="num team-pts">${pot}<span class="muted small"> / ${t.goal}</span></span></div>
@@ -79,6 +79,33 @@ function viewHome() {
     </div>` : "";
   return topBar() + `<div class="stack-lg">${S.kids.length ? `<p class="muted">Wie gaat er oefenen?${isDevice() ? " Tik op je naam en vul je eigen code in." : ""}</p>` : ""}<div class="kids">${cards}</div>${empty}${team}
     <div class="footer small muted">${esc(S.family?.name || "")} · ${isParent() ? "ouder" : myKid() ? "telefoon van " + esc(kidById(myKid())?.name || "een kind") : "telefoon van een kind"} · <button class="linkbtn" data-act="ask-logout">Afmelden</button></div></div>`;
+}
+
+
+/* Visuele pot voor het kindscherm; uitsluitend afgeleid van bestaande voortgang. */
+function playfulJar(fill) {
+  const level = Math.max(0, Math.min(1, fill));
+  const balls = Array.from({length: Math.round(level * 18)}, (_, i) => {
+    const x = 39 + (i % 4) * 32 + (Math.floor(i / 4) % 2) * 5;
+    const y = 187 - Math.floor(i / 4) * 27;
+    return `<g transform="translate(${x} ${y}) rotate(${(i * 37) % 50 - 25})"><circle r="18" fill="url(#wp-ball)" stroke="#eaff9a" stroke-width="1.5"/><ellipse cx="-6" cy="-8" rx="5" ry="3" fill="white" opacity=".7"/><text y="7" text-anchor="middle" fill="#17172B" font-size="23" font-weight="800">${["é","ñ","ç","ö","ß","à"][i % 6]}</text></g>`;
+  }).join("");
+  return `<svg class="playful-jar" viewBox="0 0 210 245" role="img" aria-label="Woordjespot ${Math.round(level * 100)} procent gevuld">
+  <defs>
+    <linearGradient id="wp-glass" x1="0" x2="1"><stop stop-color="#7ce6ff" stop-opacity=".5"/><stop offset=".22" stop-color="#ffffff" stop-opacity=".08"/><stop offset=".8" stop-color="#4263ff" stop-opacity=".2"/><stop offset="1" stop-color="#64ddff" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="wp-lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ae8ff"/><stop offset=".4" stop-color="#4263ff"/><stop offset="1" stop-color="#172cb5"/></linearGradient>
+    <radialGradient id="wp-ball" cx=".3" cy=".2" r=".85"><stop stop-color="#f5ffaf"/><stop offset=".4" stop-color="#d6f45b"/><stop offset="1" stop-color="#92bd13"/></radialGradient>
+  </defs>
+  <ellipse cx="105" cy="227" rx="79" ry="9" fill="#4263ff" opacity=".25"/>
+  <path d="M57 53 Q18 74 20 119 L24 184 Q27 218 63 220 L148 220 Q183 217 187 183 L190 117 Q191 78 153 53Z" fill="url(#wp-glass)" stroke="#91dbff" stroke-width="3"/>
+  ${balls}
+  <path d="M57 53 Q18 74 20 119 L24 184 Q27 218 63 220 L148 220 Q183 217 187 183 L190 117 Q191 78 153 53Z" fill="url(#wp-glass)" stroke="#91dbff" stroke-width="3"/>
+  <path d="M47 79 Q30 97 34 139" fill="none" stroke="white" stroke-width="6" opacity=".8" stroke-linecap="round"/>
+  <rect x="49" y="28" width="113" height="32" rx="10" fill="url(#wp-lid)" stroke="#79e9ff" stroke-width="2"/>
+  <ellipse cx="105" cy="28" rx="56" ry="12" fill="#36c9ff" stroke="#a4f1ff" stroke-width="2"/>
+  <path d="M153 52 Q171 37 174 72" fill="none" stroke="#4263ff" stroke-width="7"/>
+  <g transform="translate(126 75) rotate(-13)"><rect width="77" height="48" rx="13" fill="white" stroke="#d6f45b" stroke-width="4"/><text x="38" y="21" text-anchor="middle" fill="#17172B" font-size="13" font-weight="800">Woordjes</text><text x="38" y="37" text-anchor="middle" fill="#4263FF" font-size="19" font-weight="800">pot</text></g>
+  </svg>`;
 }
 
 /* ---------- kind ---------- */
@@ -94,7 +121,7 @@ function viewKid() {
   const listHtml = lists.length ? lists.map(l => {
     const total = l.words?.length || 0, mastered = (l.words || []).filter(w => p.words[wkey(w, l.lang)]?.m).length;
     return `<label><input type="checkbox" id="l-${l.id}" data-act="toggle-list" data-id="${l.id}" ${S.sel.lists.includes(l.id) ? "checked" : ""}><span class="lp-title">${esc(l.title)}</span><span class="meta" aria-label="${mastered} van ${total} gekend"><span class="minibar"><i style="width:${pct(mastered, total)}%"></i></span>${mastered}/${total}</span></label>`;
-  }).join("") : `<div class="card small muted">Er staan nog geen woordjes voor ${esc(L.name)} klaar. Vraag papa of mama om je woordenlijst toe te voegen.</div>`;
+  }).join("") : `<div class="card small muted">Er staan nog geen woordjes voor ${esc(L.name)} klaar. Vraag je ouder om je woordenlijst toe te voegen.</div>`;
   const dirs = [["nl2vt", `NL → ${L.code}`], ["vt2nl", `${L.code} → NL`], ["mix", "Door elkaar"]];
   const modes = [["flash", "Flitsen", "opwarmen", 2], ["mc", "Kiezen", "4 opties", 5], ["type", "Typen", "echt kennen", 10]];
   const back = !myKid() ? "home" : "";
@@ -105,23 +132,22 @@ function viewKid() {
       <div class="bar"><i style="width:${pct(q.points, o.goal)}%"></i></div>
       <div class="small muted">${known} ${known === 1 ? "woord" : "woorden"} gekend · vandaag ${td} punten</div></div>`;
   }).join("")}</section>` : "";
-  return `<div ${kidStyle(k)}>` + topBar("", back) + `<div class="stack-lg">
-    <div class="hero">
-      ${jarSVG(k, k.goal ? p.points / k.goal : 0)}
+  return `<div class="kid-playful" ${kidStyle(k)}>` + topBar("", back) + `<div class="stack-lg">
+    <div class="hero playful-hero">
+      ${playfulJar(k.goal ? p.points / k.goal : 0)}
       <div class="stack-sm">
         <div class="row row-md"><button class="avatar-btn" data-act="pick-photo" aria-label="Eigen foto kiezen">${avatarHtml(k, 40)}<span class="edit">${S.photoBusy ? "…" : "✎"}</span></button><h2>Hoi ${esc(k.name)}!</h2></div>
-        <div><span class="num bigpts">${p.points}</span> <span class="muted">/ ${k.goal} punten</span></div>
-        <div class="bar"><i style="width:${pct(p.points, k.goal)}%"></i></div>
-        <p class="small hero-goal">${ready ? "Je pot is vol!" : `Nog <b>${remaining}</b> tot 🎁 <b>${esc(k.prize)}</b>`}</p>
-      </div>
+        <div class="playful-score"><span class="num bigpts">${p.points}</span> <span class="score-unit">punten</span></div><p class="small muted">${k.goal <= 0 ? "Je ouder kan nog een puntendoel instellen." : ready ? "Je pot is vol!" : `Nog ${remaining} punten tot je beloning!`}</p>
+        ${k.goal > 0 ? `<div class="bar" role="progressbar" aria-label="Voortgang naar je beloning" aria-valuemin="0" aria-valuemax="${Math.max(1, k.goal)}" aria-valuenow="${Math.min(p.points, Math.max(1, k.goal))}"><i style="width:${pct(p.points, k.goal)}%"></i></div>` : ""}${k.goal > 0 ? `<div class="row between small muted"><span>${p.points} / ${k.goal} punten</span><b>${pct(p.points, k.goal)}% gevuld</b></div>` : `<p class="goal-unset small">Nog geen spaardoel ingesteld</p>`}
+      </div><p class="hero-goal"><span>Je spaart voor</span><b>${esc(k.prize || "Een beloning die je ouder kiest")}</b></p>
     </div>
     ${isParent() ? `<div class="card small">Je bekijkt dit scherm als <b>ouder</b>. Oefen je hier, dan tellen de punten en woorden voor ${esc(k.name)}.</div>` : ""}
-    ${ready ? `<div class="prize-ready stack"><h3>Gefeliciteerd, je hebt genoeg punten!</h3><p>${isParent() ? "Geef de prijs:" : "Laat papa of mama de pincode invullen, dan krijg je:"} <b>${esc(k.prize)}</b></p><button class="btn-reward" data-act="claim-kid">Prijs claimen</button></div>` : ""}
+    ${ready ? `<div class="prize-ready stack"><h3>Gefeliciteerd, je hebt genoeg punten!</h3><p>${isParent() ? "Geef de prijs:" : "Laat je ouder de pincode invullen, dan krijg je:"} <b>${esc(k.prize)}</b></p><button class="btn-reward" data-act="claim-kid">Prijs claimen</button></div>` : ""}
     ${capLeft === 0 && !ready ? `<div class="card small"><b>Je hebt vandaag al ${settings().dailyCap} punten verdiend, het maximum!</b> Oefenen mag nog steeds. Raak je punten kwijt door een fout antwoord, dan kun je die vandaag weer terugverdienen.</div>` : ""}
     ${langs.length > 1 ? `<div class="seg">${langs.map(l => `<button data-act="set-lang" data-v="${l}" aria-pressed="${S.sel.lang === l}">${esc(LANGS[l]?.name || l)}</button>`).join("")}</div>` : ""}
-    <section class="stack"><div class="label">Welke woorden?</div><div class="listpick">${listHtml}</div></section>
-    <section class="stack"><div class="label">Hoe wil je oefenen?</div>
-      <div class="modes">${modes.map(([m, t, s, pt]) => `<button class="mode" data-act="set-mode" data-v="${m}" aria-pressed="${S.sel.mode === m}"><em>${pt} pt</em><b>${t}</b><span>${s}</span></button>`).join("")}</div>
+    <section class="stack"><h3>Mijn woordenlijsten</h3><div class="listpick">${listHtml}</div></section>
+    <section class="stack"><h3>Kies je oefenvorm</h3>
+      <div class="modes">${modes.map(([m, t, s, pt]) => `<button class="mode" data-act="set-mode" data-v="${m}" aria-pressed="${S.sel.mode === m}"><span class="mode-symbol" aria-hidden="true">${m === "flash" ? "▱ A" : m === "mc" ? "☷" : "⌨"}</span><em>${pt} pt</em><b>${t}</b><span>${s}</span></button>`).join("")}</div>
       <div class="seg">${dirs.map(([d, t]) => `<button data-act="set-dir" data-v="${d}" aria-pressed="${S.sel.dir === d}">${t}</button>`).join("")}</div>
     </section>
     <details class="card small"><summary>Hoe verdien je punten?</summary><ul class="history mt-2">
@@ -199,7 +225,7 @@ async function claimKid() {
     S.modal = { type: "info", title: "Gefeliciteerd!", text: `${k.name} krijgt: ${data?.prize || k.prize}` }; render(); celebrate(220);
   };
   if (isParent()) { S.modal = { type: "confirm", title: "Prijs geven", text: `${k.name} krijgt: ${k.prize}. De spaarpot gaat ${k.goal} punten omlaag.`, ok: "Geef de prijs", onOk: () => doClaim().catch(e => { toast(errMsg(e)); render(); }) }; render(); }
-  else askPin("Prijs bevestigen", `Papa of mama: vul de pincode in om ${k.name} de prijs te geven.`, doClaim);
+  else askPin("Prijs bevestigen", `Je ouder vult de pincode in om ${k.name} de prijs te geven.`, doClaim);
 }
 async function claimTeam() {
   const t = settings().team;
