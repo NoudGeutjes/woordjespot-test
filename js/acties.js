@@ -66,7 +66,7 @@ $app.addEventListener("click", async e => {
     case "modal-ok": { const cb = S.modal?.onOk; S.modal = null; render(); cb && cb(); break; }
     case "ask-logout":
       S.modal = { type: "confirm", title: isParent() ? "Uitloggen" : "Afmelden", ok: isParent() ? "Uitloggen" : "Afmelden",
-        text: isParent() ? "Je kunt later weer inloggen met je e-mailadres en wachtwoord." : `Je punten blijven bewaard. Om weer mee te doen heb je ${myKid() ? "de gezinscode en daarna je eigen geheime code" : "de gezinscode"} nodig.`,
+        text: isParent() ? "Je kunt later weer inloggen met je e-mailadres en wachtwoord." : `Je punten blijven bewaard. Om weer mee te doen heb je de gezinscode nodig.`,
         onOk: logout }; render(); break;
     case "logout": logout(); break;
     // beheer: kinderen
