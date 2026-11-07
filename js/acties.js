@@ -256,3 +256,12 @@ async function saveList(E, words) {
   }, addLang ? `Lijst opgeslagen. ${LANGS[E.lang]?.name || E.lang} staat nu ook bij de vakken van ${k.name}.` : "Lijst opgeslagen");
   if (ok) { S.edit = null; S.view = "parent"; S.parentTab = "lists"; render(); }
 }
+
+// Lijsteditor: de vlag bij "Vak" meteen laten meeveranderen met de keuzelijst (zonder opnieuw te tekenen, zodat ingevulde woordjes blijven staan).
+$app.addEventListener("change", e => {
+  if (e.target.id !== "llang") return;
+  const label = $app.querySelector('label[for="llang"]');
+  if (!label) return;
+  label.querySelector(".vak-vlag")?.remove();
+  label.insertAdjacentHTML("beforeend", vakVlag(e.target.value));
+});

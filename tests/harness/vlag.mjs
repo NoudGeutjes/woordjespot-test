@@ -1,0 +1,21 @@
+// v43: vlag bij "Vak" in de lijsteditor verandert mee met de keuzelijst
+import puppeteer from "puppeteer-core"; import fs from "node:fs";
+const [port] = process.argv.slice(2);
+const fake = fs.readFileSync(new URL("./fake-supabase.js", import.meta.url), "utf8");
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await (await b.createBrowserContext()).newPage(); const errors = [];
+await p.setBypassServiceWorker(true); await p.setRequestInterception(true);
+p.on("request", r => r.url().includes("vendor/supabase.js") ? r.respond({ contentType: "text/javascript", body: fake }) : r.url().startsWith(`http://localhost:${port}`) ? r.continue() : r.abort());
+p.on("pageerror", e => errors.push(e.message));
+await p.evaluateOnNewDocument(() => { localStorage.setItem("wp-tour2-kid", "1"); localStorage.setItem("wp-tour2-parent", "1"); });
+await p.goto(`http://localhost:${port}/index.html?role=parent&langs=fr&kids=1`, { waitUntil: "networkidle0" });
+await p.waitForFunction(() => typeof S !== "undefined" && S.view !== "loading");
+await p.evaluate(() => { S.view = "parent"; S.parentTab = "lists"; render(); });
+await p.evaluate(() => document.querySelector('[data-act="new-list"][data-lang="fr"]').click());
+await new Promise(r => setTimeout(r, 100));
+const fill = () => p.evaluate(() => document.querySelector('label[for="llang"] .vak-vlag path:nth-child(2)')?.getAttribute("fill"));
+const R = { start: await fill() };
+await p.evaluate(() => { document.getElementById("ltitle").value = "blijft staan"; const s = document.getElementById("llang"); s.value = "de"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+R.na_duits = await fill(); R.vlaggen = await p.evaluate(() => document.querySelectorAll('label[for="llang"] .vak-vlag').length);
+R.titel_bewaard = await p.evaluate(() => document.getElementById("ltitle").value);
+await b.close(); console.log(JSON.stringify({ R, errors }));
