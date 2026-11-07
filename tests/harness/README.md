@@ -40,3 +40,6 @@ su postgres -c "psql -q -d wp -f tests/kidcode.sql"   # oude functies kid_unlock
 
 ## Vak van een woordenlijst (sinds v40)
 `node vak.mjs <poort> <uitmap>`: een Duitse lijst onder Frans opslaan geeft de vraag "Klopt het vak?"; "Opslaan als Duits" bewaart de lijst als Duits en zet Duits bij de vakken van het kind (oefenen toont dan NL → DE en "Vertaal naar het Duits"); Annuleer laat het vak staan en vraagt niet nog eens; een Franse lijst onder Frans geeft geen vraag.
+
+## Vlag bij Vak in de lijsteditor (sinds v43)
+`node vlag.mjs <poort>`: in een nieuwe lijst onder Frans het vak op Duits zetten; de vlag bij "Vak" wordt meteen de Duitse (één vlag), en de ingevulde naam van de lijst blijft staan.
