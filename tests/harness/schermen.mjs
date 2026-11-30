@@ -50,7 +50,7 @@ if (only !== "routes") {
   }
   for (let c = 0; c < 6; c++) for (const dark of [false, true]) cases.push([`kleur${c}-${dark ? "donker" : "licht"}`, `pts=340&color=${c}`, { dark }]);
   cases.push(["390-geen-lijsten", "pts=340&lists=0&langs=fr", {}], ["390-ouder", "pts=340&role=parent", {}], ["1000-licht-340", "pts=340", { w: 1000 }]);
-  for (const [n, qs, o] of cases) { const p = await page(qs, o); await shot(p, n); await p.close(); }
+  for (const [n, qs, o] of cases) { const p = await page(qs, o); await shot(p, n); await p.close(); await new Promise(r => setTimeout(r, 300)); }
   // uitleg: alle stappen kind (320 licht/donker) en ouder (390)
   for (const [track, w, dark] of [["kid", 320, false], ["kid", 320, true], ["kid", 390, false], ["parent", 390, false]]) {
     const p = await page(`pts=340${track === "parent" ? "&role=parent" : ""}`, { w, dark, h: 760 });

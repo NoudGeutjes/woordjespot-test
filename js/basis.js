@@ -93,8 +93,10 @@ const isOpen = id => !!id && (isParent() || myKid() === id || isDevice());
 const settings = () => Object.assign(clone(DEFAULT_SETTINGS), S.family?.settings || {}, { team: Object.assign(clone(DEFAULT_SETTINGS.team), S.family?.settings?.team || {}) });
 const kidById = id => S.kids.find(k => k.id === id);
 const prog = id => ((S.progress[id] ||= { data: emptyProgress(), rev: 0 }).data);
+// Voor welke kinderen een lijst is: kid_ids (sinds v45, één of meer kinderen), anders kid_id (één kind), anders null = alle kinderen.
+const listKids = l => l.kid_ids?.length ? l.kid_ids : l.kid_id ? [l.kid_id] : null;
 const listsFor = (kid, lang, onlyActive) => Object.values(S.lists)
-  .filter(l => (l.kid_id === kid || !l.kid_id) && (!lang || l.lang === lang) && (!onlyActive || l.active !== false))
+  .filter(l => (!listKids(l) || listKids(l).includes(kid)) && (!lang || l.lang === lang) && (!onlyActive || l.active !== false))
   .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
 const teamPot = () => Math.max(0, S.kids.reduce((s, k) => s + (prog(k.id).teamEarned || 0), 0) - (settings().team.spent || 0));
 const kidColor = k => `var(--c${(k?.color || 0) % COLORS})`;

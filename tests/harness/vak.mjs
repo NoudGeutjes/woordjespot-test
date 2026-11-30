@@ -19,16 +19,16 @@ const click = (p, sel) => p.evaluate(s => document.querySelector(s).click(), sel
 async function newList(p, title, text) {
   await p.evaluate(() => { S.view = "parent"; S.parentTab = "lists"; render(); });
   await click(p, '[data-act="new-list"][data-lang="fr"]'); await wait(100);
-  await p.evaluate((t, x) => { document.getElementById("ltitle").value = t; document.getElementById("lkid").value = "kid1"; document.getElementById("bulk").value = x; }, title, text);
+  await p.evaluate((t, x) => { document.getElementById("ltitle").value = t; document.querySelectorAll("[data-lkid]").forEach(c => c.checked = c.dataset.lkid === "kid1"); document.getElementById("bulk").value = x; }, title, text);
   await click(p, '[data-act="bulk-add"]'); await wait(100);
-  await click(p, '[data-act="save-list"]'); await wait(300);
+  await wait(1100);   // v46: geen Opslaan-knop meer, de lijst slaat vanzelf op
 }
-const state = p => p.evaluate(() => ({ view: S.view, modal: S.modal ? S.modal.text : null, lists: Object.values(S.lists).map(l => l.title + ":" + l.lang), sam: S.kids.find(k => k.id === "kid1").langs, toast: S.toast }));
+const state = p => p.evaluate(() => ({ view: S.view, balk: (document.getElementById("save-status")?.innerText || null), lists: Object.values(S.lists).map(l => l.title + ":" + l.lang), sam: S.kids.find(k => k.id === "kid1").langs, toast: S.toast }));
 const DE = "de arm = der Arm (die Arme)\nde hond = der Hund\nhet huis = das Haus", FR = "de hond = le chien\nhet huis = la maison";
 // 1. Duitse lijst onder Frans → vraag → "Opslaan als Duits" → lijst de, Sam krijgt de
 { const p = await page("role=parent&langs=fr&kids=1"); await newList(p, "Duits H1", DE); R.a_vraag = await state(p);
   await p.screenshot({ path: `${out}/vraag.png` });
-  await click(p, '[data-act="modal-ok"]'); await wait(400); R.a_na_ok = await state(p);
+  await click(p, '[data-act="save-lang"]'); await wait(1100); R.a_na_ok = await state(p);
   await p.evaluate(() => { S.view = "kid"; S.kidId = "kid1"; S.sel.lang = null; S.sel.lists = null; render(); }); await wait(100);
   await click(p, '[data-act="set-lang"][data-v="de"]'); await wait(100);
   R.a_kind_richting = await p.evaluate(() => [...document.querySelectorAll('[data-act="set-dir"]')].map(x => x.innerText));
@@ -37,8 +37,8 @@ const DE = "de arm = der Arm (die Arme)\nde hond = der Hund\nhet huis = das Haus
   await p.screenshot({ path: `${out}/oefenen-duits.png` }); await p.close(); }
 // 2. Annuleer → vak blijft; tweede keer opslaan vraagt niet opnieuw
 { const p = await page("role=parent&langs=fr&kids=1"); await newList(p, "Duits H1", DE);
-  await click(p, '[data-act="close-modal"]'); await wait(100); R.b_na_annuleer = await state(p);
-  await click(p, '[data-act="save-list"]'); await wait(400); R.b_tweede_keer = await state(p); await p.close(); }
+  await click(p, '[data-act="keep-lang"]'); await wait(1100); R.b_na_annuleer = await state(p);
+  await p.focus("#ltitle"); await p.keyboard.press("End"); await p.keyboard.type(" B"); await wait(1100); R.b_tweede_keer = await state(p); await p.close(); }
 // 3. Franse lijst onder Frans → geen vraag
 { const p = await page("role=parent&langs=fr&kids=1"); await newList(p, "Frans H2", FR); R.c_frans = await state(p); await p.close(); }
 await b.close();

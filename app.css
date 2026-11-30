@@ -721,3 +721,188 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:350px){.seg [data-act="set-lang"]{padding-inline:6px}.seg [data-act="set-dir"]{padding-inline:4px}}
 
 .tour-demo .seg:has(.vak-vlag){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tour-demo .seg:has(.vak-vlag) button:last-child{grid-column:1/-1}.tour-demo .seg .vak-vlag{width:18px;height:12px}
+
+/* Ontwerpbundel 1: toetsboodschap en leesbare voorbeelden op smalle schermen. */
+.access-welcome .welcome-hero h2{font-size:clamp(1.75rem,7.5vw,2.25rem);text-wrap:balance}
+.access-welcome .welcome-feats{padding:20px;text-align:left}
+.access-welcome .welcome-feats h3{font-size:1.15rem;margin-bottom:16px}
+.kidcard .kc-details .kc-prize{flex:1 1 100%;white-space:normal;word-break:normal;overflow-wrap:break-word;overflow:visible;text-overflow:clip}
+.kidcard .kc-details .tags{margin-left:auto}
+.tour-demo .tour-directions button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.tour-demo .tour-language{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none}
+@media(max-width:360px){.tour-demo .seg.tour-directions{grid-template-columns:minmax(0,1fr)}}
+
+/* Woordjespot — taalkeuze, toevoegen onderaan app.css door Claude.
+ * Alleen de vakkeuze op het kindscherm; richting en andere segmenten behouden.
+ * Zes rasterkolommen: drie vakken van 2, of twee vakken van 3 kolommen.
+ */
+.kid-playful .seg:has(> [data-act="set-lang"]){
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:4px;
+}
+.kid-playful .seg:has(> [data-act="set-lang"]) > [data-act="set-lang"]{
+  grid-column:span 2;
+  min-width:0;
+  min-height:48px;
+  padding:8px 4px;
+}
+.kid-playful .seg:has(> [data-act="set-lang"]) > [data-act="set-lang"] span{
+  min-width:0;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+/* Een enkele taal is geen keuze. viewKid verbergt deze al bij het tekenen. */
+.kid-playful .seg:has(> [data-act="set-lang"]:only-child){display:none}
+/* Twee over: laatste rij over de volle breedte, half om half. */
+.kid-playful .seg:has(> [data-act="set-lang"]:nth-child(3n + 2):last-child) > [data-act="set-lang"]:nth-last-child(-n + 2){grid-column:span 3}
+/* Een over: laatste vier verdelen over twee rijen van twee. */
+.kid-playful .seg:has(> [data-act="set-lang"]:nth-child(3n + 1):last-child) > [data-act="set-lang"]:nth-last-child(-n + 4){grid-column:span 3}
+/* Toevoegen onderaan app.css: alleen nummer 2 in 'Zo werkt het'.
+ * De algemene --brand-purple is nu gelijk aan blauw; lokaal onderscheiden.
+ */
+.access-welcome .welcome-feats li:nth-child(2)::before{
+  background:#7045c4;
+  color:#fff;
+}
+/* Integratie (Claude): bij precies drie vakken wint anders de oudere 2+1-regel voor .seg (specifieker); drie op één rij. */
+.kid-playful .seg:has(> [data-act="set-lang"]) > [data-act="set-lang"]:last-child:nth-child(3){grid-column:span 2}
+
+/* Aanvulling op v45: uitsluitend de kinderkeuze in de lijsteditor. */
+.lkids .lkids-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.lkids .lkids-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.lkids .lkids-actions button{flex:1 1 140px;min-width:0;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.lkids .langchecks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lkids .langchecks label{min-width:0;min-height:48px;overflow-wrap:anywhere;background:var(--card);border:1.5px solid var(--line-input);color:var(--ink)}
+.lkids .langchecks input{flex:0 0 20px;width:20px;height:20px;accent-color:#4D6494}
+.lkids .langchecks label:has(input:checked){background:#4D6494;border-color:#4D6494;color:#fff}
+.lkids .langchecks label:has(input:checked) input{accent-color:#fff}
+.lkids .langchecks label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:360px){.lkids .langchecks{grid-template-columns:minmax(0,1fr)}}
+
+/* v46 (Claude): automatisch opslaan in de lijsteditor – statusbalk onderaan. Visuele beoordeling: ChatGPT. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html:has(.edit-screen){scroll-padding-bottom:120px}
+.edit-foot{position:sticky;bottom:0;z-index:5;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.savebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:48px;padding:8px 12px;border-radius:14px;background:#D6D5D1;color:#252838;border:2px solid #9a9fae;box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:.9375rem}
+.savebar-ic{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#555968;color:#fff;font-size:.8125rem;font-weight:700}
+.savebar-t{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.savebar-btns{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+.savebar-btns button{flex:1 1 140px;min-height:48px;white-space:normal}
+.savebar[data-st="ok"]{border-color:#2f7d4f}.savebar[data-st="ok"] .savebar-ic{background:#2f7d4f}
+.savebar[data-st="busy"]{border-color:#4D6494}.savebar[data-st="busy"] .savebar-ic{background:#4D6494}
+.savebar[data-st="draft"]{border-color:#b26a00}.savebar[data-st="draft"] .savebar-ic{background:#8a5200}
+.savebar[data-st="bad"]{border-color:#b3261e}.savebar[data-st="bad"] .savebar-ic{background:#b3261e}
+.edit-actions .btn-ghost,.edit-actions .btn-danger{min-height:48px}
+.drafts-card{border-left:4px solid #b26a00}
+/* v46 (Claude, na controle ChatGPT 21.11): donkere focusrand in de lichte balk en kaarten, knoppen 48 px, meer ruimte boven de balk */
+.savebar :focus-visible,.drafts-card :focus-visible,.edit-actions :focus-visible{outline:3px solid #334d7d;outline-offset:2px}
+.drafts-card .btn-sm{min-height:48px}
+html:has(.edit-screen){scroll-padding-bottom:190px}
+
+/* Snelstart en lijstkeuze op het kindscherm. */
+.kid-playful .quick-practice{display:flex;align-items:center;gap:12px;min-width:0;min-height:48px;padding:10px 14px;border:1px solid #7987a9;border-radius:14px;background:#252d48;color:#f3f5fd;text-align:left;white-space:normal}
+.quick-practice .quick-copy{display:grid;gap:2px;flex:1;min-width:0;overflow-wrap:anywhere}
+.quick-practice .quick-copy .small{color:#c9d2e8}
+.quick-practice .quick-direction{white-space:nowrap}
+.quick-practice .quick-repeat-icon{color:#d6f45b;font-size:1.4rem}
+.quick-practice .quick-repeat-arrow{font-size:1.25rem}
+.kid-playful #practice-choices{scroll-margin-top:16px}
+.kid-playful .listpick label{min-width:0;flex-wrap:wrap}
+.kid-playful .listpick .lp-title{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
+.kid-playful .listpick .meta{white-space:normal}
+.kid-playful .sticky-start button{white-space:normal;overflow-wrap:anywhere;min-height:56px}
+.kid-playful .quick-practice:focus-visible{outline:3px solid #d6f45b;outline-offset:3px}
+
+/* Bundel 3 (ChatGPT, levering 7 november 21.25): compact ouderoverzicht per kind, lijstfilter per kind */
+.parent-kid-summary{gap:12px;padding-block:12px}
+.parent-vakken{display:flex;flex-wrap:wrap;gap:6px}
+.parent-vak{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;background:#c6cbd6;color:#252838;border-radius:10px;padding:5px 9px;font-size:.875rem}
+.parent-kid-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;margin:0}
+.parent-kid-facts>div{min-width:0}
+.parent-kid-facts dt{font-size:.8125rem;color:#414755}
+.parent-kid-facts dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}
+.parent-kid-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
+.parent-kid-shortcuts button{flex:1 1 140px;min-height:48px;white-space:normal}
+.parent-kid-shortcuts .btn-ghost,.parent-list-filter .btn-ghost{color:#334d7d}
+.parent-kid-shortcuts button:focus-visible,.parent-list-filter button:focus-visible{outline:3px solid #334d7d;outline-offset:3px}
+.parent-list-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.parent-list-filter button{min-height:48px;white-space:normal}
+@media(max-width:350px){.parent-kid-facts{grid-template-columns:minmax(0,1fr)}}
+
+/* Bundel 2 (Claude, functionele opmaak; visuele afwerking: ChatGPT): lastige woorden op het eindscherm */
+.done-screen .tricky-card{background:#d6d5d1;color:#252838;border:1px solid #94a4c2;padding:18px;gap:10px}
+.done-screen .tricky-card h2{color:#252838;font-size:1.2rem;margin:0}
+.done-screen .tricky-card p{margin:0;color:#414755}
+.tricky-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tricky-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:10px 12px;border-radius:12px;background:#e6e5e1;overflow-wrap:anywhere}
+.tricky-q{font-weight:700}
+.tricky-st{grid-column:1/-1;color:#555968}
+@media(max-width:360px){.tricky-item{grid-template-columns:minmax(0,1fr)}}
+.tricky-more summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#334d7d}
+.tricky-more .tricky-list{margin-top:8px}
+.tricky-card :focus-visible{outline:3px solid #334d7d;outline-offset:2px}
+.done-actions .done-again{min-height:48px}
+/* Bundel 2 – ChatGPT: visuele afwerking op de geïntegreerde v48. */
+.practice-screen{gap:14px}
+.practice-screen .practice-heading{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px}
+.practice-heading h1{font-size:1.45rem;text-align:center;color:#e4e7ed;margin:0;overflow-wrap:anywhere}
+.practice-heading>button{width:48px;min-height:48px;padding:8px;color:#e4e7ed}
+.practice-screen .practice-progress{display:grid;grid-template-columns:minmax(48px,1fr) auto auto;gap:8px 10px;align-items:center}
+.practice-progress>.bar{width:100%;min-width:0}
+.practice-progress .pts-chip{white-space:nowrap;font-size:.875rem;background:#7445f0;color:#fff;min-width:0;padding:4px 9px}
+.practice-progress .practice-streak{grid-column:1/-1;justify-self:end;font-size:.8125rem}
+.practice-screen .qcard{gap:16px;padding:20px 18px;background:#c6cbd6;min-width:0}
+.practice-screen .qcard>.label{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;color:#252838;font-size:.875rem}
+.practice-screen .qword{font-size:clamp(1.8rem,7vw,2.4rem);margin-block:8px;overflow-wrap:anywhere}
+.practice-screen #ans{background:#f6f7fc;color:#252838;font-size:1.125rem;min-height:56px;min-width:0;width:100%}
+.practice-screen .keys{justify-content:center;gap:6px}
+.practice-screen .keys button{min-height:48px;min-width:44px;font-size:1.125rem}
+.practice-screen .hintrow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.practice-screen .hintrow button{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.practice-screen .hintrow .btn-primary{flex:1 1 120px}
+.practice-screen .hintrow .btn-ghost{flex:1 1 90px}
+.practice-screen .fb{margin:0;text-align:left;overflow-wrap:anywhere}
+.practice-screen .flip{min-height:120px}
+.practice-screen button[data-act="next"],.practice-screen button[data-act="flip"],.practice-screen button[data-act="flash-no"],.practice-screen button[data-act="flash-yes"]{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.done-screen{gap:14px}
+.done-screen .done-heading{gap:6px}
+.done-screen .done-heading h1{font-size:clamp(1.7rem,7vw,2.2rem);overflow-wrap:anywhere}
+.done-screen .done-star{font-size:2rem}
+.done-screen .done-card{padding:20px 18px;gap:10px}
+.done-screen .done-pts{font-size:clamp(2.5rem,10vw,3.2rem)}
+.done-screen .done-stats{gap:10px;padding-top:12px;margin-top:0}
+.done-screen .done-stats b{font-size:1.5rem}
+.done-screen .tricky-card{background:#c6cbd6;gap:12px;padding:18px}
+.done-screen .tricky-card h2{font-size:1.25rem;line-height:1.25;color:#252838}
+.done-screen .tricky-item{background:#f6f7fc;gap:6px 12px;padding:12px;min-width:0}
+.tricky-item .tricky-q,.tricky-item .tricky-a{min-width:0;overflow-wrap:anywhere}
+.tricky-item .tricky-a{font-weight:700;color:#334d7d}
+.tricky-item .tricky-st{color:#414755}
+.tricky-arrow{color:#7445f0}
+.done-screen .done-pot{background:#c6cbd6;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px}
+.done-pot h2{font-size:1.25rem;overflow-wrap:anywhere}
+.done-pot .bar i{background:#4d6494}
+.done-pot p{overflow-wrap:anywhere}
+.done-screen .done-actions{gap:10px}
+.done-actions button{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.done-actions .btn-lg{min-height:56px}
+.done-actions .done-again{background:transparent;color:#e4e7ed;border:1.5px solid #b9a4e8;box-shadow:none}
+.done-actions>.btn-ghost{color:#e4e7ed;text-decoration:underline;text-underline-offset:4px}
+.tricky-card summary:focus-visible,.practice-screen .qcard :focus-visible{outline:3px solid #334d7d;outline-offset:3px}
+@media(max-width:360px){.practice-screen .qcard{padding:18px 14px}.done-screen .tricky-item{grid-template-columns:minmax(0,1fr)}.done-screen .done-pot{grid-template-columns:68px minmax(0,1fr);gap:12px}.done-screen .done-card{padding:18px 14px}}
+
+/* ---------- v53 dubbele woordjes in de lijsteditor (Claude; ter visuele beoordeling door ChatGPT) ---------- */
+.dup-note { border-left: 4px solid #775000; background: rgba(119, 80, 0, .09); border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; color: #252838; }
+.dup-note p { margin: 0; }
+.wtable tr.dup-row td input { box-shadow: inset 4px 0 0 #775000; background: #efe6cf; }
+
+/* ---------- v56 app installeren en meldingen (Claude; ter visuele beoordeling door ChatGPT) ---------- */
+.app-banner h3, .app-card h3 { margin: 0; }
+.app-card h4 { margin: 6px 0 0; font-size: 1rem; }
+.app-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.share-ico { display: inline-block; padding: 0 5px; border: 1.5px solid currentColor; border-radius: 6px; font-size: .85em; line-height: 1.3; }
+.app-ok { color: #166239; font-weight: 700; margin: 0; }
+.app-card select { min-height: 48px; }
+.app-details > summary { color: #e4e7ed; padding: 12px 4px; min-height: 48px; display: flex; align-items: center; }
+.app-details[open] > summary { margin-bottom: 8px; }

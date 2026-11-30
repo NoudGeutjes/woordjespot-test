@@ -29,11 +29,19 @@ function vakVlag(code) {
 /* ---------- schermen: welkom, inloggen, aansluiten ---------- */
 function viewWelcome() {
   return `<section class="access-welcome stack-lg">
-    <div class="welcome-hero">${brandMark(true,"h1")}<h2>Een rondje<br>voor je pot.</h2><p class="lead">Oefen je woordjes.<br>Spaar voor iets leuks.</p></div>
+    <div class="welcome-hero">${brandMark(true,"h1")}<h2>Oefen precies de woordjes van je toets.</h2><p class="lead">Oefen op jouw manier.<br>Spaar voor iets leuks.</p></div>
     <div class="welcome-jar" aria-hidden="true">${playfulJar(.55)}</div>
     <button class="btn-primary btn-block btn-lg" data-act="go-join">Ik heb een code <span aria-hidden="true">→</span></button>
     <button class="btn-ghost btn-block" data-act="go-auth">Ik ben ouder</button>
     <p class="small muted center">Je ouder zet de woordjes en je beloning klaar.</p>
+    <div class="card welcome-feats">
+      <h3>Zo werkt het</h3>
+      <ul>
+        <li><b>Je eigen woordjes.</b> Je ouder voegt de woordenlijst van je toets toe.</li>
+        <li><b>Oefen zoals jij wilt.</b> Draai kaartjes om, kies een antwoord of typ het zelf.</li>
+        <li><b>Spaar voor een prijs.</b> Met oefenen verdien je punten voor een beloning die je met je ouder afspreekt.</li>
+      </ul>
+    </div>
     <button class="linkbtn center-self" data-act="tour-open" data-v="parent">Hoe werkt Woordjespot?</button>
   </section>`;
 }
@@ -79,7 +87,7 @@ function viewHome() {
       <div class="kc-body">
         <div class="row between"><h2>${esc(k.name)}</h2><span class="small kc-pts"><span class="num">${p.points}</span><span class="muted"> / ${k.goal}</span></span></div>
         <div class="bar"><i style="width:${pct(p.points, k.goal)}%"></i></div>
-        <div class="row between small"><span class="muted kc-prize">🎁 ${esc(k.prize || "nog niet gekozen")}</span><span class="tags">${(k.langs || []).map(l => `<span class="tag">${vakVlag(l)}${esc(LANGS[l]?.code || l)}</span>`).join("")}</span></div>
+        <div class="row between small kc-details"><span class="muted kc-prize">🎁 ${esc(k.prize || "nog niet gekozen")}</span><span class="tags">${(k.langs || []).map(l => `<span class="tag">${vakVlag(l)}${esc(LANGS[l]?.code || l)}</span>`).join("")}</span></div>
       </div>${locked ? "" : `<span class="kc-go" aria-hidden="true">›</span>`}
     </${locked ? "div" : "button"}>`;
   }).join("");
@@ -93,7 +101,9 @@ function viewHome() {
       <p class="small muted">Elk punt dat jullie verdienen, gaat ook in deze pot. Help elkaar!</p>
       ${pot >= t.goal ? `<button class="btn-reward btn-block" data-act="claim-team">Samen-prijs claimen!</button>` : ""}
     </div>` : "";
-  return visualTopBar() + `<div class="stack-lg">${S.kids.length ? `<div class="page-heading"><h1>Wie gaat er<br>oefenen?</h1><p class="muted">Tik op je naam. Je pot wacht op je!</p></div>` : ""}<div class="kids">${cards}</div>${empty}${team}
+  // v56: uitnodiging om de app te installeren, en op een kindertelefoon onderaan de kaart "App en meldingen"
+  const app = isDevice() ? `<details class="app-details"${S.appOpen ? " open" : ""}><summary>📲 App en meldingen</summary>${appCardHtml()}</details>` : "";
+  return visualTopBar() + `<div class="stack-lg">${installBannerHtml()}${S.kids.length ? `<div class="page-heading"><h1>Wie gaat er oefenen?</h1></div>` : ""}<div class="kids">${cards}</div>${empty}${team}${app}
     <div class="footer small muted">${esc(S.family?.name || "")} · ${isParent() ? "ouder" : myKid() ? "telefoon van " + esc(kidById(myKid())?.name || "een kind") : "telefoon van een kind"} · <button class="linkbtn" data-act="ask-logout">Afmelden</button></div></div>`;
 }
 
@@ -122,8 +132,63 @@ function playfulJar(fill) {
   <rect x="49" y="28" width="113" height="32" rx="10" fill="url(#wp-lid)" stroke="#79e9ff" stroke-width="2"/>
   <ellipse cx="105" cy="28" rx="56" ry="12" fill="#36c9ff" stroke="#a4f1ff" stroke-width="2"/>
   <path d="M153 52 Q171 37 174 72" fill="none" stroke="#4263ff" stroke-width="7"/>
-  <g transform="translate(126 75) rotate(-13)"><rect width="77" height="48" rx="13" fill="white" stroke="#d6f45b" stroke-width="4"/><text x="38" y="21" text-anchor="middle" fill="#17172B" font-size="13" font-weight="800">Woordjes</text><text x="38" y="37" text-anchor="middle" fill="#4263FF" font-size="19" font-weight="800">pot</text></g>
+  <g transform="translate(126 75) rotate(-13)"><rect width="77" height="48" rx="13" fill="white" stroke="#d6f45b" stroke-width="4"/><image href="icons/logo.png" x="6" y="6" width="65" height="36" preserveAspectRatio="xMidYMid meet"/></g>
   </svg>`;
+}
+
+/* Bundel 1: laatst gestarte keuzes, per account/gezin/kind op dit apparaat. */
+const practiceMemory = new Map();
+function practiceMemoryKey() {
+  return S.family?.id && S.kidId ? "wp-last-practice-" + JSON.stringify([S.session?.user?.id || "device", S.family.id, S.kidId]) : null;
+}
+function practiceOptions(kid, lang) {
+  const k = kidById(kid);
+  return k && (k.langs?.length ? k.langs : ["en"]).includes(lang) ? listsFor(kid, lang, true) : [];
+}
+function selectedWordCount(ids) {
+  const pairs = new Set();
+  for (const id of ids) for (const w of S.lists[id]?.words || []) {
+    if (w.nl && w.vt) pairs.add(norm(w.vt) + "|" + norm(w.nl));
+  }
+  return pairs.size;
+}
+function lastPracticeChoice() {
+  const key = practiceMemoryKey();
+  const raw = key && (practiceMemory.get(key) || lsGet(key));
+  if (!raw || !Array.isArray(raw.lists) || !["flash", "mc", "type"].includes(raw.mode) || !["nl2vt", "vt2nl", "mix"].includes(raw.dir)) return null;
+  const available = new Set(practiceOptions(S.kidId, raw.lang).map(l => l.id));
+  const ids = [...new Set(raw.lists)].filter(id => available.has(id));
+  const changed = ids.length !== raw.lists.length;
+  return { lang: raw.lang, lists: ids, mode: raw.mode, dir: raw.dir, changed, count: selectedWordCount(ids) };
+}
+function startAndRememberPractice() {
+  const available = new Set(practiceOptions(S.kidId, S.sel.lang).map(l => l.id));
+  const ids = (S.sel.lists || []).filter(id => available.has(id));
+  if (ids.length !== (S.sel.lists || []).length || !selectedWordCount(ids)) {
+    S.sel.lists = ids; S.view = "kid"; render(); toast("Controleer je woordenlijsten: er is iets veranderd."); return;
+  }
+  const previous = S.practice;
+  startPractice();
+  if (S.view === "practice" && S.practice !== previous) {
+    const key = practiceMemoryKey(), choice = { lang: S.sel.lang, lists: ids.slice(), mode: S.practice.mode, dir: S.sel.dir };
+    if (key) { practiceMemory.set(key, choice); lsSet(key, choice); }
+  }
+}
+function focusPracticeChoices() {
+  const heading = document.getElementById("practice-choices");
+  heading?.scrollIntoView({ block: "start", behavior: "auto" }); heading?.focus({ preventScroll: true });
+}
+
+function repeatPracticeButton(last) {
+  const titles = last.lists.map(id => S.lists[id].title).join(" · ");
+  const mode = { flash: "Flitsen", mc: "Kiezen", type: "Typen" }[last.mode];
+  const code = LANGS[last.lang]?.code || last.lang;
+  const direction = { nl2vt: `NL → ${code}`, vt2nl: `${code} → NL`, mix: `NL ↔ ${code}` }[last.dir];
+  return `<button type="button" class="quick-practice" data-act="repeat-practice">
+    <span class="quick-repeat-icon" aria-hidden="true">↻</span>
+    <span class="quick-copy"><strong>Oefen opnieuw</strong><span class="small">${esc(titles)} · ${mode} · <span class="quick-direction">${esc(direction)}</span>${last.dir === "mix" ? " (door elkaar)" : ""}</span></span>
+    <span class="quick-repeat-arrow" aria-hidden="true">›</span>
+  </button>`;
 }
 
 /* ---------- kind ---------- */
@@ -133,7 +198,11 @@ function viewKid() {
   if (!langs.includes(S.sel.lang)) { S.sel.lang = langs[0]; S.sel.lists = null; }
   const L = LANGS[S.sel.lang] || LANGS.en;
   const lists = listsFor(k.id, S.sel.lang, true);
-  if (!S.sel.lists || !S.sel.lists.every(id => S.lists[id] && S.lists[id].lang === S.sel.lang)) S.sel.lists = lists.length ? [lists[0].id] : [];
+  const accessible = new Set(lists.map(l => l.id));
+  if (!S.sel.lists) S.sel.lists = lists.length ? [lists[0].id] : [];
+  else S.sel.lists = S.sel.lists.filter(id => accessible.has(id));
+  const wordCount = selectedWordCount(S.sel.lists), last = lastPracticeChoice();
+  const quick = last && !last.changed && last.count ? repeatPracticeButton(last) : "";
   const ready = k.goal > 0 && p.points >= k.goal, remaining = Math.max(0, k.goal - p.points);
   const capLeft = settings().dailyCap > 0 ? Math.max(0, settings().dailyCap - (p.day?.d === today() ? p.day.e : 0)) : null;
   const listHtml = lists.length ? lists.map(l => {
@@ -162,20 +231,14 @@ function viewKid() {
     ${isParent() ? `<div class="card small">Je bekijkt dit scherm als <b>ouder</b>. Oefen je hier, dan tellen de punten en woorden voor ${esc(k.name)}.</div>` : ""}
     ${ready ? `<div class="prize-ready stack"><h3>Gefeliciteerd, je hebt genoeg punten!</h3><p>${isParent() ? "Geef de prijs:" : "Laat je ouder de pincode invullen, dan krijg je:"} <b>${esc(k.prize)}</b></p><button class="btn-reward" data-act="claim-kid">Prijs claimen</button></div>` : ""}
     ${capLeft === 0 && !ready ? `<div class="card small"><b>Je hebt vandaag al ${settings().dailyCap} punten verdiend, het maximum!</b> Oefenen mag nog steeds. Raak je punten kwijt door een fout antwoord, dan kun je die vandaag weer terugverdienen.</div>` : ""}
+    ${quick}
     ${langs.length > 1 ? `<div class="seg">${langs.map(l => `<button data-act="set-lang" data-v="${l}" aria-pressed="${S.sel.lang === l}">${vakVlag(l)}<span>${esc(LANGS[l]?.name || l)}</span></button>`).join("")}</div>` : ""}
-    <section class="stack"><h3>Mijn woordenlijsten</h3><div class="listpick">${listHtml}</div></section>
+    <section class="stack"><h3 id="practice-choices" tabindex="-1">Mijn woordenlijsten</h3><div class="listpick">${listHtml}</div></section>
     <section class="stack"><h3>Kies je oefenvorm</h3>
       <div class="modes">${modes.map(([m, t, s, pt]) => `<button class="mode" data-act="set-mode" data-v="${m}" aria-pressed="${S.sel.mode === m}"><span class="mode-symbol" aria-hidden="true">${m === "flash" ? "▱ A" : m === "mc" ? "☷" : "⌨"}</span><span class="mode-copy"><b>${t}</b><span>${s}</span></span><em>${pt} pt</em></button>`).join("")}</div>
       <div class="seg">${dirs.map(([d, t]) => `<button data-act="set-dir" data-v="${d}" aria-pressed="${S.sel.dir === d}">${t}</button>`).join("")}</div>
     </section>
-    <details class="card small"><summary>Hoe verdien je punten?</summary><ul class="history mt-2">
-      <li>Goed = punten erbij. Fout bij Kiezen of Typen = een paar eraf, nooit onder nul.</li>
-      <li>🔥 5 goed op rij = dubbele punten.</li>
-      <li>Eerst fout en daarna 3× goed = +15 bonus.</li>
-      <li>De bonussen en "gekend" tellen bij Kiezen en Typen. Bij Flitsen kijk je jezelf na, daarom telt dat niet mee.</li>
-      ${capLeft !== null && capLeft > 0 ? `<li>Vandaag kun je nog ${capLeft} punten verdienen.</li>` : ""}
-      ${p.bestStreak ? `<li>Jouw langste reeks: ${p.bestStreak} goed op rij.</li>` : ""}</ul></details>
-    <div class="sticky-start"><button class="btn-primary btn-block btn-lg" data-act="start" ${S.sel.lists.length ? "" : "disabled"}>Start rondje${S.sel.lists.length > 1 ? ` · ${S.sel.lists.length} lijsten` : ""}</button></div>
+    <div class="sticky-start"><button class="btn-primary btn-block btn-lg" data-act="start" ${wordCount ? "" : "disabled"}>Start ronde</button></div>
     ${othersHtml}
     ${p.claims?.length ? `<section class="stack"><div class="label">Verdiende prijzen</div><ul class="history small">${p.claims.slice(-5).reverse().map(c => `<li>${esc(c.prize)} <span class="muted">(${esc(c.at)})</span></li>`).join("")}</ul></section>` : ""}
     ${!back ? `<div class="footer small muted"><button class="linkbtn" data-act="ask-logout">Afmelden</button></div>` : ""}
@@ -200,6 +263,7 @@ function modalHtml() {
 }
 
 function render() {
+  if (AS.cur && (S.view !== "edit" || S.edit !== AS.cur)) leaveEdit();   // lijsteditor verlaten: concept afronden (js/lijstopslag.js)
   const v = S.view;
   const html = v === "loading" ? `<div class="welcome-hero state-screen">${brandMark(true)}<div class="loading" role="status"><span class="spin" aria-hidden="true"></span> Je woordjes komen eraan…</div><p class="muted">Een momentje, we zijn ermee bezig.</p><div class="loading-skeleton" aria-hidden="true"><i></i><i></i><i></i></div></div>`
     : v === "error" ? visualTopBar() + `<div class="card stack state-screen" role="alert"><span class="state-symbol" aria-hidden="true">↻</span><h1>Even opnieuw proberen</h1><p class="muted">${esc(S.err)}</p><button class="btn-primary" data-act="retry">Opnieuw proberen</button></div>`

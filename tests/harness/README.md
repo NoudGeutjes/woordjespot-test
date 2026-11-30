@@ -43,3 +43,14 @@ su postgres -c "psql -q -d wp -f tests/kidcode.sql"   # oude functies kid_unlock
 
 ## Vlag bij Vak in de lijsteditor (sinds v43)
 `node vlag.mjs <poort>`: in een nieuwe lijst onder Frans het vak op Duits zetten; de vlag bij "Vak" wordt meteen de Duitse (één vlag), en de ingevulde naam van de lijst blijft staan.
+
+## Automatisch opslaan (sinds v46)
+`node autosave.mjs <poort> <uitmap>`: bestaande en nieuwe lijst, snel typen (één update), precies één insert, kinderen los/alles/niemand, halve rijen, vak-vraag in de balk, plaktekst als concept, hertekenen, verlaten/verversen/herstel, offline en weer online, serverfout, geen rechten, mislukte lokale opslag (+ vertrekwaarschuwing), traag antwoord, antwoord kwijt na insert, ander account/uitloggen, conflict en verwijderd elders, verwijderen tijdens wachten, database zonder `rev`, scanner-import, 320/390 licht/donker. Alle controles moeten `ok` zijn (`fout: []`). Storingen in de nep-Supabase: `window.FAKE_DELAY/FAKE_OFFLINE/FAKE_FAIL/FAKE_DENY/FAKE_LOSE_ONCE`, `?norev=1`.
+
+## Dubbele woordjes en Start ronde (sinds v53)
+`node dubbel.mjs <poort> <uitmap>`: bestaande lijst zonder dubbele geeft geen melding; plakken met al bestaande woorden (ook met andere hoofdletters/spaties) geeft de toast "… waarvan N dubbel", de melding met het aantal en alleen de herhalingen gemarkeerd; Dubbele weghalen houdt de eerste en slaat op; Laten staan blijft onthouden bij opnieuw openen, tot er nog een dubbele bijkomt; scanner-import noemt het meteen; kindscherm: lijstkaart telt alle regels, Start ronde zonder telling, een rondje zonder dubbele; 320/390 donker zonder horizontale scroll. Moet `20/20 ok` geven.
+
+## App installeren en meldingen (sinds v56)
+`node meldingen.mjs <poort> <uitmap>`: Android-uitleg en installeerknop (ingevulde velden blijven staan), meldingen aanzetten (toestemming, sleutel via init, abonnement, `push_save`), uur en kinderen kiezen, testmelding, alles uit = afmelden, toestemming geweigerd/geblokkeerd, voorkeuren van de server en herstellen, kindertelefoon (uitnodiging, Niet nu, kaart onderaan, lijstmelding), rondje klaar → `practice_done`, uitloggen → `push_remove`, iPhone in Safari en als app, computer, 320/390 zonder horizontale scroll, uitleg stap 7. Moet `43/43 ok` geven.
+Database: na `supa-stub.sql` + `schema.sql`: `psql -d wp -f tests/push.sql` → `PUSH OK`.
+Edge Function: `deno run -A tests/meldingen/test.ts` (zie de kop van dat bestand) → `MELDINGEN OK` (echte versleuteling, ontsleuteld door een nep-pushdienst).

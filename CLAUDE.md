@@ -40,6 +40,7 @@ De bestaande technische instructies hieronder blijven gelden voor appwijzigingen
 - Twee ouders delen één account (de oudercode is vervallen in versie 16).
 - Meldingen bij een nieuw ouderaccount of nieuw gezin: triggers `notify_new_user` / `notify_new_parent` → `send_mail` (Resend via pg_net, sleutel in Vault als `resend_api_key`). Een mislukte mail mag een aanmelding nooit tegenhouden.
 - Mail aan ouders als een kind het puntendoel haalt of de samen-pot vol raakt: vanuit `save_answers` → `send_family_mail` / `team_goal_check` (zelfde Resend-sleutel en afzender). Eén mail per keer dat een pot vol raakt (`progress.data.goalMailed`, `families.goal_mail_spent`); punten die een ouder geeft, sturen geen mail. Uit te zetten per gezin bij Beheer → Instellingen (`settings.goalMail`).
+- Meldingen op de telefoon (sinds v56, Web Push): voorkeuren per toestel in `push_subs` (`push_save`, `push_mine`, `push_remove`, `push_test`). Versturen: `push_family` → `push_dispatch` → pg_net → Edge Function `supabase/functions/meldingen` (uitrollen met verify_jwt **uit**; maakt zelf de VAPID-sleutels aan in `push_keys` bij de eerste actie "init"). Soorten: doel/samen-pot gehaald (`save_answers`, `team_goal_check`), kind klaar (`practice_done`), nieuwe lijst (`push_lists_due`, cron elke 5 min, 10 min na aanmaken), herinnering (`push_remind`, cron elk uur). Log in `push_log`. Zie `docs/app-en-meldingen-v56.md`.
 - Opmaak van de mails die ouders krijgen (bevestigen, wachtwoord): `supabase/mails/`, te plakken in Supabase → Authentication → Emails → Templates.
 - Geen e-mailadressen in de code zetten: de repository is openbaar.
 
@@ -57,6 +58,7 @@ De app-code is verdeeld over gewone scripts (geen modules, geen build-stap) die 
 - `js/schermen.js` – welkom, inloggen, aansluiten, home, kind, vensters, `render()`, prijzen, foto, confetti
 - `js/oefenen.js` – nakijken (`check`), vragen, punten en bonussen (`BASE`, `award`), oefen- en eindscherm
 - `js/beheer.js` – Beheer (kinderen, codes, telefoons, oefentijd, lijsten, plakken)
+- `js/meldingen.js` (sinds v56) – app installeren (uitnodiging, knop, iPhone-uitleg) en meldingen op de telefoon (kaart "App en meldingen", `pushDone`, `pushForget`)
 - `js/acties.js` – alle klikken en formulieren
 - `app.js` – nieuwe versie herkennen (`checkVersion`) en de app starten; moet als laatste en moet `app.js` heten
 Regels: code die direct bij het laden draait mag alleen namen uit hetzelfde of een eerder bestand gebruiken (binnen functies maakt de volgorde niet uit). Geen namen gebruiken die de browser al heeft (zoals `open`, `close`, `name`, `top`, `status`). Een nieuw bestand ook in `index.html` en in `SHELL` in `sw.js` zetten, en alle `?v=` samen ophogen.

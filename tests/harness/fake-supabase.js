@@ -15,11 +15,12 @@
     members: [{ user_id: "u1", family_id: FID, role, kid_id: null, unlocked: role === "device" ? (Q.get("locked") ? [] : [K1]) : null }],
     kids: [
       { id: K1, family_id: FID, name: Q.get("name") || "Sam", color: +(Q.get("color") || 0), avatar: "🦊", goal: +(Q.get("goal") ?? 500), prize: Q.has("prize") ? Q.get("prize") : "Een bioscoopkaartje", langs: (Q.get("langs") || "fr,en").split(","), sort: 0, created_at: "1" },
-      ...(Q.get("kids") === "1" ? [] : [{ id: K2, family_id: FID, name: "Robin", color: 2, avatar: "🐼", goal: 300, prize: "Pizza", langs: ["en"], sort: 1, created_at: "2" }])
+      ...(Q.get("kids") === "1" ? [] : [{ id: K2, family_id: FID, name: "Robin", color: 2, avatar: "🐼", goal: 300, prize: "Pizza", langs: ["en"], sort: 1, created_at: "2" }]),
+      ...(Q.get("kids") === "3" ? [{ id: "kid3", family_id: FID, name: "Noor", color: 3, avatar: "🦄", goal: 300, prize: "Zak pepernoten", langs: ["fr", "en"], sort: 2, created_at: "3" }] : [])
     ],
     lists: [
-      ...Array.from({ length: nLists }, (_, i) => ({ id: "l" + i, family_id: FID, kid_id: null, lang: "fr", title: i === 0 && longTitle ? longTitle : `Frans H${i + 1} woordenlijst ${"AB"[i % 2]}`, words: words(8, fr), active: true, created_at: String(10 - i) })),
-      { id: "le", family_id: FID, kid_id: null, lang: "en", title: "Engels Unit 2 Study box", words: words(6, en), active: true, created_at: "3" }
+      ...Array.from({ length: nLists }, (_, i) => ({ id: "l" + i, family_id: FID, kid_id: null, lang: "fr", title: i === 0 && longTitle ? longTitle : `Frans H${i + 1} woordenlijst ${"AB"[i % 2]}`, words: words(8, fr), active: true, created_at: String(10 - i), ...(Q.get("norev") ? {} : { rev: 0 }) })),
+      { id: "le", family_id: FID, kid_id: null, lang: "en", title: "Engels Unit 2 Study box", words: words(6, en), active: true, created_at: "3", ...(Q.get("norev") ? {} : { rev: 0 }) }
     ],
     progress: [
       { kid_id: K1, family_id: FID, admin_rev: 0, data: { points: +(Q.get("pts") ?? 340), total: 900, teamEarned: 200, bestStreak: 4, day: { d: today(), e: 25 }, words: { "fr:le chien": { m: 1, s: 3 } }, claims: [] } },
@@ -28,10 +29,10 @@
   };
   window.FAKE_DB = db; window.FAKE_LOG = [];
   function qb(table) {
-    let rows = () => db[table] || [], filters = [], single = 0, op = "select", payload = null, head = false;
+    let rows = () => db[table] || [], filters = [], cols = [], single = 0, op = "select", payload = null, head = false;
     const api = {
       select(_c, o) { if (o?.head) head = true; return api; },
-      eq(c, v) { filters.push(r => r[c] === v); return api; },
+      eq(c, v) { cols.push(c); filters.push(r => r[c] === v); return api; },
       in(c, v) { filters.push(r => v.includes(r[c])); return api; },
       order() { return api; }, limit() { return api; },
       single() { single = 1; return api; }, maybeSingle() { single = 2; return api; },
@@ -40,14 +41,25 @@
       upsert(p) { op = "insert"; payload = p; return api; },
       delete() { op = "delete"; return api; },
       then(res, rej) {
-        window.FAKE_LOG.push({ table, op, payload });
+        window.FAKE_LOG.push({ table, op, payload: payload && JSON.parse(JSON.stringify(payload)), cols: cols.slice() });
+        // v46: storingen nabootsen voor automatisch opslaan (alleen lijsten/kinderen schrijven)
+        const w = op !== "select" && (table === "lists" || table === "kids");
+        const later = r => new Promise(ok => setTimeout(() => ok(r), w ? (window.FAKE_DELAY || 0) : 0)).then(res, rej);
+        if (w && window.FAKE_OFFLINE) return later({ data: null, error: { message: "TypeError: Failed to fetch", code: "" } });
+        if (w && window.FAKE_FAIL) return later({ data: null, error: { message: "Interne fout", code: "500" } });
+        if (w && window.FAKE_DENY) return later({ data: null, error: { message: "new row violates row-level security policy for table \"lists\"", code: "42501" } });
+        if (table === "lists" && Q.get("norev") && cols.includes("rev")) return later({ data: null, error: { message: "column lists.rev does not exist", code: "42703" } });
         let out = rows().filter(r => filters.every(f => f(r)));
-        if (op === "insert") { (db[table] ||= []).push(...[].concat(payload)); out = [].concat(payload); }
-        if (op === "update") out.forEach(r => Object.assign(r, payload));
+        if (op === "insert" && table === "lists" && [].concat(payload).some(p => p.id && rows().some(r => r.id === p.id)))
+          return later({ data: null, error: { message: "duplicate key value violates unique constraint \"lists_pkey\"", code: "23505" } });
+        if (op === "insert") { const add = [].concat(payload).map(p => table === "lists" ? { created_at: new Date().toISOString(), ...(Q.get("norev") ? {} : { rev: 0 }), ...p } : p); (db[table] ||= []).push(...add); out = add; }
+        if (op === "update") out.forEach(r => { Object.assign(r, payload); if (table === "lists" && !Q.get("norev")) r.rev = (r.rev || 0) + 1; });
         if (op === "delete") db[table] = rows().filter(r => !out.includes(r));
         let data = JSON.parse(JSON.stringify(out));
         if (single) data = data[0] ?? null;
         const r = { data, error: single === 1 && !data ? { message: "geen rij" } : null, count: out.length };
+        if (w && window.FAKE_LOSE_ONCE) { window.FAKE_LOSE_ONCE = false; return later({ data: null, error: { message: "TypeError: Failed to fetch", code: "" } }); }  // wel opgeslagen, antwoord kwijt
+        if (w) return later(r);
         return Promise.resolve(head ? { count: out.length, error: null } : r).then(res, rej);
       }
     };
@@ -94,7 +106,9 @@
         from: qb,
         rpc: async (n, a) => { window.FAKE_LOG.push({ rpc: n, args: a });
           if (n === "kid_unlock") { await new Promise(r => setTimeout(r, +(Q.get("delay") || 0))); if (window.FAKE_NETFAIL) throw new TypeError("Failed to fetch"); }
+          if (window.FAKE_RPC?.[n]) return { data: window.FAKE_RPC[n](a || {}), error: null };   // v56: per test eigen antwoorden
           const f = rpcs[n]; return f ? { data: f(a || {}), error: null } : { data: null, error: { message: "onbekend: " + n } }; },
+        functions: { invoke: async (n, o) => { window.FAKE_LOG.push({ fn: n, body: o?.body }); return window.FAKE_FN ? window.FAKE_FN(n, o?.body) : { data: null, error: { message: "geen functie" } }; } },
         storage: { from: () => ({ upload: async () => ({ error: null }), getPublicUrl: () => ({ data: { publicUrl: "" } }) }) },
         channel: () => ({ on() { return this; }, subscribe() { return this; } }), removeChannel() {}
       };
