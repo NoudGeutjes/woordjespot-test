@@ -101,6 +101,7 @@ function pushErrMsg(e) {
   const m = String(e?.message || e || "");
   if (e?.name === "AbortError" || /push service/i.test(m)) {
     if (navigator.brave) return "Brave blokkeert meldingen. Zet in Brave bij Instellingen → Privacy en beveiliging \"Google-services gebruiken voor pushberichten\" aan, herstart Brave en probeer het opnieuw. Of gebruik Chrome of Edge.";
+    if (/Edg\//.test(UA)) return "Edge kon zich niet aanmelden bij de meldingendienst van Windows. Kijk in Windows bij Instellingen → Systeem → Meldingen of meldingen aan staan (ook voor Microsoft Edge), zet een VPN of adblocker even uit en probeer het opnieuw. Lukt het niet, probeer het dan in Chrome of op een telefoon.";
     return "Je browser kon zich niet aanmelden bij zijn meldingendienst. Dat komt meestal door een adblocker, VPN, firewall of schoolnetwerk dat dit blokkeert, of door een browser zonder meldingendienst (zoals Brave of Opera). Probeer het op een ander netwerk of in Chrome of Edge.";
   }
   if (e?.name === "NotAllowedError") return "Meldingen zijn geblokkeerd voor Woordjespot. Zet ze aan via het slotje naast het adres (of in de instellingen van je telefoon).";
