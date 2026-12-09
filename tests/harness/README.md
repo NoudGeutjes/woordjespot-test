@@ -57,3 +57,6 @@ Edge Function: `deno run -A tests/meldingen/test.ts` (zie de kop van dat bestand
 
 ## Woordjes uit de scanner (sinds v61)
 `node scanner.mjs <poort> <uitmap>`: scannerkaart bij een nieuwe én bestaande lijst; "Open de scanner" onthoudt de lijst (`wp-scan-to`); woordjes via `#import=` (ook als de app al openstond: `hashchange`) komen onderaan die lijst en worden opgeslagen, ook een tweede bladzijde; nieuwe lijst houdt naam en kind na opnieuw laden; zonder bekende lijst het keuzescherm (nieuwe lijst met titel uit de scanner, bestaande lijst met hetzelfde vak eerst, weggooien); verlopen import (6 uur) genegeerd; kindertelefoon toont niets; tweede tabblad sluit de oude editor; 320/390 zonder horizontale scroll. Moet `32/32 goed, 0 fouten` geven.
+
+## Lijstkeuze per kind (sinds v63)
+`node lijstkeuze.mjs <poort> <uitmap>`: op een kindertelefoon en als ouder blijft de keuze op het kindscherm (vak, lijsten per vak, oefenvorm, richting) per kind staan na ← Terug, een ander kind, en de app opnieuw openen (localStorage `wp-sel:<gezin>:<kind>`); andere kinderen hun eigen keuze; verdwenen lijst valt terug op de eerste. Moet `"ok": 18, "bad": 0` geven.
