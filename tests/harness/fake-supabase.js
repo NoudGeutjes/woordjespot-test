@@ -12,7 +12,7 @@
   const longTitle = Q.get("longlist") ? "Frans hoofdstuk 3 Magazine Paroles: vrije tijd, sport, muziek en uitgaan in het weekend" : null;
   const db = {
     families: [{ id: FID, name: "Testgezin", settings: { dailyCap: +(Q.get("cap") || 0) }, join_code: "TEST27" }],
-    members: [{ user_id: "u1", family_id: FID, role, kid_id: null, unlocked: role === "device" ? (Q.get("locked") ? [] : [K1]) : null }],
+    members: role === "none" ? [] : [{ user_id: "u1", family_id: FID, role, kid_id: null, unlocked: role === "device" ? (Q.get("locked") ? [] : [K1]) : null }],
     kids: [
       { id: K1, family_id: FID, name: Q.get("name") || "Sam", color: +(Q.get("color") || 0), avatar: "🦊", goal: +(Q.get("goal") ?? 500), prize: Q.has("prize") ? Q.get("prize") : "Een bioscoopkaartje", langs: (Q.get("langs") || "fr,en").split(","), sort: 0, created_at: "1" },
       ...(Q.get("kids") === "1" ? [] : [{ id: K2, family_id: FID, name: "Robin", color: 2, avatar: "🐼", goal: 300, prize: "Pizza", langs: ["en"], sort: 1, created_at: "2" }]),
@@ -28,6 +28,10 @@
     ]
   };
   window.FAKE_DB = db; window.FAKE_LOG = [];
+  // v64: ?role=none = nog niet ingelogd (welkomstscherm); inloggen met code (123456 is goed) en koppelen (111111 = code, LINK… = koppellink)
+  let session = role === "none" ? null : { user: { id: "u1", is_anonymous: role !== "parent" } };
+  const addMember = (uid, r) => { if (!db.members.some(m => m.user_id === uid)) db.members.push({ user_id: uid, family_id: FID, role: r, kid_id: null, unlocked: [] }); };
+  if (Q.get("waiting")) window.FAKE_WAITING = [{ id: "pw1", device: "Android-telefoon (Pixel 8) · Chrome", at: new Date().toISOString() }];
   function qb(table) {
     let rows = () => db[table] || [], filters = [], cols = [], single = 0, op = "select", payload = null, head = false;
     const api = {
@@ -68,6 +72,21 @@
   const rpcs = {
     hello_device: () => null, family_devices: () => [], kids_with_pin: () => [K1, K2], my_status: () => "ok",
     family_codes: () => ({ join_code: "TEST27", kids: null }),
+    pair_new: a => ({ id: "pc" + (window.FAKE_PN = (window.FAKE_PN || 0) + 1), code: a.p_kind === "link" ? "ABCDEFGHJKLMNPQRSTUV" : "482915", kind: a.p_kind, expires_at: new Date(Date.now() + 6e5).toISOString() }),
+    pair_check: () => window.FAKE_CHECK || { status: "open" },
+    pair_drop: () => null,
+    pair_waiting: () => window.FAKE_WAITING || [],
+    pair_decide: a => { window.FAKE_WAITING = (window.FAKE_WAITING || []).filter(x => x.id !== a.p_id); return a.p_ok ? "ok" : "nee"; },
+    pair_claim: a => {
+      if (a.p_code === "111111") { addMember(session.user.id, "device"); return "ok"; }
+      if (/^LINK/i.test(a.p_code)) { window.FAKE_PAIR = "wacht"; return "wacht"; }
+      return "fout";
+    },
+    pair_status: () => {
+      if (window.FAKE_APPROVE) { window.FAKE_APPROVE = false; window.FAKE_PAIR = null; addMember(session.user.id, "device"); }
+      return db.members.some(m => m.user_id === session?.user.id) ? "ok" : window.FAKE_PAIR || null;
+    },
+    pair_cancel: () => { window.FAKE_PAIR = null; return null; },
     kid_lock: () => null,
     kid_unlock: a => {
       const D = (window.FAKE_DEV ||= { fails: 0, until: 0 }), codes = { kid1: "2468", kid2: "0123" };
@@ -99,7 +118,15 @@
     createClient() {
       return {
         auth: {
-          getSession: async () => ({ data: { session: { user: { id: "u1", is_anonymous: role !== "parent" } } } }),
+          getSession: async () => ({ data: { session } }),
+          signInAnonymously: async () => { window.FAKE_LOG.push({ auth: "anon" }); session = { user: { id: "anon1", is_anonymous: true } }; return { data: { session }, error: null }; },
+          signInWithOtp: async a => { window.FAKE_LOG.push({ auth: "otp", args: a }); return { error: window.FAKE_OTP_ERR ? { message: window.FAKE_OTP_ERR } : null }; },
+          verifyOtp: async a => {
+            window.FAKE_LOG.push({ auth: "verify", args: a });
+            if (a.token !== "123456") return { data: null, error: { message: "Token has expired or is invalid" } };
+            session = { user: { id: "p1", is_anonymous: false } }; addMember("p1", "parent"); return { data: { session }, error: null };
+          },
+          signInWithPassword: async () => ({ error: { message: "Invalid login credentials" } }),
           onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
           signOut: async () => ({ error: null })
         },

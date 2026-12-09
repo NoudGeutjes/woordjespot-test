@@ -19,10 +19,11 @@ select public.create_family('Test', '1234');
 reset role;
 insert into public.kids(id, family_id, name, langs, goal, prize, sort) select '00000000-0000-0000-0000-00000000d001', id, 'Daan', '{fr,en}', 100, 'Ijsje', 1 from public.families;
 insert into public.kids(id, family_id, name, langs, goal, prize, sort) select '00000000-0000-0000-0000-00000000d002', id, 'Emma', '{de,en}', 100, 'Boek', 2 from public.families;
--- telefoon doet mee met de gezinscode
-select join_code as jc from public.families \gset
-set role authenticated; set request.uid = '00000000-0000-0000-0000-0000000000b1';
-select public.join_family(:'jc');
+-- telefoon doet mee met een koppelcode (sinds v64; de gezinscode is vervallen)
+set role authenticated; set request.uid = '00000000-0000-0000-0000-0000000000a1';
+select public.pair_new('code')->>'code' as jc \gset
+set request.uid = '00000000-0000-0000-0000-0000000000b1';
+select public.pair_claim(:'jc', 'Testtelefoon');
 reset role;
 
 -- nog geen sleutels: geen openbare sleutel, versturen wordt gelogd maar niet verstuurd

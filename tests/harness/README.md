@@ -23,6 +23,10 @@ Vergelijk `routes.json` van de PR met die van `main` (twee checkouts op twee poo
 ## Zonder geheime code (sinds v37)
 `node geencode.mjs <poort> <uitmap>`: op je naam tikken opent meteen het kind (geen venster, geen 🔒), ← Terug, volgende keer vanzelf open, punten gaan naar `save_answers`, Beheer en uitleg noemen geen geheime code meer. (`code.mjs` voor de v32-code is vervallen.)
 
+## Koppelen en inloggen met een code (sinds v64)
+`node koppel.mjs <poort> <uitmap> [qr.y4m]`: welkom → Ik ben een kind → koppelcode (fout/goed), koppellink met wachten en toestaan, oude `#code=`-link, ouder: Telefoon toevoegen (QR, cijfers, link, gekoppeld, verlopen, intrekken), wachtende telefoon op home en bij Instellingen, inloggen met code per mail (ook na herladen), wachtwoord nog mogelijk, uitleg ouderstap 4, 320/390 licht/donker. Met een y4m-video van een QR-code (`--use-file-for-fake-video-capture`) wordt ook het scannen met de camera getest; maken: QR als gif uit `vendor/qrcode.js`, dan `ffmpeg -i qr.gif -vf "scale=360:360:flags=neighbor,pad=640:480:(ow-iw)/2:(oh-ih)/2:white,format=yuv420p,loop=30:1:0" -r 10 -frames:v 30 qr.y4m`.
+Database: `tests/koppel.sql` (eindigt met KOPPEL OK), net als `tests/push.sql`.
+
 ## Database
 ```sh
 service postgresql start
