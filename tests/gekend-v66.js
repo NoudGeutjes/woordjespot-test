@@ -1,0 +1,12 @@
+const fs=require('fs');let src=fs.readFileSync(''+require('path').join(__dirname,'../js/oefenen.js')+'','utf8').replace('"use strict";','');
+globalThis.TODAY="2026-12-11"; const today=()=>TODAY;
+eval(src.split('function buildQueue')[0]+';globalThis.isKnown=isKnown;globalThis.knownFor=knownFor;globalThis.knownAny=knownAny;');
+const t=(n,c)=>console.log((c?"ok  ":"FOUT")+" "+n);
+t("oud m zonder datum = gekend NL→vt", isKnown({m:true},"nl2vt"));
+t("oud m telt niet voor vt→NL", !isKnown({m:true},"vt2nl"));
+t("vt→NL apart", isKnown({mr:true,dr:"2026-12-01"},"vt2nl") && !isKnown({mr:true,dr:"2026-12-01"},"nl2vt"));
+t("21 dagen nog gekend", isKnown({m:true,d:"2026-11-20"},"nl2vt"));
+t("22 dagen niet meer", !isKnown({m:true,d:"2026-11-19"},"nl2vt"));
+t("mix vraagt beide", !knownFor({m:true,d:"2026-12-10"},"mix") && knownFor({m:true,d:"2026-12-10",mr:true,dr:"2026-12-10"},"mix"));
+t("knownAny", knownAny({mr:true,dr:"2026-12-10"}) && !knownAny({}));
+t("leeg", !isKnown(undefined,"nl2vt"));
