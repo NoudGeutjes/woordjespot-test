@@ -1,12 +1,20 @@
 const fs=require('fs');let src=fs.readFileSync(''+require('path').join(__dirname,'../js/oefenen.js')+'','utf8').replace('"use strict";','');
 globalThis.TODAY="2026-12-11"; const today=()=>TODAY;
-eval(src.split('function buildQueue')[0]+';globalThis.isKnown=isKnown;globalThis.knownFor=knownFor;globalThis.knownAny=knownAny;');
+eval(src.split('function buildQueue')[0]+';globalThis.isKnown=isKnown;globalThis.isDue=isDue;globalThis.dueFor=dueFor;globalThis.knownFor=knownFor;globalThis.knownAny=knownAny;');
 const t=(n,c)=>console.log((c?"ok  ":"FOUT")+" "+n);
 t("oud m zonder datum = gekend NL→vt", isKnown({m:true},"nl2vt"));
 t("oud m telt niet voor vt→NL", !isKnown({m:true},"vt2nl"));
-t("vt→NL apart", isKnown({mr:true,dr:"2026-12-01"},"vt2nl") && !isKnown({mr:true,dr:"2026-12-01"},"nl2vt"));
-t("21 dagen nog gekend", isKnown({m:true,d:"2026-11-20"},"nl2vt"));
-t("22 dagen niet meer", !isKnown({m:true,d:"2026-11-19"},"nl2vt"));
+t("vt→NL apart", isKnown({mr:true,dr:"2026-12-10"},"vt2nl") && !isKnown({mr:true,dr:"2026-12-10"},"nl2vt"));
+// v67: herhalen na 3, 7, 14, 30, daarna 60 dagen (stap r / rr)
+t("stap 0: 2 dagen nog gekend", isKnown({m:true,d:"2026-12-09"},"nl2vt"));
+t("stap 0: na 3 dagen herhalen", !isKnown({m:true,d:"2026-12-08"},"nl2vt") && isDue({m:true,d:"2026-12-08"},"nl2vt"));
+t("stap 1: 6 dagen gekend, 7 herhalen", isKnown({m:true,r:1,d:"2026-12-05"},"nl2vt") && isDue({m:true,r:1,d:"2026-12-04"},"nl2vt"));
+t("stap 3: 30 dagen", isKnown({m:true,r:3,d:"2026-11-12"},"nl2vt") && isDue({m:true,r:3,d:"2026-11-11"},"nl2vt"));
+t("stap 9 = 60 dagen", isKnown({m:true,r:9,d:"2026-10-13"},"nl2vt") && isDue({m:true,r:9,d:"2026-10-12"},"nl2vt"));
+t("rr apart van r", isKnown({mr:true,rr:2,dr:"2026-12-01"},"vt2nl") && isDue({mr:true,dr:"2026-12-01"},"vt2nl"));
+t("niet gekend = niet herhalen", !isDue({s:2},"nl2vt") && !isDue(undefined,"nl2vt"));
+t("oud zonder datum: niet herhalen", !isDue({m:true},"nl2vt"));
+t("dueFor mix: één richting genoeg", dueFor({m:true,d:"2026-12-01",mr:true,dr:"2026-12-11"},"mix") && !dueFor({m:true,d:"2026-12-11"},"mix"));
 t("mix vraagt beide", !knownFor({m:true,d:"2026-12-10"},"mix") && knownFor({m:true,d:"2026-12-10",mr:true,dr:"2026-12-10"},"mix"));
 t("knownAny", knownAny({mr:true,dr:"2026-12-10"}) && !knownAny({}));
 t("leeg", !isKnown(undefined,"nl2vt"));

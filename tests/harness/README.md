@@ -27,6 +27,9 @@ Vergelijk `routes.json` van de PR met die van `main` (twee checkouts op twee poo
 `node koppel.mjs <poort> <uitmap> [qr.y4m]`: welkom → Ik ben een kind → koppelcode (fout/goed), koppellink met wachten en toestaan, oude `#code=`-link, ouder: Telefoon toevoegen (QR, cijfers, link, gekoppeld, verlopen, intrekken), wachtende telefoon op home en bij Instellingen, inloggen met code per mail (ook na herladen), wachtwoord nog mogelijk, uitleg ouderstap 4, 320/390 licht/donker. Met een y4m-video van een QR-code (`--use-file-for-fake-video-capture`) wordt ook het scannen met de camera getest; maken: QR als gif uit `vendor/qrcode.js`, dan `ffmpeg -i qr.gif -vf "scale=360:360:flags=neighbor,pad=640:480:(ow-iw)/2:(oh-ih)/2:white,format=yuv420p,loop=30:1:0" -r 10 -frames:v 30 qr.y4m`.
 Database: `tests/koppel.sql` (eindigt met KOPPEL OK), net als `tests/push.sql`.
 
+## Uitspreken en herhalen (sinds v67)
+`node herhalen.mjs <poort> <uitmap>`: `isDue`/`REVIEW_DAYS`/`speakText`/`canSpeak`, lijstkaart "🔁 N herhalen", melding "Herhaling" bij Kiezen/Typen, volle punten en volgende stap (r/rr) bij goed, halve punten voor een gekend woord dat nog niet aan de beurt is, fout = niet meer gekend, oud gekend woord zonder datum blijft gekend, eindscherm, Flitsen telt niet, 🔊 Luister met nep-spraak (wanneer de knop er is, stemkeuze, geen stem, Latijn) en de uitleg. Logica zonder browser: `node tests/gekend-v66.js`.
+
 ## Database
 ```sh
 service postgresql start
