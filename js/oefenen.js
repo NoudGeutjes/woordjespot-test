@@ -17,8 +17,14 @@ const REVIEW_DAYS = [3, 7, 14, 30, 60];
 const daysSince = d => d ? Math.round((Date.parse(today()) - Date.parse(d)) / 864e5) : 0;
 const dirKeys = dir => dir === "vt2nl" ? { s: "sr", m: "mr", d: "dr", r: "rr" } : { s: "s", m: "m", d: "d", r: "r" };
 const reviewDays = (st, dir) => REVIEW_DAYS[Math.min(Math.max(0, st?.[dirKeys(dir).r] || 0), REVIEW_DAYS.length - 1)];
+// v70: een woord dat al gekend was vóór v66 (m zonder datum en nooit in de andere richting geoefend) gold toen voor
+// beide richtingen; het telt dus ook als gekend voor vreemde taal → NL (en bij "door elkaar"). Bij het eerstvolgende
+// antwoord wordt dat vastgelegd in mr (upgradeLegacy), zodat het niet verloren gaat als d een datum krijgt.
+const legacyKnown = st => !!st?.m && !st.d && st.mr === undefined && st.sr === undefined;
+function upgradeLegacy(st) { if (legacyKnown(st)) st.mr = true; }
 function isKnown(st, dir) {
   if (!st) return false;
+  if (dir === "vt2nl" && legacyKnown(st)) return true;
   const k = dirKeys(dir);
   return !!st[k.m] && daysSince(st[k.d]) < reviewDays(st, dir);
 }
@@ -171,6 +177,7 @@ const MAX_SECS = 90;
 function award(result) {
   const P = S.practice, kid = S.kidId, p = prog(kid), { q } = cur();
   const key = wkey(q.w, P.lang), st = (p.words[key] ||= { s: 0, c: 0, w: 0 });
+  upgradeLegacy(st);
   const ok = result !== "bad", k = dirKeys(q.dir), wasKnown = isKnown(st, q.dir);
   // Flitsen kijkt het kind zelf na: telt niet mee voor de reeks, de bonussen of "gekend"
   const flash = P.mode === "flash";
