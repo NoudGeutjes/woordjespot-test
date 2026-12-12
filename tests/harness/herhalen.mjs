@@ -1,4 +1,4 @@
-// v67: gekende woorden komen na een paar dagen terug (herhalen) en 🔊 Luister (spraak van de telefoon)
+// v67/v68: gekende woorden komen na een paar dagen terug (herhalen) en 🔊 Luister (spraak van de telefoon)
 import puppeteer from "puppeteer-core"; import fs from "node:fs";
 const [port, out] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
 const fake = fs.readFileSync(new URL("./fake-supabase.js", import.meta.url), "utf8");
@@ -17,7 +17,7 @@ async function page(ctx, qs, voices) {
     class U { constructor(t) { this.text = t; } }
     Object.defineProperty(window, "SpeechSynthesisUtterance", { value: U, configurable: true });
     Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
-      getVoices: () => v, cancel() {}, speak(u) { window.SAID.push({ text: u.text, lang: u.lang, voice: u.voice?.name || null }); } } });
+      getVoices: () => v, cancel() {}, speak(u) { window.SAID.push({ text: u.text, lang: u.lang, voice: u.voice?.name || null }); setTimeout(() => u.onend && u.onend(), window.SAY_MS || 0); } } });
   }, voices);
   await p.goto(`http://localhost:${port}/index.html?${qs}`, { waitUntil: "networkidle0" });
   await p.waitForFunction(() => typeof S !== "undefined" && S.view !== "loading", { timeout: 5000 });
@@ -138,15 +138,60 @@ await p.close();
 
 // --- geen stem voor de taal: melding; Latijn: geen knop ---
 const p2 = await page(ctx, "locked=1&lists=1", [{ name: "Anna", lang: "de-DE" }]);
-eq("geen franse stem", await p2.evaluate(() => [speak("le chien", "fr"), SAID.length]), [false, 0]);
+eq("geen franse stem", await p2.evaluate(() => [speak("le chien", "fr"), SAID.length]), [null, 0]);
 eq("melding geen stem", await p2.evaluate(() => S.toast), "Deze telefoon heeft geen stem voor het Frans. Die kun je toevoegen bij de spraakinstellingen van de telefoon.");
-eq("stemmen nog niet geladen: wel spreken", await p2.evaluate(() => { speechSynthesis.getVoices = () => []; return [speak("the dog", "en"), SAID.at(-1)]; }), [true, { text: "the dog", lang: "en-GB", voice: null }]);
-eq("latijn: niet", await p2.evaluate(() => speak("rosa", "la")), false);
+eq("stemmen nog niet geladen: wel spreken", await p2.evaluate(() => { speechSynthesis.getVoices = () => []; return [!!speak("the dog", "en"), SAID.at(-1)]; }), [true, { text: "the dog", lang: "en-GB", voice: null }]);
+eq("latijn: niet", await p2.evaluate(() => speak("rosa", "la")), null);
 await p2.close();
+
+// --- v68: vanzelf uitspreken na het antwoord, wachten op de stem, aan/uit ---
+const p4 = await page(ctx, "locked=1&lists=1", VOICES);
+if (await has(p4, '[data-act="pick-kid"][data-id="kid1"]')) { await click(p4, '[data-act="pick-kid"][data-id="kid1"]'); await wait(100); }
+await click(p4, '[data-act="set-mode"][data-v="mc"]'); await click(p4, '[data-act="set-dir"][data-v="nl2vt"]'); await wait(50);
+await p4.evaluate(() => { S.parentOk = { kid1: true }; window.SAY_MS = 2500; }); await click(p4, '[data-act="start"]'); await wait(100);
+eq("schakelaar zichtbaar 🔊", await p4.evaluate(() => document.querySelector('[data-act="say-toggle"]')?.textContent), "🔊");
+const chooseGood = pp => pp.evaluate(() => { const i = S.practice.choices.findIndex(c => norm(c) === norm(cur().answer)); document.querySelectorAll('[data-act="choose"]')[i].click(); });
+await chooseGood(p4); await wait(50);
+eq("vanzelf uitgesproken", await p4.evaluate(() => [SAID.length, SAID.at(-1).text === speakText(cur().q.w.vt), SAID.at(-1).lang]), [1, true, "fr-FR"]);
+await wait(1700);
+eq("wacht op de stem (na 1,7 s nog dezelfde vraag)", await p4.evaluate(() => [S.practice.i, S.practice.state]), [0, "answered"]);
+await wait(1400);
+eq("na de stem door", await p4.evaluate(() => [S.practice.i, S.practice.state]), [1, "ask"]);
+// stem die nooit klaar meldt: na 6 s toch door
+await p4.evaluate(() => { window.SAY_MS = 1e9; }); await chooseGood(p4); await wait(5000);
+eq("geen 'klaar': nog even wachten", await p4.evaluate(() => S.practice.i), 1);
+await wait(1300);
+eq("geen 'klaar': na 6 s door", await p4.evaluate(() => S.practice.i), 2);
+// uitspraak uit
+await p4.evaluate(() => { window.SAY_MS = 0; }); await click(p4, '[data-act="say-toggle"]'); await wait(50);
+eq("schakelaar 🔇 en bewaard", await p4.evaluate(() => [document.querySelector('[data-act="say-toggle"]').textContent, localStorage.getItem("wp-say")]), ["🔇", "0"]);
+const n0 = await p4.evaluate(() => SAID.length); await chooseGood(p4); await wait(50);
+eq("uit: niets uitgesproken", await p4.evaluate(() => SAID.length), n0);
+await wait(1300);
+eq("uit: gewone 1,1 s", await p4.evaluate(() => S.practice.i), 3);
+await click(p4, '[data-act="say-toggle"]'); await wait(50);
+eq("weer aan", await p4.evaluate(() => [localStorage.getItem("wp-say"), document.querySelector('[data-act="say-toggle"]').textContent]), ["1", "🔊"]);
+await p4.screenshot({ path: `${out}/uitspraak-schakelaar.png` });
+// fout antwoord: ook uitgesproken, wacht op tik
+const n1 = await p4.evaluate(() => SAID.length);
+await p4.evaluate(() => { const i = S.practice.choices.findIndex(c => norm(c) !== norm(cur().answer)); document.querySelectorAll('[data-act="choose"]')[i].click(); }); await wait(1800);
+eq("fout: uitgesproken en blijft staan", await p4.evaluate(() => [SAID.length, S.practice.i, S.practice.state]), [n1 + 1, 3, "answered"]);
+await click(p4, '[data-act="quit"]'); await wait(50);
+await p4.close();
+// geen stem voor Frans: vanzelf uitspreken zonder melding
+const p5 = await page(ctx, "locked=1&lists=1", [{ name: "Anna", lang: "de-DE" }]);
+if (await has(p5, '[data-act="pick-kid"][data-id="kid1"]')) { await click(p5, '[data-act="pick-kid"][data-id="kid1"]'); await wait(100); }
+await click(p5, '[data-act="set-mode"][data-v="mc"]'); await wait(50);
+await p5.evaluate(() => { S.parentOk = { kid1: true }; }); await click(p5, '[data-act="start"]'); await wait(100);
+await chooseGood(p5); await wait(50);
+eq("geen stem: stil, geen melding", await p5.evaluate(() => [SAID.length, S.toast || null]), [0, null]);
+await wait(1300);
+eq("geen stem: gewoon door", await p5.evaluate(() => S.practice.i), 1);
+await p5.close();
 
 // --- uitleg ---
 const p3 = await page(ctx, "role=parent&lists=1", VOICES);
-eq("uitleg kind", await p3.evaluate(() => { const t = tourSteps("kid").map(s => s.d).join(" "); return [t.includes("Luister"), t.includes("Herhalen"), t.includes("3, 7, 14 en 30")]; }), [true, true, true]);
+eq("uitleg kind", await p3.evaluate(() => { const t = tourSteps("kid").map(s => s.d).join(" "); return [t.includes("Luister"), t.includes("Herhalen"), t.includes("3, 7, 14 en 30"), t.includes("zegt de telefoon het woord")]; }), [true, true, true, true]);
 eq("uitleg ouder", await p3.evaluate(() => { const t = tourSteps("parent").map(s => s.d).join(" "); return [t.includes("Luister"), t.includes("herhaling")]; }), [true, true]);
 await p3.close();
 
