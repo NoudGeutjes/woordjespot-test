@@ -1,4 +1,4 @@
-// v69: Toets – alle woorden typen, geen tussentijds nakijken, aan het eind cijfer (70% = 6) en goed/fout
+// v69/v71: Toets – 15 willekeurige woorden typen, geen tussentijds nakijken, aan het eind cijfer (70% = 6) en goed/fout
 import puppeteer from "puppeteer-core"; import fs from "node:fs";
 const [port, out] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
 const fake = fs.readFileSync(new URL("./fake-supabase.js", import.meta.url), "utf8");
@@ -82,5 +82,21 @@ eq("uitleg ouder", await p.evaluate(() => tourSteps("parent").some(s => s.d.incl
 // gewone ronde ongewijzigd: 10 woorden
 await click('[data-act="set-mode"][data-v="type"]'); await click('[data-act="start"]'); await wait(30);
 eq("typen hooguit 10", await p.evaluate(() => [S.practice.mode, S.practice.queue.length]), ["type", Math.min(10, n)]);
+// v71: grote lijst → hooguit 15 willekeurige woorden, elke toets anders
+await click('[data-act="quit"]').catch(() => {}); await wait(30);
+await p.evaluate(() => { S.view = "kid"; const l = S.lists.l0; l.words = Array.from({ length: 40 }, (_, i) => ({ nl: "woord " + i, vt: "mot " + i })); S.sel.lists = [l.id]; S.sel.mode = "toets"; S.sel.dir = "nl2vt"; render(); });
+eq("v71 startknop 15", await txt('[data-act="start"]'), "Start toets (15 woorden)");
+eq("v71 knoptekst", await p.evaluate(() => document.querySelector('[data-act="set-mode"][data-v="toets"]').textContent.includes("15 woorden, cijfer aan het eind")), true);
+const sets = [];
+for (let k = 0; k < 3; k++) {
+  await click('[data-act="start"]'); await wait(30);
+  sets.push(await p.evaluate(() => S.practice.queue.map(q => q.w.nl)));
+  await p.evaluate(() => { S.view = "kid"; S.practice = null; render(); });
+}
+eq("v71 15 woorden, geen dubbele, uit de lijst", sets.every(x => x.length === 15 && new Set(x).size === 15 && x.every(w => /^woord \d+$/.test(w))), true);
+eq("v71 willekeurig: niet steeds dezelfde", new Set(sets.map(x => [...x].sort().join("|"))).size > 1, true);
+await p.evaluate(() => { S.lists.l0.words = S.lists.l0.words.slice(0, 9); render(); });
+eq("v71 kleine lijst: allemaal", await txt('[data-act="start"]'), "Start toets (9 woorden)");
+eq("v71 uitleg 15", await p.evaluate(() => tourSteps("kid")[2].d.includes("15 willekeurige") && tourSteps("parent").some(s => s.d.includes("15 willekeurige"))), true);
 console.log(JSON.stringify({ ok, bad, fails, errors }, null, 1));
 await b.close(); process.exit(bad || errors.length ? 1 : 0);
