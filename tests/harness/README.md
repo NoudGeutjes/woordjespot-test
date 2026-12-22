@@ -67,3 +67,7 @@ Edge Function: `deno run -A tests/meldingen/test.ts` (zie de kop van dat bestand
 
 ## Lijstkeuze per kind (sinds v63)
 `node lijstkeuze.mjs <poort> <uitmap>`: op een kindertelefoon en als ouder blijft de keuze op het kindscherm (vak, lijsten per vak, oefenvorm, richting) per kind staan na ← Terug, een ander kind, en de app opnieuw openen (localStorage `wp-sel:<gezin>:<kind>`); andere kinderen hun eigen keuze; verdwenen lijst valt terug op de eerste. Moet `"ok": 18, "bad": 0` geven.
+
+
+## Dagen-reeks (sinds v72)
+`node reeks.mjs <poort> <uitmap>`: regels van `reeksNu` (joker, pauze, gemiste dagen), kaart op het kindscherm, vuurtje op home, bonus op het eindscherm, vakantiestand en uit bij Instellingen, uitleg. Database: `tests/reeks.sql` (eindigt met REEKS OK), net als `tests/push.sql`.

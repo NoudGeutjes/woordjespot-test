@@ -106,7 +106,8 @@
       if (p.day.d !== today()) p.day = { d: today(), e: 0 };
       p.day.e += p.points - before; Object.assign(p.words, a.p_words); p.bestStreak = Math.max(p.bestStreak, a.p_best);
       p.time = (p.time || 0) + a.p_secs;
-      return { points: p.points, total: p.total, teamEarned: p.teamEarned, bestStreak: p.bestStreak, day: p.day, time: p.time, timeDays: {}, rev: 0, added: p.points - before };
+      if (window.FAKE_REEKS) p.reeks = window.FAKE_REEKS; if (window.FAKE_DAYS) p.timeDays = window.FAKE_DAYS;   // v72
+      return { points: p.points, total: p.total, teamEarned: p.teamEarned, bestStreak: p.bestStreak, day: p.day, time: p.time, timeDays: window.FAKE_DAYS || {}, reeks: window.FAKE_REEKS, rev: 0, added: p.points - before };
     },
     claim_prize: a => {
       if (role !== "parent" && a.p_pin !== "1234") return { error: "Die pincode klopt niet." };
